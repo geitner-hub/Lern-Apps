@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<script src="../../gemeinsam/umgebung.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<title>Alltags-Helfer – Lernwelt</title>
+<!--
+  ═══════════════════════════════════════════════
+   LERNWELT – Alltags-Helfer: Sprachmittlung und Hören für DaZ (v144)
+   apps/daz/daz-helfer.html[?stufe=daz.6.alltag.mittler-N | daz.6.alltag.hoeren-N]
+
+   🤝 Mittler-Missionen: Das Kind hilft Menschen, die kein Deutsch können (Oma Rose und Opa Bill aus England, Sam aus Irland,
+      der Tourist Mr Brown). Ein deutsches Dokument (Gespräch, Zettel, Schild, SMS, Brief, Fahrplan, Preisliste, Plakat, Anzeige)
+      bleibt sichtbar; dazu Aufgaben:
+        wahl   Frage auf Englisch → englische Antwort wählen (Deutsch verstehen und weitergeben)
+        notiz  das Wichtige kurz notieren (Zeit, Ort, Preis …) – Groß/klein, Satzzeichen, „Uhr“, „Euro“ egal
+        sagen  Englisch → Deutsch: den Satz für die deutsche Person aus Wortkarten bauen (oft in der 3. Person: „Er heißt …“)
+        frei   in eigenen Worten auf Englisch erklären → Musterlösung + Checkliste (zählt nicht, nichts wird gespeichert)
+   🎧 Hör-Missionen: deutscher Hörtext über die Sprachausgabe des iPads (beste deutsche Stimme, Sprecher mit verschiedenen Stimmen,
+      🐢 langsam), Fragen auf Englisch, am Ende der Text zum Mitlesen (mit Englisch). Ohne deutsche Stimme: Text zum Lesen.
+   Ergebnis: saveResult({ thema: Stufen-ID }) → XP, Lernweg-Haken ab 70 %. Motivation: Helfer-Pass (ein Stempel je geschaffter
+   Mission, aus dem Lernstand), Danke der Person am Ende, Abzeichen über LernPass.flagSetzen('dazhelfer' | 'dazhoeren').
+   Inhalte: daten/daz/helfer.json (eigene Texte). Teil des DaZ-Lernwegs (daten/wege/daz.json); Katalog daz.6.alltag.
+   Kein eigener Speicher, keine Aufnahme, keine Spracherkennung.
+  ═══════════════════════════════════════════════
+-->
+<link rel="stylesheet" href="../../gemeinsam/fonts.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  :root { --bg:#0f0e1a; --karte:#1b1929; --karte2:#252238; --rand:rgba(255,255,255,.12); --text:#f1f0fb; --mut:rgba(241,240,251,.68);
+          --gold:#e6a817; --indigo:#818cf8; --pink:#ec4899; --ok:#4ade80; --no:#f87171; }
+  html, body { margin: 0; background: var(--bg); color: var(--text); font-family: 'Nunito', system-ui, sans-serif; }
+  body { padding: calc(4rem + env(safe-area-inset-top, 0px)) 1rem calc(6rem + env(safe-area-inset-bottom, 0px)); -webkit-tap-highlight-color: transparent; }
+  main { max-width: 760px; margin: 0 auto; }
+  h1 { font: 400 1.9rem 'Fredoka One', 'Nunito', sans-serif; color: var(--gold); text-align: center; margin: 0; }
+  h2.titel { font: 400 1.3rem 'Fredoka One', 'Nunito', sans-serif; color: var(--gold); margin: 1.2rem 0 .5rem; }
+  .sub { color: var(--mut); font-weight: 800; text-align: center; margin: .2rem 0 1rem; }
+  .en { color: #93c5fd; font-weight: 700; }
+  .legende { font-size: .85rem; color: var(--mut); font-weight: 700; }
+  .knopf { border-radius: 999px; padding: .6rem 1.1rem; font: 900 1rem 'Nunito', sans-serif; min-height: 48px; cursor: pointer;
+           background: var(--karte2); color: var(--text); border: 1px solid var(--rand); }
+  .knopf.gold { background: var(--gold); color: #1b1300; border-color: transparent; }
+  .knopf.an { background: var(--indigo); color: #0f0e1a; border-color: transparent; }
+  .knopf:disabled { opacity: .45; }
+  .zeile { display: flex; gap: .5rem; flex-wrap: wrap; justify-content: center; margin: .8rem 0; }
+  .karte { background: var(--karte); border: 1px solid var(--rand); border-radius: 20px; padding: 1rem 1.1rem; margin: .8rem 0; }
+  /* Start */
+  .zahlen { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; margin: 0 0 1rem; }
+  .zahlen div { background: var(--karte); border: 1px solid var(--rand); border-radius: 16px; padding: .6rem .4rem; text-align: center; font-weight: 800; color: var(--mut); font-size: .85rem; }
+  .zahlen b { display: block; font: 400 1.5rem 'Fredoka One', 'Nunito', sans-serif; color: var(--gold); }
+  .reiter { display: flex; gap: .4rem; margin-bottom: .8rem; }
+  .reiter button { flex: 1; }
+  .kap { font-weight: 900; color: var(--mut); font-size: .85rem; margin: .9rem 0 .4rem; text-transform: uppercase; letter-spacing: .04em; }
+  .missionen { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: .6rem; }
+  .mission { display: flex; gap: .7rem; align-items: center; text-align: left; border-radius: 16px; padding: .75rem .8rem; cursor: pointer; font-family: inherit; color: var(--text);
+             background: linear-gradient(160deg, #1e2a4a, #1b1929 75%); border: 2px solid rgba(129,140,248,.35); min-height: 74px; }
+  .mission .ico { font-size: 2rem; } .mission b { display: block; line-height: 1.2; } .mission small { color: #93c5fd; font-weight: 700; }
+  .mission .st { margin-left: auto; font-size: .8rem; white-space: nowrap; }
+  .mission.zu { opacity: .45; cursor: default; }
+  .pass { display: grid; grid-template-columns: repeat(8, 1fr); gap: .35rem; }
+  @media (max-width: 560px) { .pass { grid-template-columns: repeat(6, 1fr); } }
+  .stempel { aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; font-size: 1.5rem; border: 2px dashed rgba(255,255,255,.18); filter: grayscale(1); opacity: .35; }
+  .stempel.da { filter: none; opacity: 1; border: 3px solid var(--pink); background: rgba(236,72,153,.15); transform: rotate(-8deg); }
+  /* Mission */
+  .kopf { display: flex; align-items: center; gap: .6rem; margin-bottom: .6rem; }
+  .kopf h2 { font: 400 1.3rem 'Fredoka One', 'Nunito', sans-serif; margin: 0; color: var(--gold); line-height: 1.15; }
+  .person { display: flex; gap: .6rem; align-items: flex-start; }
+  .person .ava { font-size: 2.2rem; line-height: 1; }
+  .person .sprech { background: #1e3a5f; border: 2px solid #3b82f6; border-radius: 4px 16px 16px 16px; padding: .55rem .8rem; font-weight: 800; line-height: 1.4; flex: 1; }
+  .person .sprech small { display: block; color: #93c5fd; font-size: .78rem; font-weight: 900; }
+  .fortschritt { height: 8px; border-radius: 999px; background: rgba(255,255,255,.1); overflow: hidden; margin: .4rem 0 .6rem; }
+  .fortschritt i { display: block; height: 100%; background: var(--indigo); }
+  /* Dokumente */
+  .dok { border-radius: 14px; padding: .9rem 1rem; margin: .6rem 0; font-size: 1.12rem; line-height: 1.55; box-shadow: 0 8px 22px rgba(0,0,0,.35); }
+  .dok h3 { margin: 0 0 .35rem; font-size: 1.1rem; }
+  .dok p { margin: .15rem 0; }
+  .dok.zettel, .dok.brief { background: #fbfaf3; color: #1f2430; background-image: linear-gradient(transparent 1.5em, rgba(60,90,160,.15) 1.5em); background-size: 100% 1.55em; }
+  .dok.brief { font-family: 'Nunito', serif; }
+  .dok.schild { background: #fef3c7; color: #422006; border: 4px solid #92400e; text-align: center; font-weight: 800; }
+  .dok.plakat { background: linear-gradient(135deg, #f0abfc, #a5b4fc); color: #1e1b4b; text-align: center; font-weight: 800; }
+  .dok.plakat h3 { font: 400 1.35rem 'Fredoka One', 'Nunito', sans-serif; }
+  .dok.fahrplan, .dok.anzeige { background: #0b2545; color: #fde68a; font-family: ui-monospace, Menlo, monospace; font-size: 1.02rem; border: 3px solid #1e3a8a; }
+  .dok.anzeige h3, .dok.fahrplan h3 { color: #fff; }
+  .dok.preise { background: #fff7ed; color: #431407; font-family: ui-monospace, Menlo, monospace; font-size: 1.02rem; border: 3px solid #c2410c; }
+  .dok.sms { background: #111827; border: 2px solid #374151; }
+  .dok.sms .blase { background: #e5e7eb; color: #111827; border-radius: 4px 16px 16px 16px; padding: .5rem .75rem; margin: .35rem 0; max-width: 92%; }
+  .dok.sms h3 { color: #9ca3af; font-size: .9rem; }
+  .dok.gespraech { background: #f8f5ea; color: #1f2430; }
+  .dok.gespraech .wer { font-weight: 900; color: #7c3aed; }
+  .dok.gespraech .en-zeile { color: #2563eb; }
+  .klappe { background: none; border: 0; color: var(--indigo); font: 900 .95rem 'Nunito', sans-serif; cursor: pointer; padding: .3rem 0; min-height: 40px; }
+  /* Aufgaben */
+  .optionen { display: grid; gap: .5rem; margin-top: .7rem; }
+  .option { text-align: left; padding: .75rem 1rem; border-radius: 16px; border: 2px solid var(--rand); background: var(--karte2); color: var(--text);
+            font: 800 1.08rem 'Nunito', sans-serif; cursor: pointer; min-height: 54px; }
+  .option.richtig { border-color: var(--ok); background: rgba(74,222,128,.15); } .option.falsch { border-color: var(--no); background: rgba(248,113,113,.15); }
+  .notiz { margin-top: .7rem; background: #fef9c3; color: #422006; border-radius: 6px; padding: .8rem; transform: rotate(-.6deg); box-shadow: 0 6px 16px rgba(0,0,0,.35); }
+  .notiz label { font-weight: 900; display: block; margin-bottom: .3rem; }
+  .notiz input { width: 100%; font: 800 1.2rem 'Nunito', sans-serif; padding: .55rem .7rem; border-radius: 10px; border: 2px solid #ca8a04; background: #fff; color: #1f2430; }
+  .notiz input.richtig { border-color: #16a34a; } .notiz input.falsch { border-color: #dc2626; }
+  .bau { min-height: 64px; border: 2px dashed rgba(255,255,255,.25); border-radius: 16px; padding: .5rem; display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; margin: .7rem 0 .5rem; }
+  .bau.richtig { border-color: var(--ok); border-style: solid; } .bau.falsch { border-color: var(--no); border-style: solid; }
+  .kacheln { display: flex; flex-wrap: wrap; gap: .45rem; justify-content: center; min-height: 52px; }
+  .kachel { border: 0; border-radius: 12px; padding: .55rem .85rem; font: 900 1.1rem 'Nunito', sans-serif; background: #e0e7ff; color: #1e1b4b; cursor: pointer; min-height: 48px; }
+  .bau .kachel { background: var(--gold); color: #1b1300; }
+  textarea { width: 100%; min-height: 110px; font: 700 1.05rem 'Nunito', sans-serif; padding: .7rem; border-radius: 12px; border: 2px solid var(--rand); background: #0f0e1a; color: var(--text); margin-top: .6rem; }
+  .muster { background: rgba(74,222,128,.1); border: 1px solid rgba(74,222,128,.4); border-radius: 12px; padding: .7rem .8rem; margin-top: .6rem; font-weight: 700; line-height: 1.5; }
+  .check label { display: flex; gap: .5rem; align-items: center; font-weight: 800; margin: .35rem 0; min-height: 36px; }
+  .check input { width: 24px; height: 24px; }
+  .rueck { text-align: center; font-weight: 900; margin: .5rem 0; min-height: 1.5em; }
+  .rueck.ok { color: var(--ok); } .rueck.no { color: var(--no); }
+  .tipp { color: #fde68a; font-weight: 800; text-align: center; font-size: .92rem; }
+  .loesung { text-align: center; font-size: 1.1rem; font-weight: 800; }
+  /* Hören */
+  .player { text-align: center; background: linear-gradient(135deg, #312e81, #1b1929); border: 2px solid rgba(129,140,248,.5); border-radius: 20px; padding: 1rem; margin: .6rem 0; }
+  .player .gr { font-size: 3rem; } .player .welle { height: 26px; display: flex; gap: 4px; justify-content: center; align-items: center; margin: .3rem 0; }
+  .player .welle i { width: 6px; height: 8px; border-radius: 3px; background: var(--indigo); }
+  .player.spielt .welle i { animation: welle .9s ease-in-out infinite; } .player.spielt .welle i:nth-child(2n) { animation-delay: .25s; } .player.spielt .welle i:nth-child(3n) { animation-delay: .5s; }
+  @keyframes welle { 50% { height: 24px; } }
+  .skript { text-align: left; } .skript p { margin: .3rem 0; } .skript .wer { font-weight: 900; color: #7c3aed; }
+  .ende { text-align: center; } .ende .gross { font-size: 3rem; letter-spacing: .1em; }
+  .danke { display: flex; gap: .6rem; align-items: center; justify-content: center; margin: .6rem 0; font-weight: 900; font-size: 1.1rem; }
+  .danke .ava { font-size: 3rem; }
+  @media (prefers-reduced-motion: reduce) { .player.spielt .welle i { animation: none; height: 18px; } }
+  @media (prefers-reduced-motion: no-preference) { .option:active, .kachel:active { transform: scale(.97); } .neu { animation: plopp .7s cubic-bezier(.2, 1.6, .4, 1); } @keyframes plopp { from { transform: scale(.2) rotate(-30deg); opacity: 0; } } }
+</style>
+</head>
+<body>
+<main id="app"><h1>🤝 Alltags-Helfer</h1><p class="sub">lädt …</p></main>
+
+<script src="../../gemeinsam/freigabe.js"></script>
+<script>
+'use strict';
+const $app = document.getElementById('app');
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const misch = l => { const a = l.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const SCHWELLE = 70, GEWERTET = ['wahl', 'notiz', 'sagen'];
+let D = null, M = null, S = {}, reiter = 'mittler', schritt = 'start';
+
+/* ── Stand aus dem Lernstand ─────────────────────────────────────── */
+const beste = id => { const e = window.LernPass && LernPass.lernstand && LernPass.lernstand[id]; return e ? Number(e.best) || 0 : -1; };
+const sterne = id => { const b = beste(id); return b < 0 ? 0 : b >= 90 ? 3 : b >= SCHWELLE ? 2 : 1; };
+const geschafft = id => beste(id) >= SCHWELLE;
+const sternHTML = n => '⭐'.repeat(n) + '☆'.repeat(3 - n);
+const frei = id => !window.LernFreigabe || LernFreigabe.erlaubt(id);
+const alle = () => D.mittler.concat(D.hoeren);
+const finde = id => alle().find(x => x.id === id);
+const istHoeren = m => /\.hoeren-/.test(m.id);
+const ava = w => esc((D.personen || {})[w] || '🙂');
+
+/* ── Notiz vergleichen: Groß/klein, Satzzeichen, Umlaute, „Uhr“/„Euro“/„pm“ egal ── */
+function norm(s) {
+  let t = String(s || '').toLowerCase().replace(/ß/g, 'ss').replace(/ä/g, 'a').replace(/ö/g, 'o').replace(/ü/g, 'u').replace(/[’'`´]/g, '');
+  for (let i = 0; i < 2; i++) t = t.replace(/^\s*(the|at|am|um|im|in|on|ca\.?|about|bis|by|to)\s+/, '');
+  t = t.replace(/[^a-z0-9]/g, '');
+  for (let i = 0; i < 3; i++) t = t.replace(/(uhr|oclock|euro|eur|cent|ml|mal|times|pm|am|minuten|minutes)$/, '');
+  return t;
+}
+const notizOk = (ein, liste) => { const n = norm(ein); return !!n && liste.some(a => norm(a) === n); };
+
+/* ── Vorlesen (nur Hör-Missionen): beste deutsche Stimme, Sprecher mit eigener Stimme ── */
+const WEIBLICH = ['Frau Berger', 'Sabine', 'Lily', 'Mara', 'Arzthelferin', 'Durchsage', 'Frau Kaya', 'Verkäuferin'];
+const NAMEN_W = /anna|helena|petra|marlene|vicki|katja|sandy|shelley|flo|eva|lea|julia|sara|kathrin/i, NAMEN_M = /markus|yannick|hans|viktor|martin|reed|eddy|rocko|grandpa|stefan|daniel|conrad|jonas/i;
+let stimmen = { w: null, m: null, alle: [] }, langsam = false, laeuft = 0;
+function stimmenWaehlen() {
+  try {
+    const de = speechSynthesis.getVoices().filter(v => /^de([-_]|$)/i.test(v.lang));
+    const gut = v => (/premium|enhanced|erweitert|neural|natural/i.test(v.name) ? 2 : 0) + (/^de[-_]DE/i.test(v.lang) ? 1 : 0);
+    de.sort((a, b) => gut(b) - gut(a));
+    stimmen = { alle: de, w: de.find(v => NAMEN_W.test(v.name)) || de[0] || null, m: de.find(v => NAMEN_M.test(v.name)) || null };
+  } catch (e) { stimmen = { w: null, m: null, alle: [] }; }
+}
+if (window.speechSynthesis) { stimmenWaehlen(); speechSynthesis.onvoiceschanged = stimmenWaehlen; }
+const hatStimme = () => !!(window.speechSynthesis && stimmen.alle.length);
+function sprich(text, wer) {
+  return new Promise(fertig => {
+    if (!window.speechSynthesis) return fertig();
+    const u = new SpeechSynthesisUtterance(text), w = WEIBLICH.includes(wer);
+    u.lang = 'de-DE';
+    const v = w ? stimmen.w : (stimmen.m || stimmen.w);
+    if (v) u.voice = v;
+    if (!w && !stimmen.m) u.pitch = .8;                         // nur eine Stimme: Männer etwas tiefer
+    u.rate = langsam ? .72 : .9;
+    u.onend = u.onerror = () => fertig();
+    speechSynthesis.speak(u);
+    setTimeout(fertig, 15000);
+  });
+}
+function stopp() { laeuft++; try { speechSynthesis.cancel(); } catch (e) {} const p = document.querySelector('.player'); if (p) p.classList.remove('spielt'); }
+async function abspielen() {
+  const meins = ++laeuft;
+  try { speechSynthesis.cancel(); } catch (e) {}
+  const p = document.querySelector('.player'); if (p) p.classList.add('spielt');
+  for (const z of M.zeilen) {
+    if (meins !== laeuft) return;
+    await sprich(z.de, z.wer);
+    await new Promise(r => setTimeout(r, 350));
+  }
+  if (meins === laeuft) { S.gehoert = (S.gehoert || 0) + 1; const n = document.getElementById('gehoert'); if (n) n.textContent = S.gehoert + '×'; if (p) p.classList.remove('spielt'); }
+}
+
+/* ── Start ───────────────────────────────────────────────────────── */
+function zeigeStart() {
+  stopp(); schritt = 'start'; M = null;
+  if (window.LW && LW.beschaeftigt) LW.beschaeftigt(false);
+  const fm = D.mittler.filter(x => geschafft(x.id)).length, fh = D.hoeren.filter(x => geschafft(x.id)).length;
+  const herzen = alle().reduce((n, x) => n + sterne(x.id), 0);
+  const karte = x => { const z = !frei(x.id), h = istHoeren(x);
+    return `<button type="button" class="mission${z ? ' zu' : ''}" data-m="${esc(x.id)}"${z ? ' disabled' : ''}><span class="ico">${z ? '🔒' : esc(x.ico)}</span>
+      <span><b>${esc(x.titel)}</b><small>${esc(x.en)}</small><br><span class="legende">${h ? '🎧 ' + esc(x.art) : ava(x.fuer) + ' ' + esc(x.fuer)}</span></span>
+      <span class="st">${sternHTML(sterne(x.id))}</span></button>`; };
+  const gruppe = l => [...new Set(l.map(x => x.kapitel))].map(k => `<div class="kap">Kapitel ${k}</div><div class="missionen">${l.filter(x => x.kapitel === k).map(karte).join('')}</div>`).join('');
+  $app.innerHTML = `<h1>🤝 Alltags-Helfer</h1><p class="sub">Help people who don't speak German · Hilf beim Übersetzen</p>
+    <div class="zahlen"><div><b>🤝 ${fm}/${D.mittler.length}</b>Mediation</div><div><b>🎧 ${fh}/${D.hoeren.length}</b>Listening</div><div><b>💛 ${herzen}</b>Danke-Herzen</div></div>
+    <div class="reiter"><button type="button" class="knopf${reiter === 'mittler' ? ' an' : ''}" data-reiter="mittler">🤝 Mediation</button>
+      <button type="button" class="knopf${reiter === 'hoeren' ? ' an' : ''}" data-reiter="hoeren">🎧 Listening</button></div>
+    ${reiter === 'hoeren' ? `<p class="legende">You hear German. The questions are in English. ${hatStimme() ? '' : '⚠ This iPad has no German voice – you can read the text instead.'}
+      <button type="button" class="klappe" data-test>🔈 Test the voice</button></p>` : '<p class="legende">Read the German text and help the person in English – or say something in German for them.</p>'}
+    ${gruppe(reiter === 'hoeren' ? D.hoeren : D.mittler)}
+    <h2 class="titel">🪪 Mein Helfer-Pass</h2><p class="legende">Every mission with 70 % or more gets a stamp. · Ab 70 % gibt es einen Stempel.</p>
+    <div class="pass">${alle().map(x => `<span class="stempel${geschafft(x.id) ? ' da' : ''}" title="${esc(x.titel)}">${esc(x.ico)}</span>`).join('')}</div>`;
+}
+
+/* ── Mission ─────────────────────────────────────────────────────── */
+function oeffne(id) {
+  M = finde(id);
+  if (!M || !frei(M.id)) return zeigeStart();
+  const gew = M.aufgaben.filter(a => GEWERTET.includes(a.art)).length;
+  S = { nr: 0, punkte: 0, max: gew, vorher: beste(M.id), gehoert: 0, dokAuf: true, enAuf: false };
+  if (window.LW && LW.beschaeftigt) LW.beschaeftigt(true);
+  zeigeAufgabe(); window.scrollTo(0, 0);
+}
+function kopf() {
+  return `<div class="kopf"><button type="button" class="knopf" data-start aria-label="Zur Übersicht">‹ 🤝</button>
+    <div><h2>${esc(M.ico)} ${esc(M.titel)}</h2><div class="en">${esc(M.en)}</div></div></div>
+    <div class="fortschritt"><i style="width:${Math.round(100 * S.nr / M.aufgaben.length)}%"></i></div>`;
+}
+function dokHTML() {
+  const d = M.dok, z = d.zeilen || [];
+  let innen;
+  if (d.art === 'gespraech') innen = z.map(x => `<p><span class="wer">${ava(x.wer)} ${esc(x.wer)}:</span> ${/^(Oma Rose|Opa Bill|Sam|Mr Brown)$/.test(x.wer) ? `<span class="en-zeile">${esc(x.text)}</span>` : esc(x.text)}</p>`).join('');
+  else if (d.art === 'sms') innen = z.map(x => `<div class="blase">${esc(x)}</div>`).join('');
+  else innen = z.map(x => `<p>${esc(x)}</p>`).join('');
+  return `<div class="dok ${esc(d.art)}">${d.titel ? `<h3>${d.art === 'sms' ? '💬 ' : ''}${esc(d.titel)}</h3>` : ''}${innen}</div>`;
+}
+function playerHTML() {
+  if (!hatStimme()) return `<div class="player"><div class="gr">📄</div><p class="legende">No German voice on this iPad – read the text:</p>
+    <div class="dok gespraech skript">${M.zeilen.map(z => `<p><span class="wer">${ava(z.wer)} ${esc(z.wer)}:</span> ${esc(z.de)}</p>`).join('')}</div></div>`;
+  return `<div class="player"><div class="gr">${esc(M.ico)}</div><div class="welle" aria-hidden="true">${'<i></i>'.repeat(9)}</div>
+    <div class="legende">🎧 ${esc(M.art)} · gehört: <span id="gehoert">${S.gehoert}×</span></div>
+    <div class="zeile"><button type="button" class="knopf gold" data-play>▶ Anhören · Listen</button>
+      <button type="button" class="knopf${langsam ? ' an' : ''}" data-langsam aria-pressed="${langsam}">🐢 Langsam</button></div>
+    <p class="legende">Listen as often as you like. · So oft du willst.</p></div>`;
+}
+function personHTML(wer, text, klein) {
+  return `<div class="person"><span class="ava">${ava(wer)}</span><div class="sprech"><small>${esc(klein || wer)}</small>${text}</div></div>`;
+}
+function zeigeAufgabe() {
+  schritt = 'aufgabe';
+  const a = M.aufgaben[S.nr];
+  if (!a) return zeigeEnde();
+  S.fertig = false; S.gebaut = []; S.pool = null;
+  const oben = istHoeren(M) ? playerHTML()
+    : `${S.nr === 0 ? personHTML(M.fuer, esc(M.intro), M.fuer) : ''}
+       <button type="button" class="klappe" data-dok>${S.dokAuf ? '▾ Text verbergen' : '▸ Text zeigen'} · ${esc(M.dok.titel || 'Text')}</button>${S.dokAuf ? dokHTML() : ''}`;
+  const wer = a.wer || M.fuer, frage = t => istHoeren(M) ? `<p style="font-weight:900;font-size:1.15rem;margin:.2rem 0">🇬🇧 ${esc(t)}</p>` : personHTML(wer, esc(t), wer + ' asks you:');
+  let unten = '';
+  if (a.art === 'wahl') {
+    S.opts = misch(a.o.map((o, i) => ({ o, richtig: i === 0 })));
+    unten = frage(a.f) + `<div class="optionen">${S.opts.map((x, i) => `<button type="button" class="option" data-wahl="${i}">${esc(x.o)}</button>`).join('')}</div>`;
+  } else if (a.art === 'notiz') {
+    unten = frage(a.f) + `<div class="notiz"><label for="notiz">📝 ${esc(a.feld || 'Note')}:</label><input id="notiz" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done"></div>
+      <div class="zeile"><button type="button" class="knopf gold" data-pruefen>✓ Prüfen · Check</button>${a.tipp ? '<button type="button" class="knopf" data-tipp>💡 Tipp</button>' : ''}</div>`;
+  } else if (a.art === 'sagen') {
+    const teile = a.de.split(' ').map(w => w.replace(/[.,!?;:]/g, '')).concat(a.extra || []);
+    S.pool = misch(teile.map((t, i) => ({ t, i })));
+    unten = personHTML(wer, `${esc(a.en)}<br><span class="legende">→ Say it in German · Sag es auf Deutsch</span>`, wer + ' says:')
+      + `<div class="bau" id="bau"></div><div class="kacheln" id="pool"></div>
+      <div class="zeile"><button type="button" class="knopf gold" data-pruefen>✓ Prüfen · Check</button>${a.tipp ? '<button type="button" class="knopf" data-tipp>💡 Tipp</button>' : ''}</div>`;
+  } else {
+    unten = `<div class="karte" style="margin:.6rem 0"><b>✍️ ${esc(a.f)}</b><p class="legende">Write it or say it to a friend. This task has no points. · Diese Aufgabe zählt nicht.</p>
+      <textarea id="frei" placeholder="In English …" autocapitalize="sentences"></textarea>
+      <div class="zeile"><button type="button" class="knopf gold" data-muster>👀 Show a model answer</button></div><div id="muster"></div></div>`;
+  }
+  $app.innerHTML = kopf() + oben + `<div class="karte">${unten}<p class="tipp" id="tipp"></p><p class="rueck" id="rueck"></p><p class="loesung" id="loesung"></p>
+    <div class="zeile" id="weiter" hidden><button type="button" class="knopf gold" data-weiter>Weiter ›</button></div></div>`;
+  if (a.art === 'sagen') baueZeichnen();
+  if (a.art === 'frei') document.getElementById('weiter').hidden = false;
+  const inp = document.getElementById('notiz');
+  if (inp) inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); pruefen(); } });
+}
+function baueZeichnen() {
+  document.getElementById('bau').innerHTML = S.gebaut.map((x, k) => `<button type="button" class="kachel" data-raus="${k}">${esc(x.t)}</button>`).join('') || '<span class="legende">Tap the words · Tippe die Wörter an</span>';
+  document.getElementById('pool').innerHTML = S.pool.map((x, k) => x.weg ? '' : `<button type="button" class="kachel" data-rein="${k}">${esc(x.t)}</button>`).join('');
+}
+function rueck(t, ok) { const r = document.getElementById('rueck'); r.textContent = t; r.className = 'rueck ' + (ok ? 'ok' : 'no'); }
+function geschafftAufgabe(ok) {
+  S.fertig = true; if (ok) S.punkte++;
+  rueck(ok ? '✓ Super! · Great!' : 'Not quite – look at the right answer.', ok);
+  document.getElementById('weiter').hidden = false;
+  document.querySelectorAll('[data-pruefen],[data-tipp]').forEach(b => { b.disabled = true; });
+}
+function waehle(i) {
+  if (S.fertig) return;
+  const el = document.querySelectorAll('.option');
+  el.forEach((b, k) => { b.disabled = true; if (S.opts[k].richtig) b.classList.add('richtig'); });
+  if (!S.opts[i].richtig) el[i].classList.add('falsch');
+  geschafftAufgabe(S.opts[i].richtig);
+}
+function pruefen() {
+  const a = M.aufgaben[S.nr];
+  if (S.fertig) return;
+  if (a.art === 'notiz') {
+    const inp = document.getElementById('notiz');
+    if (!inp.value.trim()) return inp.focus();
+    const ok = notizOk(inp.value, a.a);
+    inp.classList.add(ok ? 'richtig' : 'falsch'); inp.readOnly = true;
+    if (!ok) document.getElementById('loesung').textContent = 'Answer: ' + a.a[0];
+    geschafftAufgabe(ok);
+  } else if (a.art === 'sagen') {
+    if (!S.gebaut.length) return;
+    const soll = a.de.split(' ').map(w => w.replace(/[.,!?;:]/g, '')).join(' '), ok = S.gebaut.map(x => x.t).join(' ') === soll;
+    document.getElementById('bau').classList.add(ok ? 'richtig' : 'falsch');
+    document.getElementById('loesung').textContent = a.de;
+    geschafftAufgabe(ok);
+  }
+}
+function zeigeEnde() {
+  stopp(); schritt = 'ende';
+  const pct = S.max ? Math.round(100 * S.punkte / S.max) : 0, n = pct >= 90 ? 3 : pct >= SCHWELLE ? 2 : 1, h = istHoeren(M);
+  const neu = pct >= SCHWELLE && S.vorher < SCHWELLE;
+  if (pct >= SCHWELLE) try {
+    const anz = (l, id) => l.filter(x => x.id !== id && geschafft(x.id)).length + 1;
+    if (window.LernPass && LernPass.flagSetzen) LernPass.flagSetzen(h ? 'dazhoeren' : 'dazhelfer', anz(h ? D.hoeren : D.mittler, M.id));
+  } catch (e) {}
+  try { if (window.LernApps) LernApps.saveResult({ score: S.punkte, max: S.max, label: `${S.punkte} / ${S.max} · ${M.titel}`, thema: M.id }); } catch (e) {}
+  if (window.LW && LW.beschaeftigt) LW.beschaeftigt(false);
+  const danke = h ? '' : `<div class="danke"><span class="ava">${ava(M.fuer)}</span><span>${pct >= SCHWELLE ? '„Thank you so much! You\'re a great helper! 💛“' : '„Thanks for trying! Let\'s do it again together.“'}</span></div>`;
+  const skript = h ? `<div class="karte"><b>📄 The text · Der Text</b> <button type="button" class="klappe" data-en>${S.enAuf ? 'English aus' : '🇬🇧 + English'}</button>
+      <div class="dok gespraech skript">${M.zeilen.map(z => `<p><span class="wer">${ava(z.wer)} ${esc(z.wer)}:</span> ${esc(z.de)}${S.enAuf ? `<br><span class="en-zeile">${esc(z.en)}</span>` : ''}</p>`).join('')}</div></div>` : '';
+  $app.innerHTML = `<div class="kopf"><button type="button" class="knopf" data-start aria-label="Zur Übersicht">‹ 🤝</button><div><h2>${esc(M.ico)} ${esc(M.titel)}</h2><div class="en">${esc(M.en)}</div></div></div>
+    <div class="karte ende"><div class="gross" aria-label="${n} Sterne">${sternHTML(n)}</div>
+      <h2 style="font:400 1.6rem 'Fredoka One','Nunito',sans-serif;color:var(--gold);margin:.3rem 0">${pct} %</h2>
+      <p class="sub">${S.punkte} von ${S.max} richtig</p>${danke}
+      ${neu ? `<p style="font-weight:900;color:var(--gold)">🪪 Neuer Stempel im Helfer-Pass!</p><div style="width:90px;margin:0 auto"><span class="stempel da neu" style="font-size:2.4rem">${esc(M.ico)}</span></div>` : ''}
+      ${pct < SCHWELLE ? '<p class="legende">Tip: Read (or listen) again slowly. With 70 % you get the stamp!</p>' : ''}
+      <div class="zeile"><button type="button" class="knopf gold" data-nochmal>🔁 Nochmal · Again</button><button type="button" class="knopf" data-start>🤝 Übersicht</button></div></div>${skript}`;
+}
+
+/* ── Bedienung ───────────────────────────────────────────────────── */
+$app.addEventListener('click', e => {
+  const t = e.target.closest('button');
+  if (!t) return;
+  const d = t.dataset;
+  if (d.reiter) { reiter = d.reiter; return zeigeStart(); }
+  if (d.m) return oeffne(d.m);
+  if (t.hasAttribute('data-start')) return zeigeStart();
+  if (t.hasAttribute('data-test')) { stopp(); return sprich('Hallo! Kannst du mich gut verstehen?', 'Frau Berger'); }
+  if (t.hasAttribute('data-play')) return abspielen();
+  if (t.hasAttribute('data-langsam')) { langsam = !langsam; t.classList.toggle('an', langsam); t.setAttribute('aria-pressed', langsam); return; }
+  if (t.hasAttribute('data-dok')) { S.dokAuf = !S.dokAuf; const n = S.nr; zeigeAufgabeErhalten(n); return; }
+  if (d.wahl !== undefined) return waehle(+d.wahl);
+  if (t.hasAttribute('data-pruefen')) return pruefen();
+  if (t.hasAttribute('data-tipp')) { document.getElementById('tipp').textContent = '💡 ' + (M.aufgaben[S.nr].tipp || ''); t.disabled = true; return; }
+  if (d.rein !== undefined) { if (S.fertig) return; const x = S.pool[+d.rein]; x.weg = true; S.gebaut.push(x); return baueZeichnen(); }
+  if (d.raus !== undefined) { if (S.fertig) return; const x = S.gebaut.splice(+d.raus, 1)[0]; x.weg = false; return baueZeichnen(); }
+  if (t.hasAttribute('data-muster')) {
+    const a = M.aufgaben[S.nr];
+    document.getElementById('muster').innerHTML = `<div class="muster">💡 ${esc(a.muster)}</div><div class="check"><p class="legende">Did you say this? · Hast du das gesagt?</p>
+      ${(a.punkte || []).map(p => `<label><input type="checkbox"> ${esc(p)}</label>`).join('')}</div>`;
+    t.disabled = true; return;
+  }
+  if (t.hasAttribute('data-weiter')) { stopp(); S.nr++; return zeigeAufgabe(); }
+  if (t.hasAttribute('data-nochmal')) return oeffne(M.id);
+  if (t.hasAttribute('data-en')) { S.enAuf = !S.enAuf; return zeigeEnde(); }
+});
+// Text ein-/ausklappen, ohne die laufende Aufgabe neu zu mischen
+function zeigeAufgabeErhalten() {
+  const knopf = document.querySelector('[data-dok]'), dok = document.querySelector('.dok');
+  if (S.dokAuf && !dok) knopf.insertAdjacentHTML('afterend', dokHTML()); else if (!S.dokAuf && dok) dok.remove();
+  knopf.textContent = (S.dokAuf ? '▾ Text verbergen' : '▸ Text zeigen') + ' · ' + (M.dok.titel || 'Text');
+}
+document.addEventListener('visibilitychange', () => { if (document.hidden) stopp(); });
+
+function passBereit() { return new Promise(r => { if (window.LernPass) return r(); window.addEventListener('lernpass:ready', () => r(), { once: true }); setTimeout(r, 4000); }); }
+(async function start() {
+  try { D = await fetch(LW.ROOT + 'daten/daz/helfer.json', { cache: 'no-cache' }).then(r => r.json()); }
+  catch (e) { $app.innerHTML = '<h1>🤝 Alltags-Helfer</h1><p class="sub">Die Missionen konnten nicht geladen werden. Prüfe das WLAN. · Please check the Wi-Fi.</p>'; return; }
+  await passBereit();
+  const st = new URLSearchParams(location.search).get('stufe'), m = st && finde(st);
+  if (m) { reiter = istHoeren(m) ? 'hoeren' : 'mittler'; oeffne(m.id); } else zeigeStart();
+})();
+</script>
+<script src="../../gemeinsam/navbar.js"></script>
+</body>
+</html>

@@ -52,6 +52,8 @@ Live am iPad über das Symbol auf dem Home-Bildschirm, Test in Safari.
 | 45 | Story zu Ende spielen (Verstehen, Satz bauen) mit ≥ 70 % | Sterne und %, „Neuer Sticker“; in der Bibliothek Sticker im Album, Wortschatz-Zähler, ⚡ Wort-Blitz ist offen |
 | 46 | ⚡ Wort-Blitz eine Runde (60 s) | Zeit läuft ab, 🔥-Combo, Ergebnis mit Rekord; zweite Runde zeigt den Rekord |
 | 47 | Nach dem Worker-Update: Admin → Gruppen → 📒 Laufzettel → Weitere Lernwege → „+ Freigabe für …“ → „🃏 Gruppe · Karte NN“ des Kindes, veröffentlichen | nur dieses iPad zeigt „Mein Laufzettel“ mit dem DaZ-Weg (nach 2–3 Min. bzw. Neuladen), andere iPads der Gruppe nicht |
+| 49 | `apps/daz/daz-helfer.html`: Mittler-Mission „Der neue Junge“ ganz spielen (Antippen, Notiz tippen, Satz bauen, Musterlösung) | Text bleibt sichtbar, Notiz „9.15“ zählt als richtig, am Ende Danke und Stempel im Helfer-Pass |
+| 50 | Reiter 🎧 Listening → „🔈 Test the voice“, dann eine Hör-Mission mit ▶ und 🐢 | deutsche Stimme (mit „Erweitert“-Stimme deutlich besser), zwei Sprecher klingen verschieden; am Ende Text mit Englisch |
 | 48 | DaZ-Weg: Kapitel 1 ganz schaffen (Story, Level 1 Wörter + Sätze, Level 2) | 🎁 am Knoten hüpft, in der Karte „Einsammeln“ → Truhe im Pass auf der Startseite |
 
 **Nur in der Testumgebung zusätzlich:** Oben steht „🧪 TEST · vXX“. Im Admin eine Kleinigkeit ändern und

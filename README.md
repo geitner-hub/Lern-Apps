@@ -214,6 +214,17 @@ aus dem Englischen erklärt; Grammatik (sein/haben, Artikel, Verb an Position 2,
   ⚡ Wort-Blitz (60 s, Wörter aus geschafften Geschichten, Combo ×2/×3, Rekord `lernwelt-daz-blitz`, XP ohne Thema) · Abzeichen über
   `flagSetzen('dazstories')` (Leseratte 1, Bücherwurm 4 → Goldenes Geschichtenbuch, Zuhause in Neustadt 8 → Begleiter „Biscuit“) und
   `flagSetzen('wortblitz')` (Blitzschnell: 20 Wörter in einer Runde). Album, Sterne und Wortschatz kommen aus dem Lernstand.
+- **Alltags-Helfer** (v144) `apps/daz/daz-helfer.html[?stufe=…]`, Inhalte `daten/daz/helfer.json` (eigene Texte), Katalog `daz.6.alltag`:
+  🤝 16 Mittler-Missionen `daz.6.alltag.mittler-N` (je Kapitel zwei): Das Kind hilft Oma Rose, Opa Bill (England), Sam (Irland) oder dem Touristen
+  Mr Brown. Ein deutsches Dokument (`dok.art`: gespraech, zettel, brief, schild, sms, fahrplan, preise, plakat, anzeige) bleibt sichtbar; Aufgaben
+  `wahl` (englische Frage → englische Antwort, `o[0]` richtig), `notiz` (Wichtiges notieren, `a` = erlaubte Antworten; Groß/klein, Satzzeichen,
+  Umlaute, „Uhr/Euro/pm“ egal), `sagen` (Englisch → deutscher Satz aus Wortkarten, oft 3. Person „Er heißt …“), `frei` (eigene Worte auf Englisch,
+  Muster + Checkliste, zählt nicht). 🎧 8 Hör-Missionen `daz.6.alltag.hoeren-N` (je Kapitel eine): deutscher Hörtext über die iPad-Stimme
+  (beste deutsche Stimme, „Erweitert/Premium“ bevorzugt, Sprecher mit eigener Stimme, 🐢 langsam), Fragen auf Englisch, danach Text zum Mitlesen;
+  ohne deutsche Stimme Text zum Lesen. Jede Mission hat mindestens 5 gewertete Aufgaben. Motivation: Helfer-Pass (Stempel aus dem Lernstand),
+  Danke der Person, Abzeichen `flagSetzen('dazhelfer')` (Hilfsbereit 1, Brückenbauer 16) und `flagSetzen('dazhoeren')` (Hör-Profi 8 → Goldene Kopfhörer).
+  Im Weg je Kapitel: `daz-kN-mittler-a` (Pflicht), `daz-kN-mittler-b` oder `daz-kN-hoeren` (Wahl, eins davon).
+  **Bessere Stimme:** Auf dem iPad Einstellungen → Bedienungshilfen → Gesprochene Inhalte → Stimmen → Deutsch → eine Stimme „(Erweitert)“ laden.
 - **Übungen** im Baukasten `daten/inhalte/daz/daz.6.grundlagen.json`, je Kapitel 4 Stufen: `kN-woerter` und `kN-saetze` (⭐ Level 1: zuordnen,
   antippen, ordnen), `kN-mittel` (⭐⭐ Level 2: Formen und Nomen mit Artikel tippen), `kN-schwer` (⭐⭐⭐ Level 3: ganze Sätze aus dem Englischen
   schreiben, längere Sätze ordnen; Antworten mit Varianten ohne Komma, ss für ß, ae/oe/ue). Grammatik aller Kapitel unter „So geht's“ (`hilfe`).
