@@ -1878,6 +1878,48 @@
      ]
     },
     {
+     "id": "daz.alltag",
+     "titel": "Sprachmittlung und Hören",
+     "themen": [
+      {
+       "id": "daz.6.alltag",
+       "titel": "Alltags-Helfer: Sprachmittlung und Hören",
+       "klasse": 6,
+       "quelle": {"app": "apps/daz/daz-helfer.html"},
+       "ergebnis": ["daz-helfer.html"],
+       "lehrplan": "DaZ A0–A1: Sprachmittlung im Alltag (Deutsch ↔ Englisch), Hörverstehen mit englischen Fragen",
+       "dauer": 10,
+       "einsatz": "DaZ-Lernweg: je Kapitel zwei Mittler-Missionen und eine Hör-Mission",
+       "stufen": [
+        { "id": "daz.6.alltag.mittler-1", "titel": "🤝 1 · Der neue Junge" },
+        { "id": "daz.6.alltag.mittler-2", "titel": "🤝 2 · Das Formular" },
+        { "id": "daz.6.alltag.mittler-3", "titel": "🤝 3 · Die Einladung" },
+        { "id": "daz.6.alltag.mittler-4", "titel": "🤝 4 · Die Nachbarin" },
+        { "id": "daz.6.alltag.mittler-5", "titel": "🤝 5 · Der Elternbrief" },
+        { "id": "daz.6.alltag.mittler-6", "titel": "🤝 6 · Planänderung" },
+        { "id": "daz.6.alltag.mittler-7", "titel": "🤝 7 · Der Busfahrplan" },
+        { "id": "daz.6.alltag.mittler-8", "titel": "🤝 8 · Die Nachricht von Jonas" },
+        { "id": "daz.6.alltag.mittler-9", "titel": "🤝 9 · Die Preisliste" },
+        { "id": "daz.6.alltag.mittler-10", "titel": "🤝 10 · An der Kasse" },
+        { "id": "daz.6.alltag.mittler-11", "titel": "🤝 11 · Das Plakat" },
+        { "id": "daz.6.alltag.mittler-12", "titel": "🤝 12 · Zwei neue Freunde" },
+        { "id": "daz.6.alltag.mittler-13", "titel": "🤝 13 · Am Bahnhof" },
+        { "id": "daz.6.alltag.mittler-14", "titel": "🤝 14 · Der Weg zum Rathaus" },
+        { "id": "daz.6.alltag.mittler-15", "titel": "🤝 15 · Beim Kinderarzt" },
+        { "id": "daz.6.alltag.mittler-16", "titel": "🤝 16 · In der Apotheke" },
+        { "id": "daz.6.alltag.hoeren-1", "titel": "🎧 1 · Eine neue Schülerin" },
+        { "id": "daz.6.alltag.hoeren-2", "titel": "🎧 2 · Eine Nachricht auf dem Handy" },
+        { "id": "daz.6.alltag.hoeren-3", "titel": "🎧 3 · Eine Durchsage in der Schule" },
+        { "id": "daz.6.alltag.hoeren-4", "titel": "🎧 4 · Pläne für Samstag" },
+        { "id": "daz.6.alltag.hoeren-5", "titel": "🎧 5 · Im Supermarkt" },
+        { "id": "daz.6.alltag.hoeren-6", "titel": "🎧 6 · Das Konzert" },
+        { "id": "daz.6.alltag.hoeren-7", "titel": "🎧 7 · Im Bus" },
+        { "id": "daz.6.alltag.hoeren-8", "titel": "🎧 8 · Ein Anruf beim Arzt" }
+       ]
+      }
+     ]
+    },
+    {
      "id": "daz.grundlagen",
      "titel": "Grundlagen",
      "themen": [

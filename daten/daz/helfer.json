@@ -1,0 +1,2206 @@
+{
+ "version": 1,
+ "titel": "Alltags-Helfer",
+ "hinweis": "DaZ: Sprachmittlung (Mediation) und Hören, Deutsch ↔ Englisch, Niveau A0–A1. Eigene Texte. Stufen-IDs daz.6.alltag.mittler-N / daz.6.alltag.hoeren-N, nie umbenennen. wahl: o[0] richtig · notiz: a = erlaubte Antworten · sagen: deutscher Satz aus Wortkarten (extra = Ablenker) · frei: zählt nicht (Muster + Checkliste).",
+ "personen": {
+  "Oma Rose": "👵",
+  "Opa Bill": "👴",
+  "Sam": "🧒",
+  "Mr Brown": "🧳",
+  "Frau Berger": "👩‍🏫",
+  "Jonas": "👦",
+  "Lily": "👧",
+  "Mara": "👧🏽",
+  "Frau Kaya": "👩‍🦱",
+  "Verkäuferin": "👩‍🍳",
+  "Mann": "👨",
+  "Sabine": "👩",
+  "Durchsage": "📢",
+  "Arzthelferin": "👩‍⚕️",
+  "Busfahrer": "🚌"
+ },
+ "mittler": [
+  {
+   "id": "daz.6.alltag.mittler-1",
+   "nr": 1,
+   "kapitel": 1,
+   "titel": "Der neue Junge",
+   "en": "The new boy",
+   "ico": "🏫",
+   "fuer": "Sam",
+   "intro": "Sam is new in your class. He comes from Ireland and doesn't speak German yet. Mrs Berger talks to him. Help Sam!",
+   "dok": {
+    "art": "gespraech",
+    "titel": "Im Klassenzimmer",
+    "zeilen": [
+     {
+      "wer": "Frau Berger",
+      "text": "Guten Morgen, Sam! Willkommen in der Klasse 6b."
+     },
+     {
+      "wer": "Frau Berger",
+      "text": "Ich bin Frau Berger, deine Lehrerin."
+     },
+     {
+      "wer": "Frau Berger",
+      "text": "Du sitzt neben Jonas."
+     },
+     {
+      "wer": "Frau Berger",
+      "text": "Wir haben jetzt Mathe. Die Pause ist um 9:15 Uhr."
+     }
+    ]
+   },
+   "aufgaben": [
+    {
+     "art": "wahl",
+     "wer": "Sam",
+     "f": "Who is she?",
+     "o": [
+      "She is our teacher, Mrs Berger.",
+      "She is Jonas' mum.",
+      "She is the school nurse."
+     ]
+    },
+    {
+     "art": "wahl",
+     "wer": "Sam",
+     "f": "Where do I sit?",
+     "o": [
+      "Next to Jonas.",
+      "Next to the window.",
+      "Next to Mrs Berger."
+     ]
+    },
+    {
+     "art": "notiz",
+     "wer": "Sam",
+     "f": "What lesson do we have now?",
+     "feld": "Lesson",
+     "a": [
+      "maths",
+      "math",
+      "mathe",
+      "mathematik"
+     ],
+     "tipp": "Mathe = maths"
+    },
+    {
+     "art": "notiz",
+     "wer": "Sam",
+     "f": "When is the break?",
+     "feld": "Break at",
+     "a": [
+      "9:15",
+      "915",
+      "viertel nach neun",
+      "quarter past nine"
+     ],
+     "tipp": "Look for the numbers."
+    },
+    {
+     "art": "sagen",
+     "wer": "Sam",
+     "en": "Please tell her: \"My name is Sam. I come from Ireland.\"",
+     "de": "Er heißt Sam. Er kommt aus Irland.",
+     "extra": [
+      "heiße",
+      "komme"
+     ],
+     "tipp": "You talk ABOUT Sam: er heißt, er kommt."
+    },
+    {
+     "art": "frei",
+     "f": "Tell Sam in English what Mrs Berger said.",
+     "muster": "She says welcome to class 6b. She is our teacher, Mrs Berger. You sit next to Jonas. Now we have maths. The break is at 9:15.",
+     "punkte": [
+      "welcome / she is our teacher",
+      "sit next to Jonas",
+      "maths now",
+      "break at 9:15"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "daz.6.alltag.mittler-2",
+   "nr": 2,
+   "kapitel": 1,
+   "titel": "Das Formular",
+   "en": "The form",
+   "ico": "📝",
+   "fuer": "Oma Rose",
+   "intro": "Granny Rose is visiting from England. She wants to sign you up for a swimming course. The form is in German. Help her!",
+   "dok": {
+    "art": "zettel",
+    "titel": "Anmeldung – Schwimmkurs für Kinder",
+    "zeilen": [
+     "Name: ____________   Vorname: ____________",
+     "Alter: ______   Telefonnummer: ______________",
+     "Unterschrift der Eltern: ______________",
+     "Bitte bis Freitag im Sekretariat abgeben.",
+     "Der Kurs kostet 20 Euro."
+    ]
+   },
+   "aufgaben": [
+    {
+     "art": "wahl",
+     "wer": "Oma Rose",
+     "f": "What is „Vorname“?",
+     "o": [
+      "First name",
+      "Last name",
+      "Address"
+     ]
+    },
+    {
+     "art": "wahl",
+     "wer": "Oma Rose",
+     "f": "What is „Alter“?",
+     "o": [
+      "Age",
+      "Address",
+      "School class"
+     ]
+    },
+    {
+     "art": "wahl",
+     "wer": "Oma Rose",
+     "f": "What is „Unterschrift“?",
+     "o": [
+      "Signature",
+      "Phone number",
+      "Date of birth"
+     ]
+    },
+    {
+     "art": "notiz",
+     "wer": "Oma Rose",
+     "f": "When do we have to give it back?",
+     "feld": "Day",
+     "a": [
+      "freitag",
+      "friday",
+      "fr",
+      "fri",
+      "bis freitag"
+     ],
+     "tipp": "bis Freitag = by …"
+    },
+    {
+     "art": "notiz",
+     "wer": "Oma Rose",
+     "f": "How much is the course?",
+     "feld": "Price",
+     "a": [
+      "20",
+      "zwanzig",
+      "twenty",
+      "20 euro",
+      "20€"
+     ],
+     "tipp": "Look for „Euro“."
+    },
+    {
+     "art": "sagen",
+     "wer": "Oma Rose",
+     "en": "Tell the secretary: \"Lily is twelve years old.\"",
+     "de": "Lily ist zwölf Jahre alt.",
+     "extra": [
+      "bin",
+      "hat"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "daz.6.alltag.mittler-3",
+   "nr": 3,
+   "kapitel": 2,
+   "titel": "Die Einladung",
+   "en": "The invitation",
+   "ico": "🎂",
+   "fuer": "Oma Rose",
+   "intro": "Lily gets a message on her phone. Granny Rose is curious: \"What does it say?\"",
+   "dok": {
+    "art": "sms",
+    "titel": "Sabine (Mama von Jonas)",
+    "zeilen": [
+     "Hallo Lily! Wir feiern am Samstag den Geburtstag von Jonas. Er wird zwölf. 🎉",
+     "Die Party beginnt um 15 Uhr bei uns zu Hause.",
+     "Dein Bruder Max darf auch kommen! Liebe Grüße, Sabine"
+    ]
+   },
+   "aufgaben": [
+    {
+     "art": "wahl",
+     "wer": "Oma Rose",
+     "f": "What is the message about?",
+     "o": [
+      "A birthday party for Jonas",
+      "A football match",
+      "A school trip"
+     ]
+    },
+    {
+     "art": "notiz",
+     "wer": "Oma Rose",
+     "f": "Which day is the party?",
+     "feld": "Day",
+     "a": [
+      "samstag",
+      "saturday",
+      "sa",
+      "sat"
+     ]
+    },
+    {
+     "art": "notiz",
+     "wer": "Oma Rose",
+     "f": "What time does it start?",
+     "feld": "Time",
+     "a": [
+      "15",
+      "15:00",
+      "3",
+      "3pm",
+      "three",
+      "drei"
+     ],
+     "tipp": "15 Uhr = 3 pm"
+    },
+    {
+     "art": "wahl",
+     "wer": "Oma Rose",
+     "f": "Who is Sabine?",
+     "o": [
+      "Jonas' mum",
+      "Jonas' sister",
+      "Your teacher"
+     ]
+    },
+    {
+     "art": "wahl",
+     "wer": "Oma Rose",
+     "f": "Can Max come too?",
+     "o": [
+      "Yes, he can.",
+      "No, he can't.",
+      "Only if he is twelve."
+     ]
+    },
+    {
+     "art": "sagen",
+     "wer": "Oma Rose",
+     "en": "Write back: \"Thank you! Lily and Max are coming.\"",
+     "de": "Danke! Lily und Max kommen.",
+     "extra": [
+      "kommt",
+      "kommst"
+     ]
+    },
+    {
+     "art": "frei",
+     "f": "Tell Granny Rose in English what the message says.",
+     "muster": "Jonas has his birthday party on Saturday. He is twelve. It starts at 3 pm at his house. Max can come too.",
+     "punkte": [
+      "birthday party Jonas",
+      "Saturday",
+      "3 pm / 15 Uhr",
+      "Max can come"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "daz.6.alltag.mittler-4",
+   "nr": 4,
+   "kapitel": 2,
+   "titel": "Die Nachbarin",
+   "en": "The neighbour",
+   "ico": "🏡",
+   "fuer": "Oma Rose",
+   "intro": "Your neighbour Mrs Kaya meets Granny Rose on the stairs. They can't understand each other. You help both!",
+   "dok": {
+    "art": "gespraech",
+    "titel": "Im Treppenhaus",
+    "zeilen": [
+     {
+      "wer": "Frau Kaya",
+      "text": "Guten Tag! Sind Sie die Oma von Lily?"
+     },
+     {
+      "wer": "Oma Rose",
+      "text": "Hello! Yes, I'm her grandma. I live in London."
+     },
+     {
+      "wer": "Frau Kaya",
+      "text": "Wie schön! Wie lange bleiben Sie hier?"
+     },
+     {
+      "wer": "Oma Rose",
+      "text": "Two weeks."
+     },
+     {
+      "wer": "Frau Kaya",
+      "text": "Herzlich willkommen in Neustadt!"
+     }
+    ]
+   },
+   "aufgaben": [
+    {
+     "art": "wahl",
+     "wer": "Oma Rose",
+     "f": "What does she ask first?",
+     "o": [
+      "If I am Lily's grandma.",
+      "Where the bakery is.",
+      "What my name is."
+     ]
+    },
+    {
+     "art": "sagen",
+     "wer": "Oma Rose",
+     "en": "Tell her: \"Yes, I'm her grandma.\"",
+     "de": "Ja, das ist Lilys Oma.",
+     "extra": [
+      "bin",
+      "Opa"
+     ],
+     "tipp": "You talk ABOUT Granny: das ist …"
+    },
+    {
+     "art": "sagen",
+     "wer": "Oma Rose",
+     "en": "And: \"I live in London.\"",
+     "de": "Sie wohnt in London.",
+     "extra": [
+      "wohne",
+      "Er"
+     ]
+    },
+    {
+     "art": "wahl",
+     "wer": "Oma Rose",
+     "f": "What does she ask now?",
+     "o": [
+      "How long are you staying?",
+      "How old are you?",
+      "Do you like Germany?"
+     ]
+    },
+    {
+     "art": "sagen",
+     "wer": "Oma Rose",
+     "en": "Tell her: \"Two weeks.\"",
+     "de": "Sie bleibt zwei Wochen.",
+     "extra": [
+      "bleibe",
+      "drei"
+     ]
+    },
+    {
+     "art": "wahl",
+     "wer": "Oma Rose",
+     "f": "And what does she say at the end?",
+     "o": [
+      "Welcome to Neustadt!",
+      "Goodbye, see you tomorrow!",
+      "Have a nice trip!"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "daz.6.alltag.mittler-5",
+   "nr": 5,
+   "kapitel": 3,
+   "titel": "Der Elternbrief",
+   "en": "The letter from school",
+   "ico": "🦁",
+   "fuer": "Oma Rose",
+   "intro": "Granny Rose looks after you this week. There is a letter from school in your bag. She asks you about it.",
+   "dok": {
+    "art": "brief",
+    "titel": "Liebe Eltern,",
+    "zeilen": [
+     "am Dienstag machen wir einen Ausflug in den Zoo.",
+     "Wir treffen uns um 8 Uhr am Bahnhof.",
+     "Bitte geben Sie Ihrem Kind 5 Euro, ein Pausenbrot und eine Trinkflasche mit.",
+     "Wir sind um 14 Uhr zurück.",
+     "Viele Grüße, Frau Berger"
+    ]
+   },
+   "aufgaben": [
+    {
+     "art": "wahl",
+     "wer": "Oma Rose",
+     "f": "What is the letter about?",
+     "o": [
+      "A school trip to the zoo",
+      "A school party",
+      "A parents' evening"
+     ]
+    },
+    {
+     "art": "notiz",
+     "wer": "Oma Rose",
+     "f": "Which day?",
+     "feld": "Day",
+     "a": [
+      "dienstag",
+      "tuesday",
+      "di",
+      "tue",
+      "tues"
+     ]
+    },
+    {
+     "art": "notiz",
+     "wer": "Oma Rose",
+     "f": "Where do you meet?",
+     "feld": "Meeting point",
+     "a": [
+      "bahnhof",
+      "am bahnhof",
+      "station",
+      "train station",
+      "at the station",
+      "railway station"
+     ]
+    },
+    {
+     "art": "notiz",
+     "wer": "Oma Rose",
+     "f": "How much money do you need?",
+     "feld": "Money",
+     "a": [
+      "5",
+      "fünf",
+      "five",
+      "5 euro",
+      "5€"
+     ]
+    },
+    {
+     "art": "wahl",
+     "wer": "Oma Rose",
+     "f": "What else do you need?",
+     "o": [
+      "A sandwich and a water bottle",
+      "A swimsuit and a towel",
+      "A pen and a book"
+     ]
+    },
+    {
+     "art": "notiz",
+     "wer": "Oma Rose",
+     "f": "When are you back?",
+     "feld": "Back at",
+     "a": [
+      "14",
+      "14:00",
+      "2",
+      "2pm",
+      "two",
+      "zwei"
+     ]
+    },
+    {
+     "art": "sagen",
+     "wer": "Oma Rose",
+     "en": "Ask Mrs Berger: \"Where is the zoo?\"",
+     "de": "Wo ist der Zoo?",
+     "extra": [
+      "Wer",
+      "die"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "daz.6.alltag.mittler-6",
+   "nr": 6,
+   "kapitel": 3,
+   "titel": "Planänderung",
+   "en": "A change in the timetable",
+   "ico": "🎨",
+   "fuer": "Sam",
+   "intro": "There is a note on the classroom door. Sam can't read it. He asks you.",
+   "dok": {
+    "art": "schild",
+    "titel": "Achtung, Klasse 6b!",
+    "zeilen": [
+     "Morgen fällt Sport aus.",
+     "Wir haben Kunst in Raum 12.",
+     "Bitte bringt Farben und einen Pinsel mit."
+    ]
+   },
+   "aufgaben": [
+    {
+     "art": "wahl",
+     "wer": "Sam",
+     "f": "What happens tomorrow?",
+     "o": [
+      "There is no PE.",
+      "There is no school.",
+      "We have PE twice."
+     ]
+    },
+    {
+     "art": "notiz",
+     "wer": "Sam",
+     "f": "What do we have instead?",
+     "feld": "Subject",
+     "a": [
+      "kunst",
+      "art"
+     ]
+    },
+    {
+     "art": "notiz",
+     "wer": "Sam",
+     "f": "Which room?",
+     "feld": "Room",
+     "a": [
+      "12",
+      "zwölf",
+      "twelve",
+      "raum 12",
+      "room 12"
+     ]
+    },
+    {
+     "art": "wahl",
+     "wer": "Sam",
+     "f": "What do we need?",
+     "o": [
+      "Paints and a brush",
+      "A football and trainers",
+      "A ruler and a pen"
+     ]
+    },
+    {
+     "art": "sagen",
+     "wer": "Sam",
+     "en": "Tell Jonas: \"I have no brush.\"",
+     "de": "Er hat keinen Pinsel.",
+     "extra": [
+      "kein",
+      "habe"
+     ],
+     "tipp": "der Pinsel → er hat keinen Pinsel"
+    },
+    {
+     "art": "frei",
+     "f": "Explain the note to Sam in English.",
+     "muster": "Tomorrow there is no PE. We have art in room 12. Bring paints and a brush.",
+     "punkte": [
+      "no PE / sport",
+      "art",
+      "room 12",
+      "paints and a brush"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "daz.6.alltag.mittler-7",
+   "nr": 7,
+   "kapitel": 4,
+   "titel": "Der Busfahrplan",
+   "en": "The bus timetable",
+   "ico": "🚌",
+   "fuer": "Oma Rose",
+   "intro": "Granny Rose wants to take the bus to the station. You look at the timetable together.",
+   "dok": {
+    "art": "fahrplan",
+    "titel": "Linie 5: Schule → Bahnhof",
+    "zeilen": [
+     "Montag bis Freitag:  7:10 · 7:40 · 13:20 · 15:50",
+     "Samstag:  9:00 · 12:00",
+     "Sonntag:  kein Bus",
+     "Fahrzeit: 12 Minuten"
+    ]
+   },
+   "aufgaben": [
+    {
+     "art": "notiz",
+     "wer": "Oma Rose",
+     "f": "When is the first bus on a Monday?",
+     "feld": "Time",
+     "a": [
+      "7:10",
+      "710"
+     ]
+    },
+    {
+     "art": "wahl",
+     "wer": "Oma Rose",
+     "f": "Is there a bus on Sunday?",
+     "o": [
+      "No, there isn't.",
+      "Yes, at 9:00.",
+      "Yes, every hour."
+     ]
+    },
+    {
+     "art": "notiz",
+     "wer": "Oma Rose",
+     "f": "It's Saturday at 10 o'clock. When is the next bus?",
+     "feld": "Next bus",
+     "a": [
+      "12:00",
+      "12",
+      "1200",
+      "zwölf",
+      "twelve"
+     ]
+    },
+    {
+     "art": "notiz",
+     "wer": "Oma Rose",
+     "f": "How long is the ride?",
+     "feld": "Minutes",
+     "a": [
+      "12",
+      "12 minuten",
+      "12 minutes",
+      "zwölf",
+      "twelve"
+     ]
+    },
+    {
+     "art": "sagen",
+     "wer": "Oma Rose",
+     "en": "Ask the driver: \"Does this bus go to the station?\"",
+     "de": "Fährt der Bus zum Bahnhof?",
+     "extra": [
+      "Wo",
+      "fahre"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "daz.6.alltag.mittler-8",
+   "nr": 8,
+   "kapitel": 4,
+   "titel": "Die Nachricht von Jonas",
+   "en": "A message from Jonas",
+   "ico": "⚽",
+   "fuer": "Sam",
+   "intro": "Sam got a message from Jonas. He asks you: \"Can you help me? What does he want?\"",
+   "dok": {
+    "art": "sms",
+    "titel": "Jonas",
+    "zeilen": [
+     "Hi Sam! Morgen um 16 Uhr Fußball im Park? ⚽",
+     "Ich bringe den Ball mit. Wir spielen bis 18 Uhr.",
+     "Danach essen wir Pizza bei mir. 🍕"
+    ]
+   },
+   "aufgaben": [
+    {
+     "art": "notiz",
+     "wer": "Sam",
+     "f": "What time do we meet?",
+     "feld": "Time",
+     "a": [
+      "16",
+      "16:00",
+      "4",
+      "4pm",
+      "four",
+      "vier"
+     ]
+    },
+    {
+     "art": "notiz",
+     "wer": "Sam",
+     "f": "Where?",
+     "feld": "Place",
+     "a": [
+      "park",
+      "im park",
+      "in the park",
+      "the park"
+     ]
+    },
+    {
+     "art": "wahl",
+     "wer": "Sam",
+     "f": "Who brings the ball?",
+     "o": [
+      "Jonas",
+      "Sam",
+      "Nobody"
+     ]
+    },
+    {
+     "art": "notiz",
+     "wer": "Sam",
+     "f": "Until when do we play?",
+     "feld": "Until",
+     "a": [
+      "18",
+      "18:00",
+      "6",
+      "6pm",
+      "six",
+      "sechs"
+     ]
+    },
+    {
+     "art": "wahl",
+     "wer": "Sam",
+     "f": "And after football?",
+     "o": [
+      "We eat pizza at Jonas' house.",
+      "We go to the cinema.",
+      "We do homework."
+     ]
+    },
+    {
+     "art": "sagen",
+     "wer": "Sam",
+     "en": "Help me write back: \"Cool! I'm coming.\"",
+     "de": "Cool! Ich komme.",
+     "extra": [
+      "kommt",
+      "Er"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "daz.6.alltag.mittler-9",
+   "nr": 9,
+   "kapitel": 5,
+   "titel": "Die Preisliste",
+   "en": "The price list",
+   "ico": "🥐",
+   "fuer": "Oma Rose",
+   "intro": "You are at the bakery with Granny Rose. She looks at the price list but doesn't understand it.",
+   "dok": {
+    "art": "preise",
+    "titel": "Bäckerei Sonne",
+    "zeilen": [
+     "Brezel ........ 0,90 €",
+     "Brötchen ...... 0,50 €",
+     "Croissant ..... 1,30 €",
+     "Käsebrötchen .. 2,20 €",
+     "Apfelsaft ..... 1,80 €",
+     "Kakao ......... 2,00 €",
+     "⭐ Heute im Angebot: 3 Brötchen für 1 Euro!"
+    ]
+   },
+   "aufgaben": [
+    {
+     "art": "notiz",
+     "wer": "Oma Rose",
+     "f": "How much is a pretzel?",
+     "feld": "Price",
+     "a": [
+      "0,90",
+      "0.90",
+      "90",
+      "90 cent",
+      "0,90 €"
+     ]
+    },
+    {
+     "art": "notiz",
+     "wer": "Oma Rose",
+     "f": "And a cheese roll?",
+     "feld": "Price",
+     "a": [
+      "2,20",
+      "2.20",
+      "220",
+      "2,20 €"
+     ]
+    },
+    {
+     "art": "wahl",
+     "wer": "Oma Rose",
+     "f": "What is the special offer today?",
+     "o": [
+      "Three bread rolls for one euro",
+      "A free hot chocolate",
+      "Two pretzels for one euro"
+     ]
+    },
+    {
+     "art": "wahl",
+     "wer": "Oma Rose",
+     "f": "I want a drink with chocolate. Which one?",
+     "o": [
+      "Kakao",
+      "Apfelsaft",
+      "Brezel"
+     ]
+    },
+    {
+     "art": "sagen",
+     "wer": "Oma Rose",
+     "en": "Tell the woman: \"I'd like two pretzels, please.\"",
+     "de": "Sie möchte zwei Brezeln, bitte.",
+     "extra": [
+      "Ich",
+      "möchtest"
+     ],
+     "tipp": "You talk ABOUT Granny: sie möchte …"
+    }
+   ]
+  },
+  {
+   "id": "daz.6.alltag.mittler-10",
+   "nr": 10,
+   "kapitel": 5,
+   "titel": "An der Kasse",
+   "en": "At the till",
+   "ico": "💶",
+   "fuer": "Oma Rose",
+   "intro": "Granny Rose is paying. The shop assistant talks to her. Help Granny!",
+   "dok": {
+    "art": "gespraech",
+    "titel": "In der Bäckerei",
+    "zeilen": [
+     {
+      "wer": "Verkäuferin",
+      "text": "Möchten Sie eine Tüte?"
+     },
+     {
+      "wer": "Verkäuferin",
+      "text": "Das macht 3,70 Euro, bitte."
+     },
+     {
+      "wer": "Oma Rose",
+      "text": "Oh, I only have a 20-euro note."
+     },
+     {
+      "wer": "Verkäuferin",
+      "text": "Kein Problem. Haben Sie vielleicht 70 Cent klein?"
+     }
+    ]
+   },
+   "aufgaben": [
+    {
+     "art": "wahl",
+     "wer": "Oma Rose",
+     "f": "What does she ask first?",
+     "o": [
+      "If I want a bag.",
+      "If I want a coffee.",
+      "If I am from England."
+     ]
+    },
+    {
+     "art": "notiz",
+     "wer": "Oma Rose",
+     "f": "How much is it?",
+     "feld": "Total",
+     "a": [
+      "3,70",
+      "3.70",
+      "370",
+      "3,70 €"
+     ]
+    },
+    {
+     "art": "sagen",
+     "wer": "Oma Rose",
+     "en": "Tell her: \"Yes, a bag, please.\"",
+     "de": "Ja, eine Tüte, bitte.",
+     "extra": [
+      "ein",
+      "Nein"
+     ]
+    },
+    {
+     "art": "sagen",
+     "wer": "Oma Rose",
+     "en": "Tell her: \"I only have twenty euros.\"",
+     "de": "Sie hat nur zwanzig Euro.",
+     "extra": [
+      "habe",
+      "hast"
+     ]
+    },
+    {
+     "art": "wahl",
+     "wer": "Oma Rose",
+     "f": "What does she ask at the end?",
+     "o": [
+      "If I have 70 cents in coins.",
+      "If I want a receipt.",
+      "If I can come back tomorrow."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "daz.6.alltag.mittler-11",
+   "nr": 11,
+   "kapitel": 6,
+   "titel": "Das Plakat",
+   "en": "The poster",
+   "ico": "💃",
+   "fuer": "Sam",
+   "intro": "Sam loves dancing. He sees a poster at the youth centre. \"What does it say?\"",
+   "dok": {
+    "art": "plakat",
+    "titel": "NEU im Jugendzentrum: Tanz-AG! 🎶",
+    "zeilen": [
+     "Jeden Mittwoch, 16:00 bis 17:30 Uhr",
+     "Für Kinder von 10 bis 14 Jahren",
+     "Kostenlos!",
+     "Anmeldung bei Frau Yilmaz – Telefon 0961 12345"
+    ]
+   },
+   "aufgaben": [
+    {
+     "art": "notiz",
+     "wer": "Sam",
+     "f": "Which day?",
+     "feld": "Day",
+     "a": [
+      "mittwoch",
+      "wednesday",
+      "mi",
+      "wed",
+      "every wednesday",
+      "jeden mittwoch"
+     ]
+    },
+    {
+     "art": "notiz",
+     "wer": "Sam",
+     "f": "What time does it start?",
+     "feld": "Start",
+     "a": [
+      "16",
+      "16:00",
+      "4",
+      "4pm",
+      "four",
+      "vier"
+     ]
+    },
+    {
+     "art": "wahl",
+     "wer": "Sam",
+     "f": "Am I old enough? I'm eleven.",
+     "o": [
+      "Yes – it's for children from 10 to 14.",
+      "No – it's for children from 14.",
+      "No – it's for adults."
+     ]
+    },
+    {
+     "art": "wahl",
+     "wer": "Sam",
+     "f": "What does „kostenlos“ mean?",
+     "o": [
+      "It's free.",
+      "It costs a lot.",
+      "It's closed."
+     ]
+    },
+    {
+     "art": "notiz",
+     "wer": "Sam",
+     "f": "Who do I have to call?",
+     "feld": "Name",
+     "a": [
+      "frau yilmaz",
+      "yilmaz",
+      "mrs yilmaz",
+      "ms yilmaz"
+     ]
+    },
+    {
+     "art": "sagen",
+     "wer": "Sam",
+     "en": "Ask Mrs Yilmaz: \"Can I come on Wednesday?\"",
+     "de": "Kann ich am Mittwoch kommen?",
+     "extra": [
+      "komme",
+      "Kannst"
+     ],
+     "tipp": "kann … kommen: the second verb goes to the end."
+    }
+   ]
+  },
+  {
+   "id": "daz.6.alltag.mittler-12",
+   "nr": 12,
+   "kapitel": 6,
+   "titel": "Zwei neue Freunde",
+   "en": "Two new friends",
+   "ico": "🏊",
+   "fuer": "Sam",
+   "intro": "Jonas wants to talk to Sam. But Jonas speaks German and Sam speaks English. You are in the middle!",
+   "dok": {
+    "art": "gespraech",
+    "titel": "Auf dem Schulhof",
+    "zeilen": [
+     {
+      "wer": "Jonas",
+      "text": "Sam, was machst du gern am Wochenende?"
+     },
+     {
+      "wer": "Sam",
+      "text": "I like swimming and reading comics."
+     },
+     {
+      "wer": "Jonas",
+      "text": "Cool! Wir können am Samstag ins Schwimmbad gehen."
+     },
+     {
+      "wer": "Sam",
+      "text": "Great! What time?"
+     },
+     {
+      "wer": "Jonas",
+      "text": "Um zwei Uhr. Ich hole dich ab."
+     }
+    ]
+   },
+   "aufgaben": [
+    {
+     "art": "wahl",
+     "wer": "Sam",
+     "f": "What does Jonas ask me?",
+     "o": [
+      "What I like doing at the weekend.",
+      "Where I live.",
+      "If I have brothers or sisters."
+     ]
+    },
+    {
+     "art": "sagen",
+     "wer": "Sam",
+     "en": "Tell Jonas: \"I like swimming and reading comics.\"",
+     "de": "Er schwimmt gern und er liest gern Comics.",
+     "extra": [
+      "schwimme",
+      "lese"
+     ],
+     "tipp": "er schwimmt · er liest (lesen → liest)"
+    },
+    {
+     "art": "wahl",
+     "wer": "Sam",
+     "f": "What does Jonas say now?",
+     "o": [
+      "We can go to the swimming pool on Saturday.",
+      "We can play football on Sunday.",
+      "He doesn't like swimming."
+     ]
+    },
+    {
+     "art": "sagen",
+     "wer": "Sam",
+     "en": "Ask Jonas: \"Great! What time?\"",
+     "de": "Super! Um wie viel Uhr?",
+     "extra": [
+      "Wo",
+      "Wer"
+     ]
+    },
+    {
+     "art": "notiz",
+     "wer": "Sam",
+     "f": "What time?",
+     "feld": "Time",
+     "a": [
+      "2",
+      "14",
+      "14:00",
+      "2pm",
+      "two",
+      "zwei",
+      "um zwei"
+     ]
+    },
+    {
+     "art": "wahl",
+     "wer": "Sam",
+     "f": "„Ich hole dich ab“ – what does that mean?",
+     "o": [
+      "I'll pick you up.",
+      "I'll call you.",
+      "I'll wait at the pool."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "daz.6.alltag.mittler-13",
+   "nr": 13,
+   "kapitel": 7,
+   "titel": "Am Bahnhof",
+   "en": "At the station",
+   "ico": "🚆",
+   "fuer": "Opa Bill",
+   "intro": "Grandpa Bill wants to go to Nuremberg by train. Look at the display with him.",
+   "dok": {
+    "art": "anzeige",
+    "titel": "Gleis 3",
+    "zeilen": [
+     "RE 4 nach Nürnberg – Abfahrt 10:42",
+     "⚠ Heute ca. 15 Minuten später",
+     "⚠ Der Zug fährt heute von Gleis 5"
+    ]
+   },
+   "aufgaben": [
+    {
+     "art": "notiz",
+     "wer": "Opa Bill",
+     "f": "Where does the train go?",
+     "feld": "To",
+     "a": [
+      "nürnberg",
+      "nurnberg",
+      "nuernberg",
+      "nuremberg",
+      "nach nürnberg"
+     ]
+    },
+    {
+     "art": "wahl",
+     "wer": "Opa Bill",
+     "f": "Is the train on time?",
+     "o": [
+      "No, it's about 15 minutes late.",
+      "Yes, it's on time.",
+      "No, it is cancelled."
+     ]
+    },
+    {
+     "art": "notiz",
+     "wer": "Opa Bill",
+     "f": "So when does it leave today?",
+     "feld": "New time",
+     "a": [
+      "10:57",
+      "1057",
+      "about 10:57",
+      "ca. 10:57"
+     ],
+     "tipp": "10:42 + 15 minutes"
+    },
+    {
+     "art": "notiz",
+     "wer": "Opa Bill",
+     "f": "Which platform today?",
+     "feld": "Platform",
+     "a": [
+      "5",
+      "gleis 5",
+      "platform 5",
+      "fünf",
+      "five"
+     ]
+    },
+    {
+     "art": "sagen",
+     "wer": "Opa Bill",
+     "en": "Ask the man: \"Is this the train to Nuremberg?\"",
+     "de": "Ist das der Zug nach Nürnberg?",
+     "extra": [
+      "Wo",
+      "die"
+     ]
+    },
+    {
+     "art": "frei",
+     "f": "Explain the display to Grandpa Bill.",
+     "muster": "The train to Nuremberg is about 15 minutes late. It leaves at about 10:57. Today it goes from platform 5, not 3.",
+     "punkte": [
+      "15 minutes late",
+      "about 10:57",
+      "platform 5"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "daz.6.alltag.mittler-14",
+   "nr": 14,
+   "kapitel": 7,
+   "titel": "Der Weg zum Rathaus",
+   "en": "The way to the town hall",
+   "ico": "🗺️",
+   "fuer": "Mr Brown",
+   "intro": "A tourist, Mr Brown, is lost. He asks a man for the way. You translate.",
+   "dok": {
+    "art": "gespraech",
+    "titel": "Auf der Straße",
+    "zeilen": [
+     {
+      "wer": "Mr Brown",
+      "text": "Excuse me, where is the town hall?"
+     },
+     {
+      "wer": "Mann",
+      "text": "Zum Rathaus? Gehen Sie hier geradeaus bis zur Ampel."
+     },
+     {
+      "wer": "Mann",
+      "text": "Dann gehen Sie links. Das Rathaus ist neben der Kirche."
+     },
+     {
+      "wer": "Mann",
+      "text": "Das sind ungefähr fünf Minuten."
+     }
+    ]
+   },
+   "aufgaben": [
+    {
+     "art": "sagen",
+     "wer": "Mr Brown",
+     "en": "Ask the man: \"Where is the town hall?\"",
+     "de": "Wo ist das Rathaus?",
+     "extra": [
+      "Wer",
+      "der"
+     ]
+    },
+    {
+     "art": "wahl",
+     "wer": "Mr Brown",
+     "f": "Which way do I go?",
+     "o": [
+      "Straight on to the traffic lights, then left.",
+      "Left, then straight on to the church.",
+      "Right at the traffic lights."
+     ]
+    },
+    {
+     "art": "wahl",
+     "wer": "Mr Brown",
+     "f": "What is „die Ampel“?",
+     "o": [
+      "The traffic lights",
+      "The bridge",
+      "The bus stop"
+     ]
+    },
+    {
+     "art": "wahl",
+     "wer": "Mr Brown",
+     "f": "Where exactly is the town hall?",
+     "o": [
+      "Next to the church.",
+      "Next to the station.",
+      "Behind the school."
+     ]
+    },
+    {
+     "art": "notiz",
+     "wer": "Mr Brown",
+     "f": "How many minutes?",
+     "feld": "Minutes",
+     "a": [
+      "5",
+      "fünf",
+      "five",
+      "5 minuten",
+      "5 minutes"
+     ]
+    },
+    {
+     "art": "sagen",
+     "wer": "Mr Brown",
+     "en": "Tell him: \"Thank you very much!\"",
+     "de": "Vielen Dank!",
+     "extra": [
+      "Bitte",
+      "Danke"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "daz.6.alltag.mittler-15",
+   "nr": 15,
+   "kapitel": 8,
+   "titel": "Beim Kinderarzt",
+   "en": "At the children's doctor",
+   "ico": "🩺",
+   "fuer": "Oma Rose",
+   "intro": "Your brother Max is ill. Granny Rose wants to see the doctor. There is a sign at the door.",
+   "dok": {
+    "art": "schild",
+    "titel": "Praxis Dr. Weber – Kinderärztin",
+    "zeilen": [
+     "Sprechzeiten:",
+     "Montag bis Freitag: 8 bis 12 Uhr",
+     "Dienstag und Donnerstag auch: 15 bis 18 Uhr",
+     "Mittwochnachmittag geschlossen",
+     "Bitte bringen Sie die Versichertenkarte mit!"
+    ]
+   },
+   "aufgaben": [
+    {
+     "art": "wahl",
+     "wer": "Oma Rose",
+     "f": "What kind of doctor is Dr Weber?",
+     "o": [
+      "A doctor for children",
+      "A dentist",
+      "An eye doctor"
+     ]
+    },
+    {
+     "art": "wahl",
+     "wer": "Oma Rose",
+     "f": "Can we go on Wednesday afternoon?",
+     "o": [
+      "No, it's closed.",
+      "Yes, from 3 to 6.",
+      "Yes, all day."
+     ]
+    },
+    {
+     "art": "notiz",
+     "wer": "Oma Rose",
+     "f": "It's Tuesday afternoon. When is it open?",
+     "feld": "Open",
+     "a": [
+      "15-18",
+      "15 bis 18",
+      "3-6",
+      "3 to 6",
+      "15 to 18",
+      "1518",
+      "3pm-6pm"
+     ],
+     "tipp": "Dienstag … 15 bis 18 Uhr"
+    },
+    {
+     "art": "wahl",
+     "wer": "Oma Rose",
+     "f": "What must we bring?",
+     "o": [
+      "The health insurance card",
+      "A photo",
+      "Money for the doctor"
+     ]
+    },
+    {
+     "art": "sagen",
+     "wer": "Oma Rose",
+     "en": "Tell the doctor: \"Max has a stomach ache.\"",
+     "de": "Max hat Bauchschmerzen.",
+     "extra": [
+      "ist",
+      "Kopf"
+     ]
+    },
+    {
+     "art": "sagen",
+     "wer": "Oma Rose",
+     "en": "And: \"He is very tired.\"",
+     "de": "Er ist sehr müde.",
+     "extra": [
+      "hat",
+      "Sie"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "daz.6.alltag.mittler-16",
+   "nr": 16,
+   "kapitel": 8,
+   "titel": "In der Apotheke",
+   "en": "At the pharmacy",
+   "ico": "💊",
+   "fuer": "Opa Bill",
+   "intro": "Grandpa Bill has a cough. He buys cough syrup. The label is in German.",
+   "dok": {
+    "art": "zettel",
+    "titel": "Hustensaft für Kinder und Erwachsene",
+    "zeilen": [
+     "3-mal täglich 5 ml",
+     "Nach dem Essen nehmen",
+     "Nicht für Kinder unter 6 Jahren",
+     "Kühl lagern"
+    ]
+   },
+   "aufgaben": [
+    {
+     "art": "wahl",
+     "wer": "Opa Bill",
+     "f": "What is it?",
+     "o": [
+      "Cough syrup",
+      "Eye drops",
+      "Sun cream"
+     ]
+    },
+    {
+     "art": "notiz",
+     "wer": "Opa Bill",
+     "f": "How many times a day?",
+     "feld": "Times",
+     "a": [
+      "3",
+      "drei",
+      "three",
+      "3 mal",
+      "3x",
+      "dreimal",
+      "three times"
+     ]
+    },
+    {
+     "art": "notiz",
+     "wer": "Opa Bill",
+     "f": "How much each time?",
+     "feld": "Amount",
+     "a": [
+      "5",
+      "5 ml",
+      "fünf",
+      "five"
+     ]
+    },
+    {
+     "art": "wahl",
+     "wer": "Opa Bill",
+     "f": "Before or after food?",
+     "o": [
+      "After food",
+      "Before food",
+      "It doesn't matter"
+     ]
+    },
+    {
+     "art": "wahl",
+     "wer": "Opa Bill",
+     "f": "Can Max take it? He is eight.",
+     "o": [
+      "Yes – it's not for children under 6.",
+      "No – it's only for adults.",
+      "No – he is too young."
+     ]
+    },
+    {
+     "art": "sagen",
+     "wer": "Opa Bill",
+     "en": "Ask: \"Do you have something for a headache?\"",
+     "de": "Haben Sie etwas gegen Kopfschmerzen?",
+     "extra": [
+      "Hast",
+      "Bauch"
+     ]
+    }
+   ]
+  }
+ ],
+ "hoeren": [
+  {
+   "id": "daz.6.alltag.hoeren-1",
+   "nr": 1,
+   "kapitel": 1,
+   "titel": "Eine neue Schülerin",
+   "en": "A new student",
+   "ico": "👋",
+   "art": "Im Klassenzimmer",
+   "zeilen": [
+    {
+     "wer": "Frau Berger",
+     "de": "Hallo Klasse! Heute haben wir eine neue Schülerin.",
+     "en": "Hello class! Today we have a new student."
+    },
+    {
+     "wer": "Frau Berger",
+     "de": "Sie heißt Ana und sie kommt aus Spanien.",
+     "en": "Her name is Ana and she comes from Spain."
+    },
+    {
+     "wer": "Frau Berger",
+     "de": "Sie ist elf Jahre alt.",
+     "en": "She is eleven years old."
+    },
+    {
+     "wer": "Frau Berger",
+     "de": "Ana, du sitzt neben Mara.",
+     "en": "Ana, you sit next to Mara."
+    },
+    {
+     "wer": "Frau Berger",
+     "de": "Mara, hilfst du Ana bitte?",
+     "en": "Mara, will you help Ana, please?"
+    }
+   ],
+   "aufgaben": [
+    {
+     "art": "notiz",
+     "f": "What is the new student's name?",
+     "feld": "Name",
+     "a": [
+      "ana"
+     ]
+    },
+    {
+     "art": "wahl",
+     "f": "Where does she come from?",
+     "o": [
+      "Spain",
+      "England",
+      "Italy"
+     ]
+    },
+    {
+     "art": "notiz",
+     "f": "How old is she?",
+     "feld": "Age",
+     "a": [
+      "11",
+      "elf",
+      "eleven"
+     ]
+    },
+    {
+     "art": "wahl",
+     "f": "Who does she sit next to?",
+     "o": [
+      "Mara",
+      "Jonas",
+      "Lily"
+     ]
+    },
+    {
+     "art": "wahl",
+     "f": "What should Mara do?",
+     "o": [
+      "Help Ana",
+      "Open the window",
+      "Read a story"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "daz.6.alltag.hoeren-2",
+   "nr": 2,
+   "kapitel": 2,
+   "titel": "Eine Nachricht auf dem Handy",
+   "en": "A voice message",
+   "ico": "📞",
+   "art": "Sprachnachricht",
+   "zeilen": [
+    {
+     "wer": "Sabine",
+     "de": "Hallo, hier ist Sabine, die Mama von Jonas.",
+     "en": "Hello, this is Sabine, Jonas' mum."
+    },
+    {
+     "wer": "Sabine",
+     "de": "Wir gehen heute Nachmittag in den Park.",
+     "en": "We are going to the park this afternoon."
+    },
+    {
+     "wer": "Sabine",
+     "de": "Kommt Lily mit? Wir gehen um drei Uhr los.",
+     "en": "Is Lily coming? We leave at three o'clock."
+    },
+    {
+     "wer": "Sabine",
+     "de": "Max und der Hund dürfen auch mitkommen.",
+     "en": "Max and the dog can come too."
+    },
+    {
+     "wer": "Sabine",
+     "de": "Ruf mich bitte an. Tschüss!",
+     "en": "Please call me. Bye!"
+    }
+   ],
+   "aufgaben": [
+    {
+     "art": "wahl",
+     "f": "Who is calling?",
+     "o": [
+      "Jonas' mum",
+      "Lily's teacher",
+      "The doctor"
+     ]
+    },
+    {
+     "art": "notiz",
+     "f": "Where are they going?",
+     "feld": "Place",
+     "a": [
+      "park",
+      "in den park",
+      "the park",
+      "to the park"
+     ]
+    },
+    {
+     "art": "notiz",
+     "f": "What time do they leave?",
+     "feld": "Time",
+     "a": [
+      "3",
+      "15",
+      "15:00",
+      "3pm",
+      "drei",
+      "three"
+     ]
+    },
+    {
+     "art": "wahl",
+     "f": "Who else can come?",
+     "o": [
+      "Max and the dog",
+      "Granny Rose",
+      "Mara and Sam"
+     ]
+    },
+    {
+     "art": "wahl",
+     "f": "What should Lily do?",
+     "o": [
+      "Call her back",
+      "Write a letter",
+      "Wait at home"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "daz.6.alltag.hoeren-3",
+   "nr": 3,
+   "kapitel": 3,
+   "titel": "Eine Durchsage in der Schule",
+   "en": "A school announcement",
+   "ico": "📢",
+   "art": "Durchsage",
+   "zeilen": [
+    {
+     "wer": "Durchsage",
+     "de": "Achtung, eine Durchsage!",
+     "en": "Attention, an announcement!"
+    },
+    {
+     "wer": "Durchsage",
+     "de": "Die Klasse 6b geht heute in der vierten Stunde nicht in die Turnhalle.",
+     "en": "Class 6b is not going to the gym in the fourth lesson today."
+    },
+    {
+     "wer": "Durchsage",
+     "de": "Ihr habt Unterricht in Raum 21.",
+     "en": "You have your lesson in room 21."
+    },
+    {
+     "wer": "Durchsage",
+     "de": "Bitte nehmt eure Mathebücher mit. Danke!",
+     "en": "Please bring your maths books. Thank you!"
+    }
+   ],
+   "aufgaben": [
+    {
+     "art": "notiz",
+     "f": "Which class is it for?",
+     "feld": "Class",
+     "a": [
+      "6b",
+      "6 b"
+     ]
+    },
+    {
+     "art": "wahl",
+     "f": "Which lesson?",
+     "o": [
+      "The fourth lesson",
+      "The first lesson",
+      "The last lesson"
+     ]
+    },
+    {
+     "art": "wahl",
+     "f": "Where do they NOT go?",
+     "o": [
+      "To the gym",
+      "To the library",
+      "To the playground"
+     ]
+    },
+    {
+     "art": "notiz",
+     "f": "Which room?",
+     "feld": "Room",
+     "a": [
+      "21",
+      "raum 21",
+      "room 21",
+      "einundzwanzig",
+      "twenty-one"
+     ]
+    },
+    {
+     "art": "wahl",
+     "f": "What must they bring?",
+     "o": [
+      "Their maths books",
+      "Their sports clothes",
+      "Their English books"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "daz.6.alltag.hoeren-4",
+   "nr": 4,
+   "kapitel": 4,
+   "titel": "Pläne für Samstag",
+   "en": "Plans for Saturday",
+   "ico": "🎮",
+   "art": "Gespräch",
+   "zeilen": [
+    {
+     "wer": "Jonas",
+     "de": "Lily, was machst du am Samstag?",
+     "en": "Lily, what are you doing on Saturday?"
+    },
+    {
+     "wer": "Lily",
+     "de": "Am Vormittag gehe ich mit Oma einkaufen.",
+     "en": "In the morning I go shopping with Granny."
+    },
+    {
+     "wer": "Lily",
+     "de": "Am Nachmittag habe ich Zeit.",
+     "en": "In the afternoon I am free."
+    },
+    {
+     "wer": "Jonas",
+     "de": "Super! Kommst du um vier Uhr zu mir? Wir spielen Videospiele.",
+     "en": "Great! Will you come to my house at four? We'll play video games."
+    },
+    {
+     "wer": "Lily",
+     "de": "Ja, gern! Bis wann?",
+     "en": "Yes, I'd love to! Until when?"
+    },
+    {
+     "wer": "Jonas",
+     "de": "Bis sieben. Dann essen wir zusammen.",
+     "en": "Until seven. Then we eat together."
+    }
+   ],
+   "aufgaben": [
+    {
+     "art": "wahl",
+     "f": "What does Lily do in the morning?",
+     "o": [
+      "She goes shopping with Granny.",
+      "She plays football.",
+      "She sleeps."
+     ]
+    },
+    {
+     "art": "notiz",
+     "f": "What time does she go to Jonas?",
+     "feld": "Time",
+     "a": [
+      "4",
+      "16",
+      "16:00",
+      "4pm",
+      "vier",
+      "four"
+     ]
+    },
+    {
+     "art": "wahl",
+     "f": "What do they play?",
+     "o": [
+      "Video games",
+      "Football",
+      "Cards"
+     ]
+    },
+    {
+     "art": "notiz",
+     "f": "Until when?",
+     "feld": "Until",
+     "a": [
+      "7",
+      "19",
+      "19:00",
+      "7pm",
+      "sieben",
+      "seven"
+     ]
+    },
+    {
+     "art": "wahl",
+     "f": "What do they do at the end?",
+     "o": [
+      "They eat together.",
+      "They watch a film.",
+      "They go swimming."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "daz.6.alltag.hoeren-5",
+   "nr": 5,
+   "kapitel": 5,
+   "titel": "Im Supermarkt",
+   "en": "In the supermarket",
+   "ico": "🛒",
+   "art": "Durchsage",
+   "zeilen": [
+    {
+     "wer": "Durchsage",
+     "de": "Liebe Kundinnen und Kunden!",
+     "en": "Dear customers!"
+    },
+    {
+     "wer": "Durchsage",
+     "de": "Heute im Angebot: Äpfel, ein Kilo nur 1,99 Euro.",
+     "en": "Special offer today: apples, one kilo only 1.99 euros."
+    },
+    {
+     "wer": "Durchsage",
+     "de": "Und frische Brezeln: drei Stück für zwei Euro.",
+     "en": "And fresh pretzels: three for two euros."
+    },
+    {
+     "wer": "Durchsage",
+     "de": "Unser Markt ist heute bis 20 Uhr geöffnet.",
+     "en": "Our shop is open until 8 pm today."
+    },
+    {
+     "wer": "Durchsage",
+     "de": "Vielen Dank für Ihren Einkauf!",
+     "en": "Thank you for shopping with us!"
+    }
+   ],
+   "aufgaben": [
+    {
+     "art": "wahl",
+     "f": "Where are you?",
+     "o": [
+      "In a supermarket",
+      "At the station",
+      "At school"
+     ]
+    },
+    {
+     "art": "notiz",
+     "f": "How much is one kilo of apples?",
+     "feld": "Price",
+     "a": [
+      "1,99",
+      "1.99",
+      "199",
+      "1,99 €"
+     ]
+    },
+    {
+     "art": "wahl",
+     "f": "What is the pretzel offer?",
+     "o": [
+      "Three pretzels for two euros",
+      "Two pretzels for three euros",
+      "One pretzel for free"
+     ]
+    },
+    {
+     "art": "notiz",
+     "f": "Until when is the shop open?",
+     "feld": "Open until",
+     "a": [
+      "20",
+      "20:00",
+      "8",
+      "8pm",
+      "zwanzig",
+      "eight"
+     ]
+    },
+    {
+     "art": "wahl",
+     "f": "What is „das Angebot“?",
+     "o": [
+      "The special offer",
+      "The shopping bag",
+      "The checkout"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "daz.6.alltag.hoeren-6",
+   "nr": 6,
+   "kapitel": 6,
+   "titel": "Das Konzert",
+   "en": "The concert",
+   "ico": "🎤",
+   "art": "Sprachnachricht",
+   "zeilen": [
+    {
+     "wer": "Mara",
+     "de": "Hi Lily, hier ist Mara!",
+     "en": "Hi Lily, it's Mara!"
+    },
+    {
+     "wer": "Mara",
+     "de": "Am Freitag gibt es ein Konzert im Jugendzentrum.",
+     "en": "On Friday there is a concert at the youth centre."
+    },
+    {
+     "wer": "Mara",
+     "de": "Es beginnt um sieben Uhr. Die Karte kostet drei Euro.",
+     "en": "It starts at seven. The ticket costs three euros."
+    },
+    {
+     "wer": "Mara",
+     "de": "Meine Schwester fährt uns mit dem Auto.",
+     "en": "My sister will drive us there by car."
+    },
+    {
+     "wer": "Mara",
+     "de": "Kommst du mit? Schreib mir!",
+     "en": "Are you coming? Write to me!"
+    }
+   ],
+   "aufgaben": [
+    {
+     "art": "wahl",
+     "f": "What is on Friday?",
+     "o": [
+      "A concert",
+      "A football match",
+      "A birthday party"
+     ]
+    },
+    {
+     "art": "wahl",
+     "f": "Where?",
+     "o": [
+      "At the youth centre",
+      "At school",
+      "In the park"
+     ]
+    },
+    {
+     "art": "notiz",
+     "f": "What time does it start?",
+     "feld": "Time",
+     "a": [
+      "7",
+      "19",
+      "19:00",
+      "7pm",
+      "sieben",
+      "seven"
+     ]
+    },
+    {
+     "art": "notiz",
+     "f": "How much is the ticket?",
+     "feld": "Price",
+     "a": [
+      "3",
+      "drei",
+      "three",
+      "3 euro",
+      "3€"
+     ]
+    },
+    {
+     "art": "wahl",
+     "f": "How do they get there?",
+     "o": [
+      "Mara's sister drives them.",
+      "By bus",
+      "They walk."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "daz.6.alltag.hoeren-7",
+   "nr": 7,
+   "kapitel": 7,
+   "titel": "Im Bus",
+   "en": "On the bus",
+   "ico": "🚏",
+   "art": "Durchsage",
+   "zeilen": [
+    {
+     "wer": "Busfahrer",
+     "de": "Nächste Haltestelle: Marktplatz.",
+     "en": "Next stop: market square."
+    },
+    {
+     "wer": "Busfahrer",
+     "de": "Hier können Sie in die Linien 2 und 7 umsteigen.",
+     "en": "Here you can change to lines 2 and 7."
+    },
+    {
+     "wer": "Busfahrer",
+     "de": "Achtung: Wegen einer Baustelle hält der Bus heute nicht am Rathaus.",
+     "en": "Attention: because of roadworks the bus doesn't stop at the town hall today."
+    },
+    {
+     "wer": "Busfahrer",
+     "de": "Bitte steigen Sie am Marktplatz aus.",
+     "en": "Please get off at the market square."
+    }
+   ],
+   "aufgaben": [
+    {
+     "art": "notiz",
+     "f": "What is the next stop?",
+     "feld": "Stop",
+     "a": [
+      "marktplatz",
+      "market square",
+      "the market square",
+      "market place"
+     ]
+    },
+    {
+     "art": "wahl",
+     "f": "Which lines can you change to?",
+     "o": [
+      "Lines 2 and 7",
+      "Lines 3 and 5",
+      "Line 12"
+     ]
+    },
+    {
+     "art": "wahl",
+     "f": "Where does the bus NOT stop today?",
+     "o": [
+      "At the town hall",
+      "At the station",
+      "At the school"
+     ]
+    },
+    {
+     "art": "wahl",
+     "f": "Why?",
+     "o": [
+      "Because of roadworks",
+      "Because of snow",
+      "Because the driver is ill"
+     ]
+    },
+    {
+     "art": "wahl",
+     "f": "What should you do if you want to go to the town hall?",
+     "o": [
+      "Get off at the market square.",
+      "Stay on the bus.",
+      "Take a taxi from the station."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "daz.6.alltag.hoeren-8",
+   "nr": 8,
+   "kapitel": 8,
+   "titel": "Ein Anruf beim Arzt",
+   "en": "A phone call to the doctor",
+   "ico": "☎️",
+   "art": "Telefongespräch",
+   "zeilen": [
+    {
+     "wer": "Arzthelferin",
+     "de": "Praxis Dr. Weber, guten Tag.",
+     "en": "Dr Weber's practice, hello."
+    },
+    {
+     "wer": "Lily",
+     "de": "Guten Tag, hier ist Lily Smith. Mein Bruder Max ist krank.",
+     "en": "Hello, this is Lily Smith. My brother Max is ill."
+    },
+    {
+     "wer": "Lily",
+     "de": "Er hat Fieber und Halsschmerzen.",
+     "en": "He has a temperature and a sore throat."
+    },
+    {
+     "wer": "Arzthelferin",
+     "de": "Oh, das tut mir leid. Können Sie heute um 10:30 Uhr kommen?",
+     "en": "Oh, I'm sorry. Can you come today at 10:30?"
+    },
+    {
+     "wer": "Lily",
+     "de": "Ja, das geht. Danke!",
+     "en": "Yes, that's fine. Thank you!"
+    },
+    {
+     "wer": "Arzthelferin",
+     "de": "Bitte bringen Sie die Versichertenkarte mit. Auf Wiederhören!",
+     "en": "Please bring the insurance card. Goodbye!"
+    }
+   ],
+   "aufgaben": [
+    {
+     "art": "wahl",
+     "f": "Who is ill?",
+     "o": [
+      "Max",
+      "Lily",
+      "Granny Rose"
+     ]
+    },
+    {
+     "art": "wahl",
+     "f": "What is wrong with him?",
+     "o": [
+      "A temperature and a sore throat",
+      "A headache and a stomach ache",
+      "A broken arm"
+     ]
+    },
+    {
+     "art": "notiz",
+     "f": "What time is the appointment?",
+     "feld": "Time",
+     "a": [
+      "10:30",
+      "1030",
+      "halb elf",
+      "half past ten"
+     ]
+    },
+    {
+     "art": "wahl",
+     "f": "What must they bring?",
+     "o": [
+      "The insurance card",
+      "A photo",
+      "Some money"
+     ]
+    },
+    {
+     "art": "wahl",
+     "f": "„Auf Wiederhören“ – when do you say it?",
+     "o": [
+      "At the end of a phone call",
+      "When you meet someone",
+      "When you eat"
+     ]
+    }
+   ]
+  }
+ ]
+}

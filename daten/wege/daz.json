@@ -5,7 +5,7 @@
  "fach": "DaZ",
  "klasse": 6,
  "ico": "💬",
- "hinweis": "DaZ-Lernweg für Kinder, die aus dem Englischen Deutsch lernen (A0–A1, Ziel: Alltag). Je Kapitel: Lesegeschichte (apps/daz/daz-geschichten.html), Level 1 (Wörter, Sätze), Level 2 (tippen), Level 3 ⭐ (Sätze schreiben), Schreibaufgabe ⭐, Truhe. Hefteinträge seit v143 ausgeblendet (Grammatik steht in der Übung unter „So geht’s“). IDs nie umbenennen.",
+ "hinweis": "DaZ-Lernweg für Kinder, die aus dem Englischen Deutsch lernen (A0–A1, Ziel: Alltag). Je Kapitel: Lesegeschichte (apps/daz/daz-geschichten.html), Level 1 (Wörter, Sätze), Level 2 (tippen), Level 3 ⭐ (Sätze schreiben), Schreibaufgabe ⭐, Mediation A (Pflicht), Mediation B oder Hören (Wahl, apps/daz/daz-helfer.html), Truhe. Hefteinträge seit v143 ausgeblendet (Grammatik steht in der Übung unter „So geht’s“). IDs nie umbenennen.",
  "kann": [
   {
    "id": "daz-kann-k1",
@@ -104,6 +104,26 @@
      "text": "⭐⭐ Level 2 – type the words yourself. · Tippe die Wörter selbst."
     },
     {
+     "id": "daz-k1-mittler-a",
+     "art": "app",
+     "thema": "daz.6.alltag.mittler-1",
+     "text": "🤝 Mediation: The new boy – help Sam! · Hilf beim Übersetzen."
+    },
+    {
+     "id": "daz-k1-mittler-b",
+     "art": "app",
+     "stufe": "wahl",
+     "thema": "daz.6.alltag.mittler-2",
+     "text": "🤝 Mediation: The form – help Oma Rose!"
+    },
+    {
+     "id": "daz-k1-hoeren",
+     "art": "app",
+     "stufe": "wahl",
+     "thema": "daz.6.alltag.hoeren-1",
+     "text": "🎧 Listening: A new student – listen in German, answer in English."
+    },
+    {
      "id": "daz-k1-schwer",
      "art": "app",
      "stufe": "stern",
@@ -161,6 +181,26 @@
      "art": "app",
      "thema": "daz.6.grundlagen.k2-mittel",
      "text": "⭐⭐ Level 2 – type the words yourself. · Tippe die Wörter selbst."
+    },
+    {
+     "id": "daz-k2-mittler-a",
+     "art": "app",
+     "thema": "daz.6.alltag.mittler-3",
+     "text": "🤝 Mediation: The invitation – help Oma Rose! · Hilf beim Übersetzen."
+    },
+    {
+     "id": "daz-k2-mittler-b",
+     "art": "app",
+     "stufe": "wahl",
+     "thema": "daz.6.alltag.mittler-4",
+     "text": "🤝 Mediation: The neighbour – help Oma Rose!"
+    },
+    {
+     "id": "daz-k2-hoeren",
+     "art": "app",
+     "stufe": "wahl",
+     "thema": "daz.6.alltag.hoeren-2",
+     "text": "🎧 Listening: A voice message – listen in German, answer in English."
     },
     {
      "id": "daz-k2-schwer",
@@ -222,6 +262,26 @@
      "text": "⭐⭐ Level 2 – type the words yourself. · Tippe die Wörter selbst."
     },
     {
+     "id": "daz-k3-mittler-a",
+     "art": "app",
+     "thema": "daz.6.alltag.mittler-5",
+     "text": "🤝 Mediation: The letter from school – help Oma Rose! · Hilf beim Übersetzen."
+    },
+    {
+     "id": "daz-k3-mittler-b",
+     "art": "app",
+     "stufe": "wahl",
+     "thema": "daz.6.alltag.mittler-6",
+     "text": "🤝 Mediation: A change in the timetable – help Sam!"
+    },
+    {
+     "id": "daz-k3-hoeren",
+     "art": "app",
+     "stufe": "wahl",
+     "thema": "daz.6.alltag.hoeren-3",
+     "text": "🎧 Listening: A school announcement – listen in German, answer in English."
+    },
+    {
      "id": "daz-k3-schwer",
      "art": "app",
      "stufe": "stern",
@@ -279,6 +339,26 @@
      "art": "app",
      "thema": "daz.6.grundlagen.k4-mittel",
      "text": "⭐⭐ Level 2 – type the words yourself. · Tippe die Wörter selbst."
+    },
+    {
+     "id": "daz-k4-mittler-a",
+     "art": "app",
+     "thema": "daz.6.alltag.mittler-7",
+     "text": "🤝 Mediation: The bus timetable – help Oma Rose! · Hilf beim Übersetzen."
+    },
+    {
+     "id": "daz-k4-mittler-b",
+     "art": "app",
+     "stufe": "wahl",
+     "thema": "daz.6.alltag.mittler-8",
+     "text": "🤝 Mediation: A message from Jonas – help Sam!"
+    },
+    {
+     "id": "daz-k4-hoeren",
+     "art": "app",
+     "stufe": "wahl",
+     "thema": "daz.6.alltag.hoeren-4",
+     "text": "🎧 Listening: Plans for Saturday – listen in German, answer in English."
     },
     {
      "id": "daz-k4-schwer",
@@ -340,6 +420,26 @@
      "text": "⭐⭐ Level 2 – type the words yourself. · Tippe die Wörter selbst."
     },
     {
+     "id": "daz-k5-mittler-a",
+     "art": "app",
+     "thema": "daz.6.alltag.mittler-9",
+     "text": "🤝 Mediation: The price list – help Oma Rose! · Hilf beim Übersetzen."
+    },
+    {
+     "id": "daz-k5-mittler-b",
+     "art": "app",
+     "stufe": "wahl",
+     "thema": "daz.6.alltag.mittler-10",
+     "text": "🤝 Mediation: At the till – help Oma Rose!"
+    },
+    {
+     "id": "daz-k5-hoeren",
+     "art": "app",
+     "stufe": "wahl",
+     "thema": "daz.6.alltag.hoeren-5",
+     "text": "🎧 Listening: In the supermarket – listen in German, answer in English."
+    },
+    {
      "id": "daz-k5-schwer",
      "art": "app",
      "stufe": "stern",
@@ -397,6 +497,26 @@
      "art": "app",
      "thema": "daz.6.grundlagen.k6-mittel",
      "text": "⭐⭐ Level 2 – type the words yourself. · Tippe die Wörter selbst."
+    },
+    {
+     "id": "daz-k6-mittler-a",
+     "art": "app",
+     "thema": "daz.6.alltag.mittler-11",
+     "text": "🤝 Mediation: The poster – help Sam! · Hilf beim Übersetzen."
+    },
+    {
+     "id": "daz-k6-mittler-b",
+     "art": "app",
+     "stufe": "wahl",
+     "thema": "daz.6.alltag.mittler-12",
+     "text": "🤝 Mediation: Two new friends – help Sam!"
+    },
+    {
+     "id": "daz-k6-hoeren",
+     "art": "app",
+     "stufe": "wahl",
+     "thema": "daz.6.alltag.hoeren-6",
+     "text": "🎧 Listening: The concert – listen in German, answer in English."
     },
     {
      "id": "daz-k6-schwer",
@@ -458,6 +578,26 @@
      "text": "⭐⭐ Level 2 – type the words yourself. · Tippe die Wörter selbst."
     },
     {
+     "id": "daz-k7-mittler-a",
+     "art": "app",
+     "thema": "daz.6.alltag.mittler-13",
+     "text": "🤝 Mediation: At the station – help Opa Bill! · Hilf beim Übersetzen."
+    },
+    {
+     "id": "daz-k7-mittler-b",
+     "art": "app",
+     "stufe": "wahl",
+     "thema": "daz.6.alltag.mittler-14",
+     "text": "🤝 Mediation: The way to the town hall – help Mr Brown!"
+    },
+    {
+     "id": "daz-k7-hoeren",
+     "art": "app",
+     "stufe": "wahl",
+     "thema": "daz.6.alltag.hoeren-7",
+     "text": "🎧 Listening: On the bus – listen in German, answer in English."
+    },
+    {
      "id": "daz-k7-schwer",
      "art": "app",
      "stufe": "stern",
@@ -515,6 +655,26 @@
      "art": "app",
      "thema": "daz.6.grundlagen.k8-mittel",
      "text": "⭐⭐ Level 2 – type the words yourself. · Tippe die Wörter selbst."
+    },
+    {
+     "id": "daz-k8-mittler-a",
+     "art": "app",
+     "thema": "daz.6.alltag.mittler-15",
+     "text": "🤝 Mediation: At the children's doctor – help Oma Rose! · Hilf beim Übersetzen."
+    },
+    {
+     "id": "daz-k8-mittler-b",
+     "art": "app",
+     "stufe": "wahl",
+     "thema": "daz.6.alltag.mittler-16",
+     "text": "🤝 Mediation: At the pharmacy – help Opa Bill!"
+    },
+    {
+     "id": "daz-k8-hoeren",
+     "art": "app",
+     "stufe": "wahl",
+     "thema": "daz.6.alltag.hoeren-8",
+     "text": "🎧 Listening: A phone call to the doctor – listen in German, answer in English."
     },
     {
      "id": "daz-k8-schwer",
