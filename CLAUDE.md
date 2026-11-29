@@ -38,7 +38,12 @@ python3 werkzeuge/pruefen.py     # die einzige automatische Prüfung (läuft auc
 python3 werkzeuge/inventar.py    # erzeugt werkzeuge/INVENTAR.md neu (Handspalten bleiben erhalten)
 python3 -m http.server 8000      # lokal ansehen; umgebung.js erkennt localhost als UMGEBUNG 'lokal'
 node werkzeuge/klicktest.js      # Klicktest im Browser (vorher http.server auf 8123 starten; braucht npm-Paket playwright)
+node werkzeuge/syntax-pruefung.js  # Syntax aller Skripte (.js und Inline-<script>), ohne npm; läuft in CI mit pruefen.yml
 ```
+
+**Vor jedem Commit:** `pruefen.py` **und** `syntax-pruefung.js`; bei Änderungen an Seiten oder `gemeinsam/` auch den Klicktest
+(er öffnet jede Seite einmal). **Vor jedem Merge:** die Checks am Pull Request abwarten („Lernwelt prüfen“ und „Klicktest“ grün) –
+nie mergen, solange sie laufen oder rot sind. Anlass: v139 hat den English Journey drei Tage lang lahmgelegt (Syntaxfehler).
 
 Es gibt keine Unit-Tests, keinen Linter und keinen Bundler. `pruefen.py` meldet rote Fehler (Exit-Code ≠ 0)
 und gelbe Hinweise. Manuelle Checkliste nach Uploads: `werkzeuge/RAUCHTEST.md`.
