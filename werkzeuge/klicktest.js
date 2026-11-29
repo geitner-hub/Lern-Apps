@@ -4,6 +4,7 @@
 //    1. Startseite baut sich auf (Fächer-Kacheln)      2. Pass anlegen, Startseite zeigt „Weiter lernen“ oder die Pass-Karte
 //    3. Kopfrechnen: Stufe wählen, eine Aufgabe richtig lösen   4. ein Spiel öffnet ohne Fehler
 //    5. Baukasten-Übung und 2D-Lernweg (Test-Weg, braucht eine Admin-Anmeldung → hier nur „noch nicht frei“) laden
+//    6. English Journey baut den Weg auf   7. DaZ: Story-Zeit und Alltags-Helfer laden
 //  Jeder Skriptfehler auf einer Seite lässt den Test scheitern.
 //
 //  Aufruf (im Hauptordner):   python3 -m http.server 8123 &   node werkzeuge/klicktest.js [http://localhost:8123/]
@@ -51,6 +52,16 @@ const B = (process.argv[2] || 'http://localhost:8123/').replace(/\/?$/, '/');
   await schritt('2D-Lernweg lädt', async () => {
     await seite.goto(B + 'apps/typen/weg.html?weg=test');
     await seite.waitForSelector('.knoten, .hinweis', { timeout: 15000 });
+  });
+  await schritt('English Journey baut den Weg auf', async () => {          // v144: ein Syntaxfehler hier blieb drei Tage unbemerkt
+    await seite.goto(B + 'apps/englisch/english-journey.html');
+    await seite.waitForFunction(() => /Unit 1:/.test(document.body.innerText), null, { timeout: 20000 });
+  });
+  await schritt('DaZ: Story-Zeit und Alltags-Helfer laden', async () => {
+    await seite.goto(B + 'apps/daz/daz-geschichten.html');
+    await seite.waitForSelector('.buch', { timeout: 15000 });
+    await seite.goto(B + 'apps/daz/daz-helfer.html');
+    await seite.waitForSelector('.mission', { timeout: 15000 });
   });
   await browser.close();
   if (fehler.length) { console.log('\nFehler:\n- ' + fehler.join('\n- ')); process.exit(1); }
