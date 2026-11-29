@@ -23,3 +23,8 @@ jobs:
           python-version: '3.12'
       - name: Prüfskript
         run: python3 werkzeuge/pruefen.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Syntaxprüfung aller Skripte
+        run: node werkzeuge/syntax-pruefung.js
