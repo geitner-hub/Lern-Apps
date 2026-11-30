@@ -780,6 +780,11 @@
           "g:123676bc75aa3e264f709ce34e6e213e": true,
           "g:8dee44b8c52b30c944370c3911111187": true
         }
+      },
+      "test": {
+        "bis": {
+          "g:123676bc75aa3e264f709ce34e6e213e:10": "test-a-ziel"
+        }
       }
     }
   }
