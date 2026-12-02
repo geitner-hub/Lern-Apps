@@ -63,7 +63,7 @@
               ${res.starUp ? `<div class="t-big">${['', '🥉 Bronze', '🥈 Silber', '🥇 Gold'][res.starUp]}-Stern verdient!</div>` : ''}
               ${res.levelChest ? `<div class="t-big">🎁 Level-Truhe verdient!</div>` : ''}
               ${res.chest ? `<div class="t-big">🎁 Neue Truhe verdient!</div>` : ''}
-              ${res.eventGift ? `<div class="t-big">${esc(res.eventGift.icon)} Event-Truhe für heute: nur Teile aus dem Event!</div>` : ''}
+              ${res.eventGift ? `<div class="t-big">${esc(res.eventGift.icon)} Event-Truhe der Woche: nur Teile aus dem Event!</div>` : ''}
               ${(res.newBadges || []).map(n => `<div class="t-big">${esc(n.badge.icon)} Abzeichen „${esc(n.badge.name)}“!${n.items.length ? ' +' + n.items.length + ' Set-Teil' + (n.items.length > 1 ? 'e' : '') : ''}</div>`).join('')}
               <div class="t-bar"><div class="t-fill" style="width:${lv.pct}%"></div></div>
               <div class="t-lines">Level ${lv.level} · ${lv.into} / ${lv.need} XP</div>`;

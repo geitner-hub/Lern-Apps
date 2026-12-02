@@ -345,27 +345,28 @@ const SORTEN = [
   { id: 'ueberraschung', ico: '🎲', name: 'Überraschungs-Truhe', text: 'alles – auch Begleiter und Hintergründe' },
 ];
 
+// Während eines Events tragen Event- und normale Truhen den Event-Look (sie können Event-Teile enthalten); Level-Truhen bleiben lila
 function chestVariante(kind) {
   if (kind === 'level') return 'level';
-  if (kind !== 'event') return 'normal';
   const ev = window.LernChest ? LernPass.activeEvents().find(e => LernChest.SKINS[e.id]) : null;
   return ev ? ev.id : 'normal';
 }
 function chestLabel(kind, variante) {
   if (kind === 'event') { const ev = LernPass.EVENTS.find(e => e.id === variante) || LernPass.activeEvents()[0]; return `${ev ? ev.icon : '🎉'} Event-Truhe`; }
-  const s = SORTEN.find(x => x.id === chest.sorte) || SORTEN[2];
-  return (kind === 'level' ? '⭐ Level-Truhe · ' : '') + s.ico + ' ' + s.name;
+  const s = SORTEN.find(x => x.id === chest.sorte) || SORTEN[2], ev = kind === 'normal' && LernPass.activeEvents()[0];
+  return (kind === 'level' ? '⭐ Level-Truhe · ' : ev ? ev.icon + ' ' : '') + s.ico + ' ' + s.name;
 }
 function sortenHTML(kind) {
   if (!kind) return '';
   if (kind === 'event') return `<p class="pass-sub truhen-hinweis">🎉 In der Event-Truhe stecken nur Teile aus dem laufenden Event – die gibt es nur jetzt!
-    Jeden Event-Tag bekommst du nach deiner ersten guten Runde eine neue.</p>`;
-  const st = LernPass.truhenStand ? LernPass.truhenStand() : {};
+    Jede Event-Woche bekommst du nach deiner ersten guten Runde eine neue.</p>`;
+  const st = LernPass.truhenStand ? LernPass.truhenStand() : {}, evIco = kind === 'normal' && (LernPass.activeEvents()[0] || {}).icon, evIn = st.eventIn || {};
   if (!SORTEN.some(s => s.id === chest.sorte && (s.id === 'ueberraschung' || st[s.id] > 0))) chest.sorte = 'ueberraschung';
   return `<div class="truhen-wahl" role="radiogroup" aria-label="Welche Truhe?">${SORTEN.map(s => { const leer = s.id !== 'ueberraschung' && !(st[s.id] > 0);
     return `<button type="button" class="truhe-sorte${chest.sorte === s.id ? ' an' : ''}" data-sorte="${s.id}" role="radio" aria-checked="${chest.sorte === s.id}"${leer ? ' disabled' : ''}>
       <span class="ts-ico">${s.ico}</span><b>${escHtml(s.name)}</b><small>${leer ? 'alles gesammelt ✓' : escHtml(s.text)}</small>
-      ${!leer && st[s.id] !== undefined ? `<small class="ts-n">noch ${st[s.id]} zu entdecken</small>` : ''}</button>`; }).join('')}</div>`;
+      ${!leer && st[s.id] !== undefined ? `<small class="ts-n">noch ${st[s.id]} zu entdecken</small>` : ''}
+      ${evIco && evIn[s.id] > 0 ? `<small class="ts-ev">${escHtml(evIco)} mit ${evIn[s.id]} Event-${evIn[s.id] === 1 ? 'Teil' : 'Teilen'}</small>` : ''}</button>`; }).join('')}</div>`;
 }
 function passViewChests() {
   const P = LernPass, ch = P.chestInfo(), lv = P.levelInfo();

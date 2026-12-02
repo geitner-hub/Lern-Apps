@@ -83,7 +83,7 @@
     weekGoalDays:    3,     // Tage pro Woche für das Wochenziel
     chestEveryXp:    250,   // alle X XP eine Truhe
     eventChestShare: 0.6,   // Anteil Event-Teile in Truhen während eines Events
-    eventGiftChests: 1,     // Event-Truhen je Tag während eines Events (nach der ersten guten Runde, v146; vorher einmal je Event)
+    eventGiftChests: 1,     // Event-Truhen je Woche während eines Events (nach der ersten guten Runde der Woche, v146; vorher einmal je Event)
     starPct:         [60, 80, 90],  // Bronze, Silber, Gold
     starDays:        2,     // an so vielen verschiedenen Tagen erreicht
     // Endlos-Modus (z. B. Runner): XP für den besten Lauf des Tages, als Differenz ausgezahlt
@@ -177,9 +177,9 @@
       flags: {},                 // z. B. comeback
       eventDays: {},             // { 'halloween|2026/27': ['YYYY-MM-DD', …] }
       eventGifts: {},            // { 'halloween|2026/27': true }
-      eventChests: 0,            // Event-Truhen (v146: je Event-Tag eine, nur Event-Teile)
+      eventChests: 0,            // Event-Truhen (v146: je Event-Woche eine, nur Event-Teile)
       eventOpened: 0,            // davon geöffnet (zählen auch in chestsOpened)
-      eventTag: '',              // Tag der letzten Event-Truhe
+      eventWoche: '',            // Woche (Montag) der letzten Event-Truhe
       endless: {},               // { key: { day, best, paid, good } } Endlos-Modus, nur heute
       lernstand: {},             // { 'vok5:unit1/theme1': { n, best, last, p:[Top-3 %], f } } für „Meine Themen“
     };
@@ -332,7 +332,7 @@
   }
 
   // ── Truhen ──────────────────────────────────────────────
-  //  Drei Sorten: normale Truhen (XP + Geschenke), Level-Truhen (je Level-Aufstieg) und Event-Truhen (v146: je Event-Tag eine).
+  //  Drei Sorten: normale Truhen (XP + Geschenke), Level-Truhen (je Level-Aufstieg) und Event-Truhen (v146: je Event-Woche eine).
   //  chestsOpened zählt alle geöffneten, levelOpened und eventOpened nur ihre Sorte.
   //  Normale und Level-Truhen wählt das Kind beim Öffnen als Kleidung, Extras oder Überraschung (TRUHEN_SORTEN).
   function chestInfo() {
@@ -366,15 +366,16 @@
   }
   function pickAny(pool) { return pool[Math.floor(Math.random() * pool.length)]; }
 
-  // Truhen zum Auswählen (v146): Kleidung und Extras ziehen nur aus diesen Plätzen; Begleiter und Hintergründe gibt es
-  // nur in der Überraschungs-Truhe (wie bisher: alles, während eines Events mit Event-Anteil).
+  // Truhen zum Auswählen (v146): Kleidung und Extras ziehen nur aus diesen Plätzen – während eines Events auch die passenden
+  // Event-Teile (Anteil RULES.eventChestShare); Begleiter und Hintergründe gibt es nur in der Überraschungs-Truhe (alles, mit Event-Anteil).
   const TRUHEN_SORTEN = { kleidung: ['kopf', 'oberteil', 'hose', 'schuhe'], extras: ['gesicht', 'hand', 'ruecken'] };
-  /** Wie viele Teile stecken noch in jeder Sorte? → { kleidung, extras, ueberraschung, event } */
+  /** Wie viele Teile stecken noch in jeder Sorte? → { kleidung, extras, ueberraschung, event, eventIn: { kleidung, extras, ueberraschung } } */
   function truhenStand() {
     const offen = ITEMS.filter(i => i.quelle === 'truhe' && !owns(i.id)), evIds = activeEvents().map(e => e.id);
-    const ev = ITEMS.filter(i => i.quelle === 'event' && evIds.includes(i.event) && !owns(i.id)).length;
-    return { kleidung: offen.filter(i => TRUHEN_SORTEN.kleidung.includes(i.slot)).length, extras: offen.filter(i => TRUHEN_SORTEN.extras.includes(i.slot)).length,
-             ueberraschung: offen.length + ev, event: ev };
+    const ev = ITEMS.filter(i => i.quelle === 'event' && evIds.includes(i.event) && !owns(i.id));
+    const n = (l, s) => l.filter(i => TRUHEN_SORTEN[s].includes(i.slot)).length;
+    return { kleidung: n(offen, 'kleidung') + n(ev, 'kleidung'), extras: n(offen, 'extras') + n(ev, 'extras'), ueberraschung: offen.length + ev.length,
+             event: ev.length, eventIn: { kleidung: n(ev, 'kleidung'), extras: n(ev, 'extras'), ueberraschung: ev.length } };
   }
 
   /**
@@ -394,10 +395,11 @@
     const eventPool = ITEMS.filter(i => i.quelle === 'event' && evIds.includes(i.event) && !owns(i.id));
     let normalPool = ITEMS.filter(i => i.quelle === 'truhe' && !owns(i.id));
     const plaetze = kind !== 'event' && TRUHEN_SORTEN[sorte];
-    const gewaehlt = plaetze ? normalPool.filter(i => plaetze.includes(i.slot)) : [];
-    sorte = gewaehlt.length ? sorte : kind === 'event' ? 'event' : 'ueberraschung';
+    const gewaehlt = plaetze ? normalPool.filter(i => plaetze.includes(i.slot)) : [], evGewaehlt = plaetze ? eventPool.filter(i => plaetze.includes(i.slot)) : [];
+    sorte = gewaehlt.length || evGewaehlt.length ? sorte : kind === 'event' ? 'event' : 'ueberraschung';
     let item = null;
-    if (gewaehlt.length) item = pickByRarity(gewaehlt);
+    if (evGewaehlt.length && (Math.random() < RULES.eventChestShare || !gewaehlt.length)) item = pickAny(evGewaehlt);
+    else if (gewaehlt.length) item = pickByRarity(gewaehlt);
     else if (kind === 'event' && eventPool.length) item = pickAny(eventPool);
     else if (eventPool.length && kind !== 'event' && (Math.random() < RULES.eventChestShare || !normalPool.length)) item = pickAny(eventPool);
     else if (normalPool.length) item = pickByRarity(normalPool);
@@ -679,15 +681,15 @@
     if (pct >= 80 && (prevLow || (a.low && !S.flags.comeback))) S.flags.comeback = true;
     if (pct < 50) a.low = true;
 
-    // Events: gute Tage zählen, Event-Truhe nach der ersten guten Runde des Tages (v146)
+    // Events: gute Tage zählen, Event-Truhe nach der ersten guten Runde der Woche (v146)
     let eventGift = null;
     if (good) {
       activeEvents().forEach(ev => {
         const k = ev.id + '|' + season;
         const days = S.eventDays[k] || (S.eventDays[k] = []);
         if (!days.includes(day)) days.push(day);
-        if (S.eventTag !== day && RULES.eventGiftChests > 0) {          // v146: jeden Event-Tag eine Event-Truhe
-          S.eventTag = day; S.eventGifts[k] = true;
+        if (S.eventWoche !== wk && RULES.eventGiftChests > 0) {         // v146: jede Event-Woche eine Event-Truhe
+          S.eventWoche = wk; S.eventGifts[k] = true;
           S.eventChests = (S.eventChests || 0) + RULES.eventGiftChests;
           eventGift = ev;
         }
@@ -779,8 +781,8 @@
         const k = ev.id + '|' + season;
         const days = S.eventDays[k] || (S.eventDays[k] = []);
         if (!days.includes(day)) days.push(day);
-        if (S.eventTag !== day && RULES.eventGiftChests > 0) {          // v146: jeden Event-Tag eine Event-Truhe
-          S.eventTag = day; S.eventGifts[k] = true;
+        if (S.eventWoche !== wk && RULES.eventGiftChests > 0) {         // v146: jede Event-Woche eine Event-Truhe
+          S.eventWoche = wk; S.eventGifts[k] = true;
           S.eventChests = (S.eventChests || 0) + RULES.eventGiftChests;
           eventGift = ev;
         }

@@ -35,7 +35,7 @@ function buildPassOverview() {
     ['Apps jüngerer Klassen', `× ${R.lowerClassFactor}`],
     ['Wochenziel', `${R.weekGoalDays} Tage mit mind. ${R.goodPct} %; Wochen ohne Übung pausieren die Serie`],
     ['Sterne', `🥉 ${R.starPct[0]} % · 🥈 ${R.starPct[1]} % · 🥇 ${R.starPct[2]} % – jeweils an ${R.starDays} verschiedenen Tagen`],
-    ['Truhen', `alle ${R.chestEveryXp} XP eine Truhe; bei aktivem Event ${Math.round(R.eventChestShare * 100)} % Event-Teile; je Event-Tag ${R.eventGiftChests} Event-Truhe (nur Event-Teile); normale Truhen wählt das Kind als Kleidung, Extras oder Überraschung`],
+    ['Truhen', `alle ${R.chestEveryXp} XP eine Truhe; bei aktivem Event ${Math.round(R.eventChestShare * 100)} % Event-Teile; je Event-Woche ${R.eventGiftChests} Event-Truhe (nur Event-Teile); normale Truhen wählt das Kind als Kleidung, Extras oder Überraschung`],
     ['Level-Truhen', 'bei jedem Level-Aufstieg eine Truhe (im Saison-Modus jedes Schuljahr neu); zieht nur aus dem normalen Truhen-Pool, ohne Event-Teile; wird vor den anderen Truhen geöffnet'],
   ].map(([a, b]) => `<tr><td><b>${escHtml(a)}</b></td><td>${escHtml(b)}</td></tr>`).join('');
 
