@@ -146,6 +146,8 @@
     @media (orientation: portrait) { .overlay { align-items: flex-end; } .sheet { margin: 0 auto; } }
     h1 { font-family: 'Fredoka One', 'Nunito', sans-serif; font-weight: 400; color: var(--accent); font-size: 2.1rem; line-height: 1.05; }
     .lead { color: var(--text2); font-size: .92rem; margin: .3rem 0 .9rem; }
+    .saison-hinweis { margin-top: .4rem; display: inline-block; background: rgba(230,168,23,.14); border: 1px solid rgba(230,168,23,.4);
+      color: var(--accent2); font-weight: 800; font-size: .85rem; padding: .3rem .75rem; border-radius: 99px; }
     .lbl { display: block; font-size: .8rem; font-weight: 900; color: var(--muted); margin: .85rem 0 .4rem; }
     .seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; background: rgba(255,255,255,.06); border-radius: 14px; padding: 4px; gap: 4px; }
     .seg button { border-radius: 11px; padding: .55rem .5rem; min-height: 52px; font-weight: 900; font-size: .98rem; color: var(--text2); }
@@ -281,6 +283,7 @@
 <div class="overlay" id="menu">
   <div class="sheet">
     <h1>🏰 Tower Defense</h1>
+    <p class="saison-hinweis" id="saison-hinweis" hidden></p>
     <p class="lead">Richtige Antworten bringen Münzen. Tippe auf eine Steinplatte und bau Türme – so kommt kein Monster in deine Burg!</p>
 
     <div id="meine-box" hidden>
@@ -424,11 +427,17 @@ const CFG = {
     anzahlBasis: 8, anzahlProWelle: 2,
     bossAlle: 5,                     // jede 5. Welle ein Boss
     herzenNachBoss: 2,               // Belohnung nach einer Boss-Welle (höchstens bis burgHerzen)
+    ereignisse: true,                // Ereignis-Wellen an (Admin: App-Einstellungen)
     ereignisAlle: 7,                 // Ereignis-Welle höchstens jede 7. Welle (nie zusammen mit einem Boss)
     nebelReichweite: .75,            // Nebel: Türme sehen nur 75 % so weit
   },
 
   abrissAnteil: .5,                  // Abreißen gibt diesen Anteil der investierten Münzen zurück
+
+  // ── Schalter der Lehrkraft (Admin → Inhalte → App-Einstellungen, daten/apps/burg-verteidigung.json) ──
+  modi: { kampagne: true, tag: true },   // Modi „Kampagne“ und „Heute“ anbieten
+  freischalten: true,                // Türme und Karten über Kampagnen-Kronen (aus: alles sofort frei)
+  saison: true,                      // Saison-Schmuck, wenn im Pass ein Event an ist
   rodenPreis: 40,                    // zugewachsenen Bauplatz roden (Karten mit abWelle)
   weicheExtra: 6,                    // vor einem Weichenwechsel so viele Sekunden mehr Bauzeit
 
@@ -525,6 +534,7 @@ async function ladeDaten() {
     karten: [],
     kampagne: j.kampagne && typeof j.kampagne === 'object' ? j.kampagne : null,
     tag: j.tag && Array.isArray(j.tag.regeln) && j.tag.regeln.length ? j.tag : null,
+    saison: j.saison && typeof j.saison === 'object' ? j.saison : null,
   };
   (Array.isArray(j.karten) ? j.karten : []).forEach(k => {
     if (k && k.id && D.biome[k.biom] && Array.isArray(k.wege) && k.wege.length && Array.isArray(k.plaetze) && Array.isArray(k.burg)
@@ -571,7 +581,7 @@ function wellenListe() {
    ═══════════════════════════════════════════════════════ */
 const KAMP_KEY = 'lernwelt-td-kampagne';
 let KAMP = null, LINK_KARTE = null;
-function stationen() { return (DATEN.kampagne && Array.isArray(DATEN.kampagne.stationen)) ? DATEN.kampagne.stationen.filter(st => st && st.id && DATEN.karten.some(k => k.id === st.karte)) : []; }
+function stationen() { return CFG.modi.kampagne && (DATEN.kampagne && Array.isArray(DATEN.kampagne.stationen)) ? DATEN.kampagne.stationen.filter(st => st && st.id && DATEN.karten.some(k => k.id === st.karte)) : []; }
 function turmSchwellen() { return (DATEN.kampagne && DATEN.kampagne.tuerme) || {}; }
 function kamp() {
   if (KAMP) return KAMP;
@@ -592,7 +602,9 @@ function stationKronen(st) { return (st && kamp().k[st.id]) || 0; }
 function kampKronen() { return stationen().reduce((n, st) => n + stationKronen(st), 0); }
 function stationFrei(i) { const l = stationen(); return i === 0 || (i > 0 && i < l.length && stationKronen(l[i - 1]) >= 1); }
 function station() { const l = stationen(); return l[clamp(W.station | 0, 0, Math.max(0, l.length - 1))]; }
-function turmFrei(id) { return !(id in turmSchwellen()) || kamp().t.includes(id); }
+/** Freischalten über Kronen aktiv? (Schalter der Lehrkraft; ohne Kampagne gibt es keine Kronen → alles frei) */
+const freischaltenAn = () => CFG.freischalten && stationen().length > 0;
+function turmFrei(id) { return !freischaltenAn() || !(id in turmSchwellen()) || kamp().t.includes(id); }
 /** Neue Kronen eintragen → { besser, neueStation, neueTuerme } */
 function kampWerten(st, kronen) {
   const K = kamp(), i = stationen().indexOf(st), vorherFrei = stationFrei(i + 1);
@@ -606,7 +618,7 @@ function kampWerten(st, kronen) {
 /** Karten der freien Wahl: Burgwiese, Karten erreichter Stationen, Karten mit eigenem Rekord, Lehrer-Link */
 function karteFrei(id) {
   const l = stationen();
-  if (!l.length || id === DATEN.karten[0].id || id === LINK_KARTE) return true;
+  if (!freischaltenAn() || id === DATEN.karten[0].id || id === LINK_KARTE) return true;
   const ab = (DATEN.kampagne.karten || {})[id];
   if (ab !== undefined && kampKronen() >= ab) return true;
   if (l.some((st, i) => st.karte === id && stationFrei(i))) return true;
@@ -625,6 +637,7 @@ function zufall(seed) {
 }
 let TAG = null;
 function tagesKarte() {
+  if (!CFG.modi.tag) return null;
   const tag = tagSchluessel();
   if (TAG && TAG.tag === tag) return TAG;
   if (!DATEN.tag) return null;
@@ -643,7 +656,21 @@ function aktKarteId() {
   return W.karte;
 }
 function aktBiomId() { const k = karteDaten(aktKarteId()); return W.modus === 'tag' && tagesKarte() && DATEN.biome[tagesKarte().biom] ? tagesKarte().biom : k.biom; }
-function weltPruefen() { if (gl && (!KARTE || KARTE.id !== karteDaten(aktKarteId()).id || KARTE.biomId !== aktBiomId())) baueWelt(); }
+function weltPruefen() { if (gl && (!KARTE || KARTE.id !== karteDaten(aktKarteId()).id || KARTE.biomId !== aktBiomId() || KARTE.saisonId !== saisonId())) baueWelt(); }
+
+/* ── Saison-Schmuck: ist im Pass ein Event an (Admin → Pass → Events), wird jede Karte geschmückt ──
+   tower-defense.json → saison.<event-id>: { icon, text, himmel?, licht?, boden?, hintergrund?, weg?, wegRand?,
+   deko: [Namen aus DEKO], anteil (so viel der Deko wird Festdeko), burg: [Deko an der Burg], hut: muetze|hexenhut|ohren }
+   ?saison=weihnachten zeigt den Schmuck auch ohne Event (Vorschau). */
+let SAISON_LINK = null;
+function aktSaison() {
+  if (!CFG.saison || !DATEN.saison) return null;
+  let id = SAISON_LINK;
+  if (!id) try { const ev = (window.LernPass && LernPass.activeEvents ? LernPass.activeEvents() : []).find(e => DATEN.saison[e.id]); id = ev && ev.id; } catch (e) {}
+  const s = id && DATEN.saison[id];
+  return s && typeof s === 'object' ? Object.assign({ id }, s) : null;
+}
+const saisonId = () => { const s = aktSaison(); return s ? s.id : null; };
 /** Vor jedem Start: Werte der Karte zurücksetzen, in der Kampagne die Sonderregel anwenden */
 function regelnSetzen() {
   const basis = bereiteKarte(karteDaten(KARTE.id));
@@ -727,6 +754,9 @@ function buildMenu() {
   baueKartenWahl();
   baueKampagne();
   baueTag();
+  const SA = aktSaison();
+  $('saison-hinweis').hidden = !SA;
+  if (SA) $('saison-hinweis').textContent = `${SA.icon || '🎉'} ${SA.text || ''}`;
   const rk = rekorde()[rekordKey()];
   $('rekord-note').hidden = W.modus !== 'endlos' || !bereit;
   const wo = DATEN.karten.length > 1 ? 'auf dieser Karte' : 'bei diesem Thema';
@@ -886,6 +916,7 @@ const MAT = {}, GEO = {};
 const WEGE = [];                                  // je Weg: { punkte, laengen, gesamt }
 const plaetze = [], gegner = [], geschosse = [], teile = [];
 const pool = { gegner: {}, geschoss: {} };
+let SAISON_GEBAUT = null;                         // für welche Saison die Gegner im Vorrat gebaut sind
 let matPlatz, matPlatzGlow, WELT = null;          // WELT: was beim Kartenwechsel abgebaut wird
 
 async function init3d() {
@@ -997,6 +1028,11 @@ function baueWelt() {
   }
   KARTE = bereiteKarte(karteDaten(aktKarteId()));
   if (DATEN.biome[aktBiomId()]) { KARTE.biom = DATEN.biome[aktBiomId()]; KARTE.biomId = aktBiomId(); }
+  // Saison: Farben der Landschaft überschreiben, Festdeko mischen; Monster mit Hut neu bauen, wenn sich die Saison ändert
+  const SA = aktSaison();
+  KARTE.saisonId = SA ? SA.id : null; KARTE.saison = SA;
+  if (SA) KARTE.biom = Object.assign({}, KARTE.biom, ...['himmel', 'licht', 'boden', 'hintergrund', 'weg', 'wegRand'].filter(f => SA[f]).map(f => ({ [f]: SA[f] })));
+  if (SAISON_GEBAUT !== KARTE.saisonId) { pool.gegner = {}; SAISON_GEBAUT = KARTE.saisonId; }
   WELT = { frei: [] };
   const B = KARTE.biom;
   if (scene.background) scene.background.dispose();
@@ -1071,7 +1107,8 @@ function baueWelt() {
     const innen = x0 > -.3 && x0 < S + .3 && y0 > -.3 && y0 < Z + .3;
     if (R() > D.dichte[innen ? 0 : 1] || !frei(x0, y0)) continue;
     const [x, z] = gw(x0, y0), l = innen ? D.innen : D.aussen;
-    const o = (DEKO[l[R() * l.length | 0]] || DEKO.stein)(R);
+    const fest = KARTE.saison && Array.isArray(KARTE.saison.deko) && KARTE.saison.deko.length && R() < (KARTE.saison.anteil || .4);
+    const o = (DEKO[fest ? KARTE.saison.deko[R() * KARTE.saison.deko.length | 0] : l[R() * l.length | 0]] || DEKO.stein)(R);
     o.position.set(x, 0, z); o.rotation.y = R() * 6.28;
     statisch.add(o);
   }
@@ -1210,6 +1247,75 @@ const DEKO = {
     return g;
   },
   tuempel(R) { const g = new T.Group(), s = 8 + R() * 4; mesh(box(s + 2, .2, s * .7 + 2), lam('#4b5a35'), 0, .1, 0, g); mesh(box(s, .3, s * .7), lam('#3f6f6a', { emissive: 0x0a1f1d }), 0, .16, 0, g); return g; },
+  // ── Saison-Schmuck (tower-defense.json → saison) ──
+  christbaum(R) {
+    const g = DEKO.tanne(R), farben = ['#ef4444', '#facc15', '#60a5fa', '#f472b6'];
+    for (let i = 0; i < 7; i++) { const a = R() * 6.28, r = 3 + R() * 3, y = 7 + R() * 10; mesh(box(1.3, 1.3, 1.3), lam(farben[i % 4], { emissive: 0x332200 }), Math.cos(a) * r, y, Math.sin(a) * r, g); }
+    mesh(box(2.2, 2.2, 2.2), lam('#facc15', { emissive: 0x806000 }), 0, 24, 0, g).rotation.set(.6, 0, .6);
+    return g;
+  },
+  geschenk(R) {
+    const g = new T.Group(), s = 3.5 + R() * 2.5, f = ['#ef4444', '#3b82f6', '#22c55e', '#a855f7'][R() * 4 | 0];
+    mesh(box(s, s * .8, s), lam(f), 0, s * .4, 0, g);
+    mesh(box(s + .2, s * .8 + .1, .8), lam('#facc15'), 0, s * .4, 0, g);
+    mesh(box(.8, s * .8 + .1, s + .2), lam('#facc15'), 0, s * .4, 0, g);
+    mesh(box(1.6, 1, 1.6), lam('#facc15'), 0, s * .8 + .5, 0, g);
+    return g;
+  },
+  schneemann(R) {
+    const g = new T.Group(), weiss = lam('#f8fafc');
+    mesh(box(7, 6, 7), weiss, 0, 3, 0, g); mesh(box(5.2, 4.6, 5.2), weiss, 0, 8.3, 0, g); mesh(box(3.8, 3.6, 3.8), weiss, 0, 12.4, 0, g);
+    [-.8, .8].forEach(x => mesh(box(.6, .6, .3), lam('#111827'), x, 13, 1.95, g));
+    mesh(box(.7, .7, 2.6), lam('#f97316'), 0, 12.4, 2.9, g);
+    mesh(box(4.2, .7, 4.2), lam('#1f2937'), 0, 14.4, 0, g); mesh(box(2.8, 2.4, 2.8), lam('#1f2937'), 0, 15.9, 0, g);
+    [-1, 1].forEach(x => { const a = mesh(box(4.5, .5, .5), lam('#7a5230'), x * 4.4, 9, 0, g); a.rotation.z = x * .5; });
+    return g;
+  },
+  kuerbis(R) {
+    const g = new T.Group(), s = 5 + R() * 2.5, glut = lam('#fde047', { emissive: 0xb45309 });
+    mesh(box(s, s * .75, s * .9), lam('#ea7a1c'), 0, s * .375, 0, g);
+    mesh(box(s * .6, s * .8, s * 1.05), lam('#f59e0b'), 0, s * .38, 0, g);
+    mesh(box(.8, 1.6, .8), lam('#3f6212'), 0, s * .75 + .8, 0, g);
+    [-1, 1].forEach(x => mesh(box(s * .16, s * .16, .3), glut, x * s * .2, s * .5, s * .53, g));
+    mesh(box(s * .45, s * .1, .3), glut, 0, s * .25, s * .53, g);
+    return g;
+  },
+  grabstein(R) {
+    const g = new T.Group(), stein = lam('#8b8fa3');
+    const p = mesh(box(5, 7, 1.6), stein, 0, 3.5, 0, g); p.rotation.z = (R() - .5) * .25;
+    mesh(box(3.4, .7, 1.7), lam('#6b7083'), 0, 5, 0, p);
+    mesh(box(6, .6, 4), lam('#5b4632'), 0, .3, 2.6, g);
+    return g;
+  },
+  gespenst(R) {
+    const g = new T.Group(), weiss = lam('#f1f5f9', { emissive: 0x334155 }), y = 4 + R() * 3;
+    mesh(box(5, 6, 4), weiss, 0, y + 3, 0, g);
+    [-1.6, 0, 1.6].forEach(x => mesh(box(1.4, 1.6, 4), weiss, x, y - .6, 0, g));
+    [-1, 1].forEach(x => mesh(box(.9, 1.3, .3), lam('#111827'), x, y + 4, 2.05, g));
+    return g;
+  },
+  osterei(R) {
+    const g = new T.Group(), f = ['#f472b6', '#60a5fa', '#facc15', '#4ade80', '#c084fc'], a = f[R() * 5 | 0], b = f[R() * 5 | 0];
+    mesh(box(2.6, 1.4, 2.6), lam(a), 0, .7, 0, g); mesh(box(3.4, 2, 3.4), lam(b), 0, 2.4, 0, g);
+    mesh(box(2.8, 1.6, 2.8), lam(a), 0, 4.2, 0, g); mesh(box(1.6, 1, 1.6), lam(a), 0, 5.5, 0, g);
+    return g;
+  },
+  blumen(R) {
+    const g = new T.Group(), f = ['#f472b6', '#facc15', '#f87171', '#c084fc', '#ffffff'];
+    for (let i = 0, n = 4 + (R() * 3 | 0); i < n; i++) {
+      const x = (R() - .5) * 6, z = (R() - .5) * 6, h = 2.5 + R() * 2.5;
+      mesh(box(.5, h, .5), lam('#4d9a4a'), x, h / 2, z, g); mesh(box(1.8, 1, 1.8), lam(f[R() * 5 | 0]), x, h + .4, z, g);
+    }
+    return g;
+  },
+  hase(R) {
+    const g = new T.Group(), fell = lam(R() < .5 ? '#f5f5f4' : '#d6b48a'), rosa = lam('#f9a8d4');
+    mesh(box(4, 4, 5.5), fell, 0, 2.2, 0, g); mesh(box(3.2, 3, 3), fell, 0, 5, 2.4, g);
+    [-.8, .8].forEach(x => { mesh(box(.9, 4, .7), fell, x, 8.3, 2, g); mesh(box(.45, 3, .2), rosa, x, 8.3, 2.4, g); });
+    mesh(box(1.4, 1.4, 1.4), lam('#ffffff'), 0, 2.6, -3.1, g);
+    [-.7, .7].forEach(x => mesh(box(.5, .5, .2), lam('#111827'), x, 5.6, 3.95, g));
+    return g;
+  },
 };
 
 function baueBurg() {
@@ -1237,6 +1343,12 @@ function baueBurg() {
   const gebacken = backe(g);
   aussen.add(gebacken);
   aussen.userData.gebacken = gebacken;
+  // Saison: Festdeko neben dem Tor (z. B. Christbaum und Geschenk, Kürbisse, Ostereier)
+  const SA = KARTE.saison;
+  if (SA && Array.isArray(SA.burg)) SA.burg.slice(0, 3).forEach((name, i) => {
+    if (!DEKO[name]) return;
+    const o = DEKO[name](seeded(11 + i)); o.position.set(-23, 0, [-12, 13, 0][i]); o.scale.setScalar(.8); aussen.add(o);
+  });
   // Fahnen (bewegt)
   aussen.userData.fahnen = [];
   [[-1, -1], [1, -1]].forEach(([sx, sz]) => {
@@ -1721,9 +1833,39 @@ const GEGNER_TYPEN = {
     },
   },
 };
+/* ── Saison-Hüte für die Monster (w = Breite) ── */
+const HUETE = {
+  muetze(w) {
+    const g = new T.Group(), rot = lam('#dc2626'), weiss = lam('#f8fafc');
+    mesh(box(w * 1.1, w * .28, w * 1.1), weiss, 0, w * .14, 0, g);
+    mesh(box(w * .9, w * .4, w * .9), rot, 0, w * .48, 0, g);
+    mesh(box(w * .6, w * .4, w * .6), rot, w * .1, w * .86, 0, g);
+    mesh(box(w * .32, w * .35, w * .32), rot, w * .3, w * 1.18, 0, g);
+    mesh(box(w * .32, w * .32, w * .32), weiss, w * .48, w * 1.32, 0, g);
+    return g;
+  },
+  hexenhut(w) {
+    const g = new T.Group(), schwarz = lam('#1f1b2e');
+    mesh(box(w * 1.5, w * .12, w * 1.5), schwarz, 0, w * .06, 0, g);
+    mesh(box(w * .85, w * .45, w * .85), schwarz, 0, w * .34, 0, g);
+    mesh(box(w * .88, w * .14, w * .88), lam('#7c3aed'), 0, w * .2, 0, g);
+    mesh(box(w * .55, w * .45, w * .55), schwarz, 0, w * .78, 0, g);
+    mesh(box(w * .28, w * .4, w * .28), schwarz, -w * .12, w * 1.18, 0, g);
+    return g;
+  },
+  ohren(w) {
+    const g = new T.Group(), weiss = lam('#f8fafc'), rosa = lam('#f9a8d4');
+    [-1, 1].forEach(x => { const o = mesh(box(w * .22, w * 1.1, w * .16), weiss, x * w * .28, w * .55, 0, g); o.rotation.z = -x * .18;
+      mesh(box(w * .1, w * .8, w * .05), rosa, 0, 0, w * .09, o); });
+    return g;
+  },
+};
 function baueGegner(typ) {
   const g = new T.Group(), k = new T.Group(); g.add(k);
   const R = GEGNER_TYPEN[typ], { h, barW, mitte } = R.modell(k);
+  // Saison: Mütze, Hexenhut oder Hasenohren auf dem Kopf
+  const hut = KARTE && KARTE.saison && HUETE[KARTE.saison.hut];
+  if (hut) { const H = hut(clamp(barW * .5, 3, 7)); H.position.y = h - (R.flugHoehe ? 2.5 : 1.5); k.add(H); }
   // Eis unter gebremsten, grüne Blasen unter vergifteten Gegnern
   const eis = mesh(box(barW, .6, barW), new T.MeshBasicMaterial({ color: 0xa5f3fc, transparent: true, opacity: .55 }), 0, .4, 0, g);
   eis.visible = false;
@@ -2064,7 +2206,7 @@ const EREIGNISSE = {
 };
 function ereignisFuer(n) {
   const E = CFG.endlos, l = Object.keys(EREIGNISSE);
-  if (W.modus !== 'endlos' || n % E.ereignisAlle || n % E.bossAlle === 0) return null;
+  if (W.modus !== 'endlos' || !E.ereignisse || n % E.ereignisAlle || n % E.bossAlle === 0) return null;
   return l[(n / E.ereignisAlle - 1) % l.length];
 }
 function ereignisStart(def) {
@@ -2562,12 +2704,15 @@ loadWahl();
   if (L.ids.length) { W.pools = L.ids; W.bis = L.opts.bis || ''; W.richtung = L.opts.richtung || 'de-en'; W.lehrer = true; W.fach = null; }
   const P = new URLSearchParams(location.search), m = P.get('modus');
   if (['endlos', 'runde', 'kampagne', 'tag'].includes(m)) W.modus = m;
+  if (P.get('saison')) SAISON_LINK = P.get('saison');   // Vorschau: ?saison=weihnachten|halloween|ostern
   if (P.get('karte')) { W.karte = LINK_KARTE = P.get('karte'); if (W.modus === 'kampagne' || W.modus === 'tag') W.modus = 'runde'; }   // z. B. ?karte=engpass (unbekannt → Burgwiese; auch wenn noch gesperrt)
 })();
 
 whenPass(() => {
   buildMenu();
-  ladeDaten().then(() => { buildMenu(); return init3d(); }).then(buildMenu).catch(() => {
+  ladeDaten()
+    .then(() => window.LernEinstellungen ? LernEinstellungen.anwenden('burg-verteidigung', CFG).catch(() => {}) : null)   // Schalter der Lehrkraft schon fürs Menü
+    .then(() => { buildMenu(); return init3d(); }).then(buildMenu).catch(() => {
     $('menu-err').textContent = 'Auf diesem Gerät kann die 3D-Welt leider nicht angezeigt werden.';
     buildMenu();
   });
