@@ -151,6 +151,8 @@ und gelbe Hinweise. Manuelle Checkliste nach Uploads: `werkzeuge/RAUCHTEST.md`.
   Stufen `daz.6.geschichten.gN`) + Baukasten `daz.6.grundlagen` (je Kapitel Level 1 woerter/saetze, Level 2 mittel, Level 3 schwer). README → DaZ.
   Alltags-Helfer (v144): `apps/daz/daz-helfer.html` + `daten/daz/helfer.json` (Sprachmittlung und Hören, Katalog `daz.6.alltag`, Stufen `mittler-N`/`hoeren-N`).
   Lernweg-Freigabe je Karte (v143): `config.journey.wege.<Weg>.bis['g:<Gruppe>:<Kartennr>']`, Kartennummer vom Worker (`/sync/holen` → `nr`).
+- **Truhen-Sorten** (v146): Kleidungs-, Extras- und Überraschungs-Truhe zum Auswählen (`openChest(kind, sorte)`, `TRUHEN_SORTEN` in pass.js);
+  während Events jede Woche eine Event-Truhe nur mit Event-Teilen (`eventChests`, `eventWoche`), Event-Teile auch in der passenden Truhe. README → Lernwelt-Pass.
 - **Live-Abfrage** (Unterrichtsmodus → 📊, Kinder-Seite `apps/typen/live.html?raum=CODE`, keine App in config.json, ohne Navbar):
   Worker-Teil `cloudflare/live.js` (Räume, Antworten, Quizze, Rückblicke in `SYNC_DB`; Räume nach dem Beenden gelöscht),
   Fragetypen `gemeinsam/live-fragen.js` (`LernLive`), Beamer `gemeinsam/admin/live.js`, Quiz-Editor Inhalte → Live-Quizze.

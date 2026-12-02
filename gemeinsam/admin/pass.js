@@ -64,7 +64,7 @@ function buildPassAdmin() {
     ${P.EVENTS.map(ev => {
       const n = P.ITEMS.filter(i => i.event === ev.id).length;
       const set = P.ITEMS.filter(i => i.quelle === 'set' && i.set === 'event-' + ev.id);
-      const text = `${n} Event-Teile in den Truhen · Geschenk-Truhe nach der ersten guten Runde · Abzeichen nach ${escHtml(String((P.BADGES.find(b => b.id === 'event-' + ev.id) || {}).n || 3))} guten Tagen${set.length ? ' → ' + set.map(i => escHtml(i.name)).join(', ') : ''}`;
+      const text = `${n} Event-Teile in den Truhen · jede Event-Woche eine Event-Truhe (nur Event-Teile) nach der ersten guten Runde; Event-Teile auch in der passenden Kleidungs-/Extras-Truhe · Abzeichen nach ${escHtml(String((P.BADGES.find(b => b.id === 'event-' + ev.id) || {}).n || 3))} guten Tagen${set.length ? ' → ' + set.map(i => escHtml(i.name)).join(', ') : ''}`;
       return evZeile({ ...ev, _text: text }, cfg.events[ev.id]);
     }).join('')}
     <p class="note" style="margin:.2rem 0 .8rem">Mit Zeitraum schaltet sich ein Event von selbst ein und aus (jedes iPad prüft das Datum). „Jedes Jahr“ wiederholt sich ohne Jahreszahl. Braucht den aktuellen Worker (<code>cloudflare/worker.js</code>).</p>
