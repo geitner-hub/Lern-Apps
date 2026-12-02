@@ -7,6 +7,11 @@
     { "schluessel": "startMuenzen", "typ": "zahl", "titel": "Münzen zu Beginn", "text": "60 reichen für einen Turm. Sonderregeln einer Station oder des Tages gehen vor.", "standard": 60, "min": 30, "max": 200, "schritt": 10, "einheit": "Münzen", "ziel": "startMuenzen" },
     { "schluessel": "pauseErste", "typ": "zahl", "titel": "Bauzeit vor der ersten Welle", "standard": 12, "min": 5, "max": 30, "schritt": 1, "einheit": "Sekunden", "ziel": "pauseErste" },
     { "schluessel": "pauseZwischen", "typ": "zahl", "titel": "Pause zwischen zwei Wellen", "text": "Die Fragen laufen in der Pause weiter.", "standard": 8, "min": 3, "max": 20, "schritt": 1, "einheit": "Sekunden", "ziel": "pauseZwischen" },
-    { "schluessel": "anpassung", "typ": "schalter", "titel": "Wellen passen sich an", "text": "Die Wellenstärke richtet sich nach den verdienten Münzen – wer viel richtig hat, bekommt stärkere Monster.", "standard": true, "ziel": "anpassung.an" }
+    { "schluessel": "anpassung", "typ": "schalter", "titel": "Wellen passen sich an", "text": "Die Wellenstärke richtet sich nach den verdienten Münzen – wer viel richtig hat, bekommt stärkere Monster.", "standard": true, "ziel": "anpassung.an" },
+    { "schluessel": "kampagne", "typ": "schalter", "titel": "Kampagne", "text": "Wegkarte mit 10 Stationen. Aus: kein Kampagnen-Modus; dann sind alle Türme und Karten frei.", "standard": true, "ziel": "modi.kampagne" },
+    { "schluessel": "tagesKarte", "typ": "schalter", "titel": "Karte des Tages", "text": "Modus „Heute“: für alle Kinder dieselbe Karte mit Tagesrekord.", "standard": true, "ziel": "modi.tag" },
+    { "schluessel": "ereignisse", "typ": "schalter", "titel": "Ereignis-Wellen im Endlos-Modus", "text": "Jede 7. Welle Nebel, Ansturm oder Goldene Welle – vorher angekündigt.", "standard": true, "ziel": "endlos.ereignisse" },
+    { "schluessel": "freischalten", "typ": "schalter", "titel": "Türme und Karten über Kronen freischalten", "text": "Blitz, Ballista, Gift, Banner und neue Karten kommen mit Kampagnen-Kronen. Aus: alles ist sofort frei.", "standard": true, "ziel": "freischalten" },
+    { "schluessel": "saison", "typ": "schalter", "titel": "Saison-Schmuck", "text": "Ist im Pass ein Event an (Halloween, Weihnachten, Ostern), sind Karten, Burg und Monster festlich geschmückt.", "standard": true, "ziel": "saison" }
   ]
 }

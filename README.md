@@ -1395,6 +1395,14 @@ eingebauten Burgwiese (`EINGEBAUT` im Spiel).
 - **IDs** von Karten, Türmen, Gegnern und Landschaften nie umbenennen oder löschen.
 - **Speicher:** `lern-burg-rekorde` – Burgwiese mit den alten Schlüsseln, andere Karten mit `<karten-id>|` davor,
   beste Kronen je Karte im Feld `#kronen`. `lern-burg-wahl` merkt sich zusätzlich die Karte.
+- **Saison-Schmuck:** Ist im Pass ein Event an (Admin → Pass → Events), schmückt sich jede Karte – Daten in
+  `tower-defense.json` → `saison.<event-id>` (`halloween`, `weihnachten`, `ostern`): `icon`, `text` (Hinweis im Menü),
+  optional Farben (`himmel`, `licht`, `boden`, `hintergrund`, `weg`, `wegRand`), `deko` (Namen aus `DEKO`) mit `anteil`,
+  `burg` (bis zu 3 Deko-Stücke neben dem Tor) und `hut` (`muetze`, `hexenhut`, `ohren` aus `HUETE`). Neues Fest = neuer
+  Eintrag mit der Event-ID. Vorschau ohne Event: `?saison=weihnachten`.
+- **Schalter der Lehrkraft** (Inhalte → ⚙️ App-Einstellungen, `daten/apps/burg-verteidigung.json`): Herzen, Startmünzen,
+  Bauzeiten, Anpassung, dazu Kampagne, Karte des Tages, Ereignis-Wellen, Freischalten über Kronen (aus = alle Türme
+  und Karten frei; ohne Kampagne ebenso) und Saison-Schmuck. Werden schon vor dem Menü angewendet.
 - **Link:** `burg-verteidigung.html?karte=engpass` öffnet direkt diese Karte.
 
 ## Mein Dorf (im Aufbau)
