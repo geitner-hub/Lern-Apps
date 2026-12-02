@@ -337,24 +337,42 @@ window.addEventListener('lernsync:status', e => {
 //  Die Truhe wird dreimal angeklopft (Glühen wird stärker, verrät aber nichts),
 //  beim dritten Mal wird das Teil sofort gezogen und gespeichert – erst dann
 //  läuft die Animation. Antippen während der Animation überspringt sie.
-const chest = { ctrl: null, taps: 0, opening: false, revealed: false, kind: null, variante: 'normal' };
+const chest = { ctrl: null, taps: 0, opening: false, revealed: false, kind: null, variante: 'normal', sorte: 'ueberraschung' };
+// Truhen zum Auswählen (v146): normale und Level-Truhen als Kleidung, Extras oder Überraschung; Event-Truhen (je Event-Tag eine) nur Event-Teile
+const SORTEN = [
+  { id: 'kleidung', ico: '👕', name: 'Kleidungs-Truhe', text: 'Mützen, Shirts, Hosen, Schuhe' },
+  { id: 'extras', ico: '🕶️', name: 'Extras-Truhe', text: 'Brillen, Dinge für die Hand, Rucksäcke' },
+  { id: 'ueberraschung', ico: '🎲', name: 'Überraschungs-Truhe', text: 'alles – auch Begleiter und Hintergründe' },
+];
 
 function chestVariante(kind) {
   if (kind === 'level') return 'level';
+  if (kind !== 'event') return 'normal';
   const ev = window.LernChest ? LernPass.activeEvents().find(e => LernChest.SKINS[e.id]) : null;
   return ev ? ev.id : 'normal';
 }
 function chestLabel(kind, variante) {
-  if (kind === 'level') return '⭐ Level-Truhe';
-  const ev = LernPass.EVENTS.find(e => e.id === variante);
-  return ev ? `${ev.icon} ${ev.name}-Truhe` : '🎁 Truhe';
+  if (kind === 'event') { const ev = LernPass.EVENTS.find(e => e.id === variante) || LernPass.activeEvents()[0]; return `${ev ? ev.icon : '🎉'} Event-Truhe`; }
+  const s = SORTEN.find(x => x.id === chest.sorte) || SORTEN[2];
+  return (kind === 'level' ? '⭐ Level-Truhe · ' : '') + s.ico + ' ' + s.name;
+}
+function sortenHTML(kind) {
+  if (!kind) return '';
+  if (kind === 'event') return `<p class="pass-sub truhen-hinweis">🎉 In der Event-Truhe stecken nur Teile aus dem laufenden Event – die gibt es nur jetzt!
+    Jeden Event-Tag bekommst du nach deiner ersten guten Runde eine neue.</p>`;
+  const st = LernPass.truhenStand ? LernPass.truhenStand() : {};
+  if (!SORTEN.some(s => s.id === chest.sorte && (s.id === 'ueberraschung' || st[s.id] > 0))) chest.sorte = 'ueberraschung';
+  return `<div class="truhen-wahl" role="radiogroup" aria-label="Welche Truhe?">${SORTEN.map(s => { const leer = s.id !== 'ueberraschung' && !(st[s.id] > 0);
+    return `<button type="button" class="truhe-sorte${chest.sorte === s.id ? ' an' : ''}" data-sorte="${s.id}" role="radio" aria-checked="${chest.sorte === s.id}"${leer ? ' disabled' : ''}>
+      <span class="ts-ico">${s.ico}</span><b>${escHtml(s.name)}</b><small>${leer ? 'alles gesammelt ✓' : escHtml(s.text)}</small>
+      ${!leer && st[s.id] !== undefined ? `<small class="ts-n">noch ${st[s.id]} zu entdecken</small>` : ''}</button>`; }).join('')}</div>`;
 }
 function passViewChests() {
   const P = LernPass, ch = P.chestInfo(), lv = P.levelInfo();
   const kind = ch.next, variante = chestVariante(kind);
   chest.kind = kind; chest.variante = variante;
   const ev = P.activeEvents();
-  return `
+  return `${sortenHTML(kind)}
     <div class="chest-wrap">
       <div class="chest-stage3d${kind ? '' : ' leer'}" id="chest-stage" tabindex="0" role="button"
            aria-label="${kind ? 'Truhe: dreimal antippen zum Öffnen' : 'Keine Truhe bereit'}">
@@ -403,7 +421,7 @@ function chestTap() {
 }
 function chestOpen() {
   const P = LernPass;
-  const res = P.openChest(chest.kind);
+  const res = P.openChest(chest.kind, chest.sorte);
   if (!res || !res.ok) { renderPass('chests'); return; }
   try { P.flagSetzen('truhen', P.state.chestsOpened); } catch (x) {}   // Abzeichen „Truhenjäger“ (v139)
   chest.opening = true;
@@ -585,6 +603,8 @@ document.getElementById('pass-modal').addEventListener('click', async e => {
     return;
   }
   if (t.id === 'chest-next') { renderPass('chests'); return; }
+  const so = t.closest('[data-sorte]');
+  if (so) { if (!chest.opening && !chest.taps && !so.disabled) { chest.sorte = so.dataset.sorte; renderPass('chests'); } return; }
   if (t.id === 'kl-yes' || t.id === 'kl-save') {
     const k = t.id === 'kl-yes' ? Number(t.dataset.klNeu) : passDraft.klasse;
     if (!k) { const m = document.getElementById('kl-msg'); m.className = 'lw-msg err'; m.textContent = 'Bitte wähle deine Klasse.'; return; }

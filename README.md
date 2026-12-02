@@ -1261,8 +1261,13 @@ in `RULES` am Anfang von `pass.js` und können dort angepasst werden.
 - **Saison-Modus** (Admin → Motivation → 🧭 Pass): Level/Titel zählen pro Schuljahr, Wechsel automatisch am
   1. August. Gesamt-XP, Sterne, Abzeichen, Truhen und Cosmetics bleiben.
 - **Events** (Admin → Motivation → 🧭 Pass, einzeln: Aus, An, Zeitraum oder jedes Jahr – `pass.events[id]` = `true`/`false` oder `{ ab, bis }` mit JJJJ-MM-TT bzw. MM-TT, ausgewertet auf jedem Gerät mit `LW.zeitplanAktiv`): Halloween, Weihnachten, Ostern. Während eines
-  Events: 60 % Event-Teile in Truhen, eine Geschenk-Truhe nach der ersten guten Runde (einmal pro
-  Schuljahr), Event-Abzeichen nach 3 guten Tagen mit legendärem Teil.
+  Events: **jeden Event-Tag eine Event-Truhe** nach der ersten guten Runde (v146, vorher einmal pro Event; `eventChests`/`eventOpened`/`eventTag`
+  im Pass) – sie zieht nur Event-Teile der laufenden Events (alle schon da oder Event vorbei → Überraschung); in der Überraschungs-Truhe weiter
+  60 % Event-Teile; Event-Abzeichen nach 3 guten Tagen mit legendärem Teil.
+- **Truhen zum Auswählen** (v146): Normale und Level-Truhen wählt das Kind vor dem Öffnen: 👕 Kleidungs-Truhe (Kopf, Oberteil, Hose, Schuhe),
+  🕶️ Extras-Truhe (Gesicht, Hand, Rücken) oder 🎲 Überraschungs-Truhe (alles, nur hier Begleiter und Hintergründe). Seltenheit wie bisher,
+  „noch N zu entdecken“, leere Sorte ausgegraut. `LernPass.openChest(kind, sorte)`, `LernPass.truhenStand()`, Plätze in `TRUHEN_SORTEN` (pass.js),
+  Auswahl in `pass-ansicht.js` (`SORTEN`).
 - **Avatar-Auftritte** (Admin → Motivation → 🧭 Pass, Schalter „Avatar nach Runden anzeigen“, Standard: an): nach
   jeder Runde erscheint die eigene Figur ca. 3 s unten rechts – jubelt ab 50 %, winkt aufmunternd darunter
   (nie traurig), feiert Level, Sterne, Abzeichen, Truhen und Geschenke länger mit goldener Sprechblase.

@@ -54,6 +54,8 @@ Live am iPad über das Symbol auf dem Home-Bildschirm, Test in Safari.
 | 47 | Nach dem Worker-Update: Admin → Gruppen → 📒 Laufzettel → Weitere Lernwege → „+ Freigabe für …“ → „🃏 Gruppe · Karte NN“ des Kindes, veröffentlichen | nur dieses iPad zeigt „Mein Laufzettel“ mit dem DaZ-Weg (nach 2–3 Min. bzw. Neuladen), andere iPads der Gruppe nicht |
 | 49 | `apps/daz/daz-helfer.html`: Mittler-Mission „Der neue Junge“ ganz spielen (Antippen, Notiz tippen, Satz bauen, Musterlösung) | Text bleibt sichtbar, Notiz „9.15“ zählt als richtig, am Ende Danke und Stempel im Helfer-Pass |
 | 50 | Reiter 🎧 Listening → „🔈 Test the voice“, dann eine Hör-Mission mit ▶ und 🐢 | deutsche Stimme (mit „Erweitert“-Stimme deutlich besser), zwei Sprecher klingen verschieden; am Ende Text mit Englisch |
+| 51 | Pass → Truhen: Kleidungs-, Extras- und Überraschungs-Truhe antippen, dann öffnen | Auswahl wechselt, „noch N zu entdecken“; aus der Kleidungs-Truhe kommt nur Kleidung |
+| 52 | Während eines Events: erste gute Runde des Tages, dann Pass → Truhen | „Event-Truhe für heute“; daraus nur Event-Teile; am nächsten Tag wieder eine |
 | 48 | DaZ-Weg: Kapitel 1 ganz schaffen (Story, Level 1 Wörter + Sätze, Level 2) | 🎁 am Knoten hüpft, in der Karte „Einsammeln“ → Truhe im Pass auf der Startseite |
 
 **Nur in der Testumgebung zusätzlich:** Oben steht „🧪 TEST · vXX“. Im Admin eine Kleinigkeit ändern und
