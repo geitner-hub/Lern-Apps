@@ -153,6 +153,8 @@ und gelbe Hinweise. Manuelle Checkliste nach Uploads: `werkzeuge/RAUCHTEST.md`.
   Lernweg-Freigabe je Karte (v143): `config.journey.wege.<Weg>.bis['g:<Gruppe>:<Kartennr>']`, Kartennummer vom Worker (`/sync/holen` → `nr`).
 - **Truhen-Sorten** (v146): Kleidungs-, Extras- und Überraschungs-Truhe zum Auswählen (`openChest(kind, sorte)`, `TRUHEN_SORTEN` in pass.js);
   während Events jede Woche eine Event-Truhe nur mit Event-Teilen (`eventChests`, `eventWoche`), Event-Teile auch in der passenden Truhe. README → Lernwelt-Pass.
+- **Geschenke** (v148): Admin Motivation → 💝 Geschenke schreibt `config.geschenke` (Worker prüft); Startseite lädt `gemeinsam/geschenke.js`
+  (`LernGeschenke`, Popup, je Pass einmal über `gs|<id>`). Pass-Änderungen aus Modulen über `LernPass.aendern(fn)`. README → Lernwelt-Pass.
 - **Live-Abfrage** (Unterrichtsmodus → 📊, Kinder-Seite `apps/typen/live.html?raum=CODE`, keine App in config.json, ohne Navbar):
   Worker-Teil `cloudflare/live.js` (Räume, Antworten, Quizze, Rückblicke in `SYNC_DB`; Räume nach dem Beenden gelöscht),
   Fragetypen `gemeinsam/live-fragen.js` (`LernLive`), Beamer `gemeinsam/admin/live.js`, Quiz-Editor Inhalte → Live-Quizze.
