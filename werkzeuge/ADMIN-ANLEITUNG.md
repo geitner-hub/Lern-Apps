@@ -41,6 +41,12 @@ Gruppen → 📒 Laufzettel → Karte **🗺️ Weitere Lernwege** (ganz unten):
 Einmalig nötig: den Worker neu bei Cloudflare einfügen (`cloudflare/worker.js` mit `sync.js` und `dateien.js`) und das iPad des Kindes einmal
 auf der Startseite öffnen (dann kennt es seine Kartennummer).
 
+## Geschenke schicken (Motivation → 💝 Geschenke, v148)
+
+Für wen (Alle, Klasse, Gruppe oder 🃏 eine Karte) → Was (🎁 Truhe, 🎉 Event-Truhe oder ein bestimmtes Teil) → Nachricht (optional, kommt als Popup)
+→ Gültig bis (optional) → „Geschenk anlegen“ → Veröffentlichen. Die Kinder bekommen es beim nächsten Öffnen der Lernwelt, jedes Kind einmal.
+„Zurückziehen“ stoppt es für alle, die es noch nicht abgeholt haben. Einmalig nötig: den Worker (`cloudflare/worker.js`) neu bei Cloudflare einfügen.
+
 ## English Journey: Laufzettel (Inhalte → 🧭 English Journey, Gruppen → 📒 Laufzettel)
 
 Der Laufzettel führt die Kinder durch Highlight 6: je Abschnitt Buchseiten → 📒 Hefteintrag → ✏️ Übungen → 🎮 App. Die Kinder

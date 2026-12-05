@@ -1183,6 +1183,20 @@ for i in _it:
     if not all(re.fullmatch(r'#[0-9a-fA-F]{6}', str(k)) and re.fullmatch(r'#[0-9a-fA-F]{6}', str(v)) for k, v in (i.get('tausch') or {}).items()):
         F(f'lernwelt-inhalte.json: Teil {i.get("id")}: tausch nur mit Farben #rrggbb')
 
+# config.json → geschenke (v148, Admin Motivation → Geschenke): Teil muss es als Truhen- oder Event-Teil geben, IDs eindeutig
+_gs = config.get('geschenke') if isinstance(config, dict) else None
+if _gs is not None:
+    if not isinstance(_gs, list): F('config.json: geschenke muss eine Liste sein')
+    else:
+        _gids = [g.get('id') for g in _gs if isinstance(g, dict)]
+        if len(_gids) != len(set(_gids)): F('config.json: geschenke – ID doppelt')
+        for g in _gs:
+            if not isinstance(g, dict) or g.get('art') not in ('truhe', 'event', 'teil'): F(f'config.json: geschenke – Eintrag {g!r:.60} ungültig'); continue
+            if g.get('art') == 'teil':
+                _t = _by.get(g.get('teil'))
+                if not _t: H(f'config.json: Geschenk {g.get("id")}: Teil {g.get("teil")} gibt es nicht (die Kinder bekommen dafür eine Truhe)')
+                elif _t.get('quelle') not in ('truhe', 'event'): H(f'config.json: Geschenk {g.get("id")}: {g.get("teil")} ist kein Truhen- oder Event-Teil (wird zur Truhe)')
+
 # ── 21. Rollen und Feature-Schalter (Admin-Umbau Etappe 10) ──
 try:
     _ft = json.loads(lies('daten/features.json'))

@@ -896,6 +896,8 @@
     ensureProfile(); S.eventGifts[k] = true; S.bonusChests = (S.bonusChests || 0) + 1; save();
     return true;
   }
+  /** Änderung am Pass von einem nachgeladenen Modul (v148, z. B. geschenke.js): fn(state) → speichern. → Rückgabe von fn */
+  function aendern(fn) { ensureProfile(); const r = fn(S); save(); return r; }
   /** Check vor der Probe (typen/check.js): je Check-ID erster (e) und letzter (l) Versuch als [[richtig, anzahl] je Thema], n = Versuche.
    *  → der erste Versuch von früher oder null (dann war es dieser). Zählt für nichts, reist mit der Sicherung. */
   function checkMerken(id, werte) {
@@ -1034,7 +1036,7 @@
     get state()   { return S; },
     get settings(){ return readSettings(); },
     get lernstand() { return S.lernstand; },
-    get einschaetzung() { return S.einsch || {}; }, einschaetzungMerken, get checks() { return S.checks || {}; }, checkMerken, flagSetzen, geschenkTruhe,
+    get einschaetzung() { return S.einsch || {}; }, einschaetzungMerken, get checks() { return S.checks || {}; }, checkMerken, flagSetzen, geschenkTruhe, aendern,
     setSettings, setSpiele, lernstandMelden, wegMerken, freigeschaltet, themaStand, activeEvents, seasonsOn, seasonId, levelXp, pastSeasons,
     openChest, truhenStand, equip, equippedItem, owns, ownedCount, checkBadges, badgeProgress, setLook, look,
     avatarHTML, cardBackground, itemPreviewHTML, itemSourceText,

@@ -1269,6 +1269,12 @@ in `RULES` am Anfang von `pass.js` und können dort angepasst werden.
   🕶️ Extras-Truhe (Gesicht, Hand, Rücken) oder 🎲 Überraschungs-Truhe (alles, nur hier Begleiter und Hintergründe). Seltenheit wie bisher,
   „noch N zu entdecken“ (während Events mit „🎄 mit N Event-Teilen“), leere Sorte ausgegraut. `LernPass.openChest(kind, sorte)`, `LernPass.truhenStand()`, Plätze in `TRUHEN_SORTEN` (pass.js),
   Auswahl in `pass-ansicht.js` (`SORTEN`).
+- **Geschenke der Lehrkraft** (v148, Admin → Motivation → 💝 Geschenke, `module/motivation-geschenke.js`): an alle, eine Klasse, eine Gruppe oder
+  eine Karte – Truhe(n), Event-Truhe(n) oder ein Truhen-/Event-Teil (keine Abzeichen-Belohnungen), Nachricht (≤ 200 Zeichen) als Popup mit Konfetti,
+  optional „gültig bis“. `config.geschenke = [{ id, fuer, art: truhe|event|teil, anzahl?, teil?, text?, bis?, erstellt }]` (Worker prüft, max. 40).
+  Die Startseite lädt `gemeinsam/geschenke.js` (`LernGeschenke`) nur, wenn etwas offen sein kann; je Pass einmal (Merker `gs|<id>` in `eventGifts`,
+  reist mit der Sicherungskarte). Teil schon vorhanden → eine Truhe. Event-Truhe ohne laufendes Event → Überraschung. Zurückziehen nimmt nichts weg.
+  Änderungen am Pass aus nachgeladenen Modulen über `LernPass.aendern(fn)`.
 - **Avatar-Auftritte** (Admin → Motivation → 🧭 Pass, Schalter „Avatar nach Runden anzeigen“, Standard: an): nach
   jeder Runde erscheint die eigene Figur ca. 3 s unten rechts – jubelt ab 50 %, winkt aufmunternd darunter
   (nie traurig), feiert Level, Sterne, Abzeichen, Truhen und Geschenke länger mit goldener Sprechblase.

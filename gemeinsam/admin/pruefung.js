@@ -122,6 +122,17 @@ window.LWAdmin = window.LWAdmin || {};
       } catch (e) { /* offline: nicht prüfbar */ }
     }
 
+    // Geschenke (v148): IDs eindeutig (rot), verschenktes Teil gibt es als Truhen- oder Event-Teil (gelb) – wie pruefen.py
+    const gs = Array.isArray(cfg.geschenke) ? cfg.geschenke : [];
+    if (new Set(gs.map(g => g && g.id)).size !== gs.length) fehler.push('Geschenke: eine ID kommt doppelt vor');
+    if (gs.some(g => g && g.art === 'teil')) {
+      try {
+        const it = ((await fetch(ROOT + 'daten/lernwelt-inhalte.json', { cache: 'no-store' }).then(r => r.json())).ITEMS) || [];
+        gs.filter(g => g && g.art === 'teil').forEach(g => { const i = it.find(x => x.id === g.teil);
+          if (!i || !['truhe', 'event'].includes(i.quelle)) warnungen.push(`Geschenk ${g.id}: ${g.teil} ist kein Truhen- oder Event-Teil – die Kinder bekommen dafür eine Truhe`); });
+      } catch (e) { /* offline: nicht prüfbar */ }
+    }
+
     return { fehler, warnungen };
   }
 
