@@ -1889,5 +1889,96 @@
     "tempo": 1.1
    }
   ]
+ },
+ "saison": {
+  "weihnachten": {
+   "icon": "🎄",
+   "text": "Weihnachtszeit – Schnee liegt, und die Burg ist geschmückt!",
+   "himmel": [
+    "#22305e",
+    "#4a5f9c",
+    "#a9b8dc"
+   ],
+   "licht": [
+    "#e8eeff",
+    "#4a5570"
+   ],
+   "boden": [
+    "#eef3f8",
+    "#e2e9f1",
+    "#f7fafc",
+    "#dfe7ef"
+   ],
+   "hintergrund": "#dfe7ef",
+   "deko": [
+    "christbaum",
+    "geschenk",
+    "schneemann",
+    "christbaum"
+   ],
+   "anteil": 0.45,
+   "burg": [
+    "christbaum",
+    "geschenk"
+   ],
+   "hut": "muetze"
+  },
+  "halloween": {
+   "icon": "🎃",
+   "text": "Halloween – Kürbisse leuchten, und die Monster tragen Hexenhüte!",
+   "himmel": [
+    "#2a1840",
+    "#5b3170",
+    "#c06a3c"
+   ],
+   "licht": [
+    "#cdb6e6",
+    "#2a2238"
+   ],
+   "deko": [
+    "kuerbis",
+    "grabstein",
+    "kuerbis",
+    "gespenst"
+   ],
+   "anteil": 0.4,
+   "burg": [
+    "kuerbis",
+    "kuerbis"
+   ],
+   "hut": "hexenhut",
+   "boden": [
+    "#55603a",
+    "#4b5532",
+    "#5e6a40",
+    "#4f5935"
+   ],
+   "hintergrund": "#3a3550"
+  },
+  "ostern": {
+   "icon": "🐣",
+   "text": "Ostern – überall liegen bunte Eier versteckt!",
+   "himmel": [
+    "#7cc4ff",
+    "#bfe3ff",
+    "#fff6e0"
+   ],
+   "licht": [
+    "#fffaf0",
+    "#5b7d4f"
+   ],
+   "deko": [
+    "osterei",
+    "blumen",
+    "osterei",
+    "hase"
+   ],
+   "anteil": 0.4,
+   "burg": [
+    "osterei",
+    "blumen"
+   ],
+   "hut": "ohren"
+  }
  }
 }
