@@ -795,6 +795,15 @@
       "art": "event",
       "erstellt": "2026-12-06",
       "text": "Happy Nikolaus!"
+    },
+    {
+      "id": "gs-mxc0kve3",
+      "fuer": "g:8dee44b8c52b30c944370c3911111187",
+      "art": "teil",
+      "erstellt": "2026-12-06",
+      "teil": "k-weihnacht",
+      "text": "Jingle bells",
+      "bis": "2026-12-06"
     }
   ]
 }
