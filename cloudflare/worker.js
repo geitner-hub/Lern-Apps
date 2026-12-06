@@ -63,6 +63,7 @@
 //    journey       – { schuljahr: 'JJJJ/JJ', wege: { journey6: { bis: { wer (auch g:<Gruppe>:<Kartennr>, v143): Abschnitt-ID }, he: { Hefteintrag-ID: 1–999 },
 //                      niveau: { wer: 1–3 }, reihenfolge: { wer: 'frei'|'schritt'|'streng' }, sperren: { wer: true } } } }
 //                      English Journey: Freigabe bis Abschnitt, HE-Nummern, Mindestniveau, Abschnitt-Kette, Sperre (vorbereitet)
+//    geschenke[]   – { id, fuer, art: 'truhe'|'event'|'teil', anzahl?: 1–5, teil?, text?: ≤200, bis?: Datum, erstellt } (v148: Geschenke der Lehrkraft)
 //    Andere Felder oben in config.json werden abgelehnt.
 //
 //  Medien (Okt. 2026, cloudflare/medien.js, Anleitung: ANLEITUNG-MEDIEN.md):
@@ -462,6 +463,18 @@ function validateConfig(cfg) {
       && (v.text === undefined || isStr(v.text, 80)) && Object.keys(v).every(x => ['id', 'ziel', 'basis', 'text'].includes(x)));
     if (!ok) p.push('klassenziel ungültig');
   }
+  // Geschenke der Lehrkraft (v148): [{ id, fuer, art: truhe|event|teil, anzahl?, teil?, text?, bis?, erstellt }] – fuer wie WER, auch eine Karte
+  if (cfg.geschenke !== undefined) {
+    const G = cfg.geschenke, FUER = /^(alle|k([1-9]|1[0-3])|g:[0-9a-f]{32}(:[1-9]\d{0,2})?)$/, TAG = /^\d{4}-\d{2}-\d{2}$/;
+    const ok = Array.isArray(G) && G.length <= 40 && new Set(G.map(g => g && g.id)).size === G.length && G.every(g => g && typeof g === 'object' && !Array.isArray(g)
+      && /^[a-z0-9-]{2,30}$/.test(String(g.id || '')) && typeof g.fuer === 'string' && FUER.test(g.fuer) && ['truhe', 'event', 'teil'].includes(g.art)
+      && (g.anzahl === undefined || (Number.isInteger(g.anzahl) && g.anzahl >= 1 && g.anzahl <= 5))
+      && (g.art === 'teil' ? /^[a-z0-9-]{2,40}$/.test(String(g.teil || '')) : g.teil === undefined)
+      && (g.text === undefined || isStr(g.text, 200)) && (g.bis === undefined || (typeof g.bis === 'string' && TAG.test(g.bis)))
+      && typeof g.erstellt === 'string' && TAG.test(g.erstellt)
+      && Object.keys(g).every(x => ['id', 'fuer', 'art', 'anzahl', 'teil', 'text', 'bis', 'erstellt'].includes(x)));
+    if (!ok) p.push('geschenke ungültig');
+  }
   const jy = cfg.journey;
   if (jy !== undefined) {
     const JID = /^[a-z0-9]+(-[a-z0-9]+)*$/;
@@ -483,7 +496,7 @@ function validateConfig(cfg) {
   }
   // Nur bekannte Felder (neues Feld → hier und oben in der Kopfzeile eintragen)
   const FELDER = ['version', 'apps', 'customTags', 'hiddenCats', 'catOrder', 'announcement', 'pass', 'spiele', 'dorf',
-    'gruppen', 'freigaben', 'fokus', 'spielsperre', 'heute', 'featureSchalter', 'appEinstellungen', 'journey', 'klassenziel'];
+    'gruppen', 'freigaben', 'fokus', 'spielsperre', 'heute', 'featureSchalter', 'appEinstellungen', 'journey', 'klassenziel', 'geschenke'];
   const fremd = Object.keys(cfg).filter(k => !FELDER.includes(k));
   if (fremd.length) p.push('unbekanntes Feld: ' + fremd.slice(0, 3).join(', '));
   return p;

@@ -63,7 +63,7 @@
               ${res.starUp ? `<div class="t-big">${['', '🥉 Bronze', '🥈 Silber', '🥇 Gold'][res.starUp]}-Stern verdient!</div>` : ''}
               ${res.levelChest ? `<div class="t-big">🎁 Level-Truhe verdient!</div>` : ''}
               ${res.chest ? `<div class="t-big">🎁 Neue Truhe verdient!</div>` : ''}
-              ${res.eventGift ? `<div class="t-big">${esc(res.eventGift.icon)} ${esc(res.eventGift.geschenk || res.eventGift.name + '-Geschenk')}: eine Truhe für dich!</div>` : ''}
+              ${res.eventGift ? `<div class="t-big">${esc(res.eventGift.icon)} Event-Truhe der Woche: nur Teile aus dem Event!</div>` : ''}
               ${(res.newBadges || []).map(n => `<div class="t-big">${esc(n.badge.icon)} Abzeichen „${esc(n.badge.name)}“!${n.items.length ? ' +' + n.items.length + ' Set-Teil' + (n.items.length > 1 ? 'e' : '') : ''}</div>`).join('')}
               <div class="t-bar"><div class="t-fill" style="width:${lv.pct}%"></div></div>
               <div class="t-lines">Level ${lv.level} · ${lv.into} / ${lv.need} XP</div>`;
@@ -166,7 +166,7 @@
     else if (badges.length) text = `Abzeichen: ${badges[0].badge.name}! ${badges[0].badge.icon}`;
     else if (res.starUp) text = ['', 'Bronze-Stern! 🥉', 'Silber-Stern! 🥈', 'Gold-Stern! 🥇'][res.starUp];
     else if (res.chest) text = 'Neue Truhe! 🎁';
-    else if (res.eventGift) text = `${res.eventGift.icon} Geschenk-Truhe!`;
+    else if (res.eventGift) text = `${res.eventGift.icon} Event-Truhe!`;
     else big = false;
     if (res.notice && !big) return;
     const pct = Number(res.pct) || 0;

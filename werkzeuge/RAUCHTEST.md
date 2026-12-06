@@ -54,6 +54,10 @@ Live am iPad über das Symbol auf dem Home-Bildschirm, Test in Safari.
 | 47 | Nach dem Worker-Update: Admin → Gruppen → 📒 Laufzettel → Weitere Lernwege → „+ Freigabe für …“ → „🃏 Gruppe · Karte NN“ des Kindes, veröffentlichen | nur dieses iPad zeigt „Mein Laufzettel“ mit dem DaZ-Weg (nach 2–3 Min. bzw. Neuladen), andere iPads der Gruppe nicht |
 | 49 | `apps/daz/daz-helfer.html`: Mittler-Mission „Der neue Junge“ ganz spielen (Antippen, Notiz tippen, Satz bauen, Musterlösung) | Text bleibt sichtbar, Notiz „9.15“ zählt als richtig, am Ende Danke und Stempel im Helfer-Pass |
 | 50 | Reiter 🎧 Listening → „🔈 Test the voice“, dann eine Hör-Mission mit ▶ und 🐢 | deutsche Stimme (mit „Erweitert“-Stimme deutlich besser), zwei Sprecher klingen verschieden; am Ende Text mit Englisch |
+| 51 | Pass → Truhen: Kleidungs-, Extras- und Überraschungs-Truhe antippen, dann öffnen | Auswahl wechselt, „noch N zu entdecken“; aus der Kleidungs-Truhe kommt nur Kleidung |
+| 52 | Während eines Events: erste gute Runde der Woche, dann Pass → Truhen | „Event-Truhe der Woche“; daraus nur Event-Teile; zweite Runde derselben Woche gibt keine weitere; Truhen im Event-Look, Auswahl zeigt „🎄 mit N Event-Teilen“ |
+| 53 | Nach dem Worker-Update: Admin → Motivation → 💝 Geschenke → „Alle“, 1 Truhe, Nachricht, anlegen, Veröffentlichen | auf einem Kinder-iPad beim nächsten Öffnen Popup mit Nachricht und Konfetti; Truhe im Pass; nach Neuladen kein zweites Popup |
+| 54 | Geschenk „Teil“ (z. B. Eichhörnchen) an eine Karte, dann „Gleich anziehen“ | nur dieses iPad bekommt es; Begleiter ist angezogen; Zurückziehen in der Liste nimmt es nicht wieder weg |
 | 48 | DaZ-Weg: Kapitel 1 ganz schaffen (Story, Level 1 Wörter + Sätze, Level 2) | 🎁 am Knoten hüpft, in der Karte „Einsammeln“ → Truhe im Pass auf der Startseite |
 
 **Nur in der Testumgebung zusätzlich:** Oben steht „🧪 TEST · vXX“. Im Admin eine Kleinigkeit ändern und

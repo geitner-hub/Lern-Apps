@@ -380,6 +380,11 @@
 
     /* Truhen */
     .chest-wrap{margin-top:.9rem;}
+    .truhen-wahl{display:grid;grid-template-columns:repeat(3,1fr);gap:.45rem;margin-top:.7rem;}
+    .truhe-sorte{display:flex;flex-direction:column;align-items:center;gap:.1rem;text-align:center;padding:.55rem .35rem;border-radius:14px;border:2px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:inherit;font:inherit;cursor:pointer;min-height:44px;}
+    .truhe-sorte .ts-ico{font-size:1.6rem;} .truhe-sorte b{font-size:.82rem;line-height:1.15;} .truhe-sorte small{font-size:.68rem;opacity:.75;line-height:1.2;}
+    .truhe-sorte .ts-n{color:#e6a817;opacity:1;font-weight:800;} .truhe-sorte .ts-ev{color:#fb923c;opacity:1;font-weight:900;} .truhe-sorte.an{border-color:#e6a817;background:rgba(230,168,23,.14);} .truhe-sorte:disabled{opacity:.45;cursor:default;}
+    .truhen-hinweis{margin-top:.7rem;text-align:center;}
     .chest-stage3d{position:relative;height:360px;border-radius:18px;overflow:hidden;isolation:isolate;border:1px solid var(--border2);
       background:radial-gradient(ellipse at 50% 38%,#2d2860 0%,#191632 58%,#110f22 100%);outline:none;-webkit-tap-highlight-color:transparent;}
     .chest-stage3d:focus-visible{box-shadow:0 0 0 3px var(--accent);}
@@ -1073,7 +1078,16 @@ function buildLernwege() {
   const probe = probeBanner();
   sec.innerHTML = journey || wege ? `<h2>📒 Mein Laufzettel <a class="kann-link" href="apps/typen/kann-liste.html">🎯 Das kann ich ›</a></h2><div class="lw-banner-liste">${probe}${journey}${wege}</div>` : '';
   buildWeiter();
-  if (LernPass.hasProfile()) probeHolen();
+  if (LernPass.hasProfile()) { probeHolen(); geschenkeHolen(); }
+}
+// ── Geschenke der Lehrkraft (v148): config.geschenke → gemeinsam/geschenke.js lädt nur, wenn für diesen Pass etwas offen sein kann ──
+let geschenkeLaeuft = false;
+function geschenkeHolen() {
+  const L = Array.isArray(CONFIG.geschenke) ? CONFIG.geschenke : [], G = LernPass.state.eventGifts || {};
+  if (geschenkeLaeuft || !L.some(g => g && g.id && !G['gs|' + g.id])) return;
+  geschenkeLaeuft = true;
+  setTimeout(() => LW.laden('gemeinsam/geschenke.js').then(() => LernGeschenke.pruefen(CONFIG))
+    .then(n => { if (n) buildPage(); }).catch(() => {}).then(() => { geschenkeLaeuft = false; }), 1200);
 }
 // ── „Probe geschrieben“ (v132): Die Lehrkraft setzt den Haken je Karte in der Klassenübersicht; das iPad holt ihn über die
 //  Sicherungskarte (LernSync.probe). Belohnung: Sammelstück der Unit (Abzeichen „probe-uN“ über LernPass.flagSetzen), Spiele frei,
