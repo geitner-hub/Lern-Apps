@@ -787,5 +787,14 @@
         }
       }
     }
-  }
+  },
+  "geschenke": [
+    {
+      "id": "gs-mxbsyul4",
+      "fuer": "g:123676bc75aa3e264f709ce34e6e213e",
+      "art": "event",
+      "erstellt": "2026-12-06",
+      "text": "Happy Nikolaus!"
+    }
+  ]
 }
