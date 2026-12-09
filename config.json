@@ -585,6 +585,20 @@
       "klassen": [],
       "customTags": [],
       "aod": false
+    },
+    {
+      "name": "Story-Zeit",
+      "datei": "apps/daz/daz-geschichten.html",
+      "fach": "Deutsch",
+      "emoji": "📚",
+      "beschreibung": "Lies Geschichten aus Neustadt, sammle Sticker und spiel Wort-Blitz!",
+      "hidden": false,
+      "klassen": [
+        5,
+        6
+      ],
+      "customTags": [],
+      "aod": false
     }
   ],
   "customTags": [
@@ -605,6 +619,7 @@
   "catOrder": [
     "Allgemein",
     "Mathematik",
+    "Deutsch",
     "Englisch",
     "GPG"
   ],
