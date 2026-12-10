@@ -155,6 +155,8 @@ und gelbe Hinweise. Manuelle Checkliste nach Uploads: `werkzeuge/RAUCHTEST.md`.
   während Events jede Woche eine Event-Truhe nur mit Event-Teilen (`eventChests`, `eventWoche`), Event-Teile auch in der passenden Truhe. README → Lernwelt-Pass.
 - **Geschenke** (v148): Admin Motivation → 💝 Geschenke schreibt `config.geschenke` (Worker prüft); Startseite lädt `gemeinsam/geschenke.js`
   (`LernGeschenke`, Popup, je Pass einmal über `gs|<id>`). Pass-Änderungen aus Modulen über `LernPass.aendern(fn)`. README → Lernwelt-Pass.
+- **Dorf-Aufträge und Apps** (v150): Runde ↔ App über `LernDorf.passtApp` (ohne `stufe`/`mit`/`fehler`/`vorschau`); Übersichtsseiten setzen
+  `sessionStorage['lernwelt-dorf-ueber']` (Knowing English, English Journey). README → Mein Dorf.
 - **Live-Abfrage** (Unterrichtsmodus → 📊, Kinder-Seite `apps/typen/live.html?raum=CODE`, keine App in config.json, ohne Navbar):
   Worker-Teil `cloudflare/live.js` (Räume, Antworten, Quizze, Rückblicke in `SYNC_DB`; Räume nach dem Beenden gelöscht),
   Fragetypen `gemeinsam/live-fragen.js` (`LernLive`), Beamer `gemeinsam/admin/live.js`, Quiz-Editor Inhalte → Live-Quizze.

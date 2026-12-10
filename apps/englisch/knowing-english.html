@@ -61,6 +61,8 @@
 <script src="../../gemeinsam/freigabe.js"></script>
 <script>
 'use strict';
+// Dorf-Aufträge (v150): Diese Übersichtsseite übt nicht selbst – Runden in den Apps, die von hier geöffnet werden, zählen auch für sie
+try { sessionStorage.setItem('lernwelt-dorf-ueber', (location.pathname.split('/').pop() || '') + location.search); } catch (e) {}
 // Reihenfolge = Reihenfolge im Lehrwerk (bitte mit dem Buch abgleichen); klasse: ab welcher Klasse sichtbar
 const STRUKTUREN = [
   { id: 'en.5.to-be', ico: '👋', kurz: 'I am, she is, we are' },
