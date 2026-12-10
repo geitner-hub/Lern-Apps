@@ -354,6 +354,29 @@
   //  für die Klasse freigeschaltet, keine Spiele (Ordner spiele/) und keine externen Links.
   //  Rückgabe: [{ key, name, fach, emoji, datei }] – key = Dateiname wie in den Ergebnissen.
   function appKey(datei) { return String(datei || '').split('/').pop(); }
+
+  // ── Gehört eine Runde zu einer App? (v150) ────────────────
+  //  Schlüssel = Dateiname + Parameter. Beim Vergleich zählen nur Parameter, die die App ausmachen (inhalt, klasse, liste …);
+  //  Navigations-Parameter (stufe, mit, fehler, vorschau) und die Reihenfolge nicht. So zählt z. B. eine Story aus dem
+  //  Lernweg (daz-geschichten.html?stufe=…) für den Auftrag „Story-Zeit“ (daz-geschichten.html).
+  //  Übersichtsseiten (Knowing English, English Journey) üben nicht selbst: Sie merken sich beim Öffnen in
+  //  sessionStorage 'lernwelt-dorf-ueber' (die Startseite löscht es) – eine Runde in der verlinkten App zählt dann auch für sie.
+  const NAV_PARAMETER = ['stufe', 'mit', 'fehler', 'vorschau'];
+  function normKey(k) {
+    const s = String(k || '').split('#')[0], i = s.indexOf('?');
+    if (i < 0) return s;
+    const p = new URLSearchParams(s.slice(i + 1));
+    NAV_PARAMETER.forEach(x => p.delete(x));
+    const e = [...p.entries()].sort((a, b) => (a[0] + '=' + a[1]) < (b[0] + '=' + b[1]) ? -1 : 1);
+    return e.length ? s.slice(0, i) + '?' + e.map(([a, b]) => encodeURIComponent(a) + '=' + encodeURIComponent(b)).join('&') : s.slice(0, i);
+  }
+  function ueberApp() { try { return sessionStorage.getItem('lernwelt-dorf-ueber') || ''; } catch (e) { return ''; } }
+  /** Zählt die Runde für die App mit diesem Schlüssel? (eigene Seite oder über eine Übersichtsseite geöffnet) */
+  function passtApp(key, runde) {
+    if (!key || !runde) return false;
+    const k = normKey(key);
+    return k === normKey(runde.app) || (!!runde.ueber && k === normKey(runde.ueber));
+  }
   function dorfApps(kl) {
     return (configApps() || []).filter(a => a && typeof a === 'object'
         && typeof a.datei === 'string' && a.datei && !/^https?:/i.test(a.datei)
@@ -365,12 +388,12 @@
   }
   /** Runden für einen Auftrag in dieser App: eigener Wert der App (Admin) oder der Standard. */
   function rundenFuer(key, std) {
-    const a = (configApps() || []).find(x => x && appKey(x.datei) === key);
+    const a = (configApps() || []).find(x => x && normKey(appKey(x.datei)) === normKey(key));
     return a && Number.isInteger(a.dorfRunden) && a.dorfRunden >= 1 && a.dorfRunden <= 10 ? a.dorfRunden : std;
   }
   /** Anzeige-Daten einer App (auch wenn sie inzwischen versteckt ist). */
   function appInfo(key) {
-    const a = (configApps() || []).find(x => x && appKey(x.datei) === key);
+    const a = (configApps() || []).find(x => x && normKey(appKey(x.datei)) === normKey(key));
     return a ? { key, name: a.name, fach: a.fach, emoji: a.emoji || '📱', datei: a.datei, link: new URL(a.datei, ROOT).href }
              : { key, name: key.replace(/\.html.*$/, ''), fach: '', emoji: '📱', datei: '', link: '' };
   }
@@ -679,7 +702,7 @@
   function passtZurWoche(runde) {
     const w = D.w;
     if (!w || w.f || !zaehlt(runde, w.m)) return false;
-    if (w.a === 'app') return runde.app === w.z;
+    if (w.a === 'app') return passtApp(w.z, runde);
     if (w.a === 'thema') return (runde.inhalt || []).some(id => id === w.z || id.startsWith(w.z + '/') || id.startsWith(w.z + ':'));
     return false;
   }
@@ -1318,7 +1341,7 @@
     const e = a.def, w = e.waehrung, E = eventWerte(), W = werte();
     const z = evZustand(a.id);
     // Gast-Auftrag
-    if (z.q && z.q.a === runde.app && zaehlt(runde, z.q.m)) {
+    if (z.q && passtApp(z.q.a, runde) && zaehlt(runde, z.q.m)) {
       const info = gastAuftragInfo();
       z.q.c = Math.min(z.q.n, z.q.c + 1);
       if (z.q.c >= z.q.n) {
@@ -1439,8 +1462,8 @@
     const gut = zaehlt(runde, W.schwelle), vorher = z.c;
     if (c.art === 'auftraege' && o.tagesauftrag) z.c++;
     else if (c.art === 'tage' && gut && z.d !== heute()) { z.c++; z.d = heute(); }
-    else if (c.art === 'fach' && gut && (Array.isArray(c.faecher) ? c.faecher : [c.faecher]).includes(appInfo(runde.app).fach)) z.c++;
-    else if (c.art === 'apps' && gut && !z.l.includes(runde.app)) { z.l = [...z.l, runde.app].slice(-20); z.c = z.l.length; }
+    else if (c.art === 'fach' && gut && (Array.isArray(c.faecher) ? c.faecher : [c.faecher]).some(f => f === appInfo(runde.app).fach || (runde.ueber && f === appInfo(runde.ueber).fach))) z.c++;
+    else if (c.art === 'apps' && gut && !z.l.includes(normKey(runde.app))) { z.l = [...z.l, normKey(runde.app)].slice(-20); z.c = z.l.length; }
     else if (c.art === 'stark' && !runde.blocked && Number(runde.prozent) >= (Number(c.prozent) || 90)) z.c++;
     if (z.c === vorher) return [];
     if (z.c < c.ziel) return [`${c.icon} Challenge „${c.name}“: ${z.c} von ${c.ziel}`];
@@ -1480,6 +1503,7 @@
   const rundenHandler = [];
   function rundeEmpfangen(runde) {
     if (!runde || typeof runde !== 'object' || !runde.app) return;
+    if (runde.ueber === undefined) { const u = ueberApp(); runde = Object.assign({}, runde, { ueber: u && normKey(u) !== normKey(runde.app) ? u : '' }); }
     if (gestartet()) auftragZaehlen(runde);
     rundenHandler.forEach(fn => { try { fn(runde, D); } catch (e) {} });
   }
@@ -1490,7 +1514,7 @@
     if (D.fd !== heute()) tagesCheck();
     if (runde.blocked) return;
     // Eine App kann gleichzeitig auf dem Brett und auf dem Lehrer-Zettel stehen: beide zählen
-    const passende = D.q.filter(x => x.a === runde.app);
+    const passende = D.q.filter(x => passtApp(x.a, runde));
     let q = passende[0] || null, meldung = null, wochenMeldung = null, erfuellt = false, fleissNeu = false;
     const rang = { zuwenig: 1, fortschritt: 2, erfuellt: 3 };
     passende.forEach(x => {
@@ -1513,7 +1537,7 @@
     if (passtZurWoche(runde)) wochenMeldung = wocheZaehlen();
     if (wochenMeldung === 'woche-erfuellt') erfuellt = true;
     let bewohnerMeldung = null;
-    if (D.bq && D.bq.a === runde.app && zaehlt(runde, D.bq.m)) {
+    if (D.bq && passtApp(D.bq.a, runde) && zaehlt(runde, D.bq.m)) {
       const info = bewohnerAuftragInfo();
       D.bq.c = Math.min(D.bq.n, D.bq.c + 1);
       if (D.bq.c >= D.bq.n) {
@@ -1693,6 +1717,7 @@
     zielSetzen, zielWeg, zielInfo, bauMoeglich, jahreszeit, offeneAuftraege, lehrerInfo, rundenFuer, fehlenderRohstoff,
     onChange(fn) { listeners.push(fn); },
     onRunde(fn)  { rundenHandler.push(fn); },
+    passtApp, normKey,                                   // v150: gehört eine Runde zu einer App?
     _saeubern: saeubern, _leer: leer, _tageZwischen: tageZwischen,
   };
 
