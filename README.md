@@ -1429,6 +1429,11 @@ Plan und Stand: Claude-Doc „Aktionsplan: Aufbauspiel „Mein Dorf““.
 - `pass.js` meldet jede gewertete Runde als Ereignis `lernpass:gewertet`
   (`{ app, prozent, anzahl, dauer, blocked, inhalt, tag }`). Aufträge zählen nur Runden ohne `blocked`
   und ab der Prozent-Schwelle.
+- **Welche Runde gehört zu welcher App?** (v150, `LernDorf.passtApp`) Verglichen werden Dateiname und die Parameter, die die App
+  ausmachen (`inhalt`, `klasse`, `liste` …) – ohne Navigations-Parameter (`stufe`, `mit`, `fehler`, `vorschau`) und unabhängig von der
+  Reihenfolge. Eine Story aus dem Lernweg (`daz-geschichten.html?stufe=…`) zählt also für „Story-Zeit“. Übersichtsseiten, die nicht selbst
+  üben (Knowing English, English Journey), setzen beim Öffnen `sessionStorage['lernwelt-dorf-ueber']`; eine Runde in einer von dort
+  geöffneten App zählt auch für ihren Auftrag. Die Startseite löscht den Merker. Neue Übersichtsseite → dieselbe Zeile oben im Skript.
 - Aufträge bekommen nur Apps, die nicht versteckt, für die Klasse freigeschaltet, keine Spiele
   (`spiele/`) und nicht mit `"dorf": false` ausgeschlossen sind. Das Feld steht im App-Eintrag in
   `config.json`, z. B. `{ "name": "…", "datei": "apps/mathe/…", …, "dorf": false }`
