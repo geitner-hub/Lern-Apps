@@ -102,7 +102,8 @@ in einen anderen Ordner umziehen, ohne dass Fortschritt verloren geht (dann `con
 Dateien (Bilder, Videos, Audio, PDF, Office, Pages/Keynote …) im Admin hochladen und per QR-Code oder Kurzlink
 `…workers.dev/m/<code>` zeigen – **ohne Bezug zur Lernwelt** (keine Navbar, kein Pass, kein Lernwelt-Design).
 Ohne Texte führt der Link direkt zur Datei, mit Untertitel/Infotext/Arbeitsauftrag zu einer schlichten Seite.
-Ordner je Fach, Sammlungen (mehrere Dateien unter einem Code), Ein/Aus-Schalter, Aufrufzähler, Untertitel-Spur
+Ordner je Fach, Sammlungen (mehrere Dateien unter einem Code), Ein/Aus-Schalter, „⬇ Herunterladen erlauben“ je Datei (v152: Spalte `download`,
+Knopf auf der Seite, Datei mit `?download=1` als Anhang – nur mit Erlaubnis), Aufrufzähler, Untertitel-Spur
 (.vtt/.srt) für Videos, QR als PNG (mit/ohne Titel), Beamer-Großansicht, Speicheranzeige (Grenze 9,5 GB).
 Läuft **nicht** über config.json und den Entwurf, sondern direkt über den Worker – jede Aktion wirkt sofort.
 Technik: `cloudflare/medien.js` (Dateien in R2 `MEDIEN`, Daten in D1 `SYNC_DB`, Tabelle `medien`),

@@ -134,10 +134,11 @@ function mdGeruest() {
         <div class="form-group full"><label>Untertitel</label><input type="text" id="md-untertitel" maxlength="200" placeholder="kurze Zeile unter dem Titel (optional)"></div>
         <div class="form-group"><label>Infotext</label><textarea id="md-info" maxlength="2000" placeholder="Erklärung oder Hintergrund (optional)"></textarea></div>
         <div class="form-group"><label>Arbeitsauftrag</label><textarea id="md-auftrag" maxlength="2000" placeholder="z. B. Beschreibe, was du siehst. (optional)"></textarea></div>
+        <div class="form-group full"><label style="display:flex;gap:.5rem;align-items:center;cursor:pointer"><input type="checkbox" id="md-download" style="width:auto"> ⬇ Herunterladen erlauben</label></div>
         <div class="form-group full" id="md-vtt-gruppe" hidden><label>Untertitel-Spur fürs Video (.vtt oder .srt, optional)</label><input type="file" id="md-vtt" accept=".vtt,.srt,text/vtt"></div>
       </div>
       <p class="md-hinweis" id="md-mehrere-hinweis" hidden>Mehrere Dateien: Fach, Ordner und Texte gelten für alle, Titel ist jeweils der Dateiname. Einzeln ändern geht danach mit ✏️.</p>
-      <p class="md-hinweis">Ohne Untertitel, Info und Auftrag öffnet der Link direkt die Datei. Mit Text sehen die Kinder eine schlichte Seite mit Text und Datei. Wer den Link hat, kann den Inhalt öffnen – bitte keine Fotos oder Videos, auf denen Kinder zu erkennen sind.</p>
+      <p class="md-hinweis">Ohne Untertitel, Info, Auftrag und Herunterladen öffnet der Link direkt die Datei. Mit Text sehen die Kinder eine schlichte Seite mit Text und Datei. Wer den Link hat, kann den Inhalt öffnen – bitte keine Fotos oder Videos, auf denen Kinder zu erkennen sind.</p>
       <div style="display:flex;justify-content:flex-end;gap:.55rem;margin-top:.6rem;">
         <button class="btn accent" id="md-los" disabled>⬆ Hochladen</button>
       </div>
@@ -241,7 +242,7 @@ async function mdHochladen() {
   if (window.LW && LW.TEST) { showToast('🧪 Testumgebung: Hochladen ist hier abgeschaltet', true); return; }
   const wert = id => document.getElementById(id).value;
   const felder = { fach: wert('md-fach'), ordner: wert('md-ordner').trim(), untertitel: wert('md-untertitel').trim(),
-    info: wert('md-info').trim(), auftrag: wert('md-auftrag').trim() };
+    info: wert('md-info').trim(), auftrag: wert('md-auftrag').trim(), download: document.getElementById('md-download').checked };
   const dateien = MD.auswahl.slice();
   const titel = dateien.length === 1 ? wert('md-titel').trim() : '';
   const vttEl = document.getElementById('md-vtt');
@@ -267,7 +268,7 @@ async function mdHochladen() {
   }
   MD.laeuft = false;
   MD.auswahl = [];
-  if (ok) ['md-titel', 'md-untertitel', 'md-info', 'md-auftrag'].forEach(id => { document.getElementById(id).value = ''; });
+  if (ok) { ['md-titel', 'md-untertitel', 'md-info', 'md-auftrag'].forEach(id => { document.getElementById(id).value = ''; }); document.getElementById('md-download').checked = false; }
   vttEl.value = '';
   showToast(ok === dateien.length ? `✓ ${ok} Datei${ok === 1 ? '' : 'en'} hochgeladen` : `⚠ ${dateien.length - ok} von ${dateien.length} fehlgeschlagen`, ok !== dateien.length);
   await mdLaden();
@@ -365,6 +366,7 @@ function mdZeile(e) {
   if (e.info) meta.push('ℹ️ Info');
   if (e.auftrag) meta.push('📝 Auftrag');
   if (e.untertitelDatei) meta.push('🔤 Untertitel');
+  if (e.download) meta.push('⬇ Download erlaubt');
   return `<div class="md-zeile${e.aktiv ? '' : ' aus'}">
     <span class="md-icon">${mdIcon(e)}</span>
     <div class="md-text"><div class="md-titel">${escHtml(e.titel)}${e.aktiv ? '' : ' <span class="md-aus-marke">aus</span>'}</div>
@@ -372,6 +374,7 @@ function mdZeile(e) {
       <div class="md-meta">${meta.join(' · ')}</div></div>
     <div class="md-knoepfe">
       <label class="switch" title="${e.aktiv ? 'Eingeschaltet – Link funktioniert' : 'Ausgeschaltet – Link zeigt „nicht freigegeben“'}"><input type="checkbox" data-aktiv="${c}"${e.aktiv ? ' checked' : ''}><span></span></label>
+      ${e.art === 'datei' ? `<button class="icon-btn${e.download ? ' on-gold' : ''}" data-a="download" data-c="${c}" aria-pressed="${!!e.download}" title="${e.download ? 'Herunterladen erlaubt – antippen zum Verbieten' : 'Herunterladen nicht erlaubt – antippen zum Erlauben'}">⬇${e.download ? ' ✓' : ''}</button>` : ''}
       <button class="icon-btn on-gold" data-a="qr" data-c="${c}" title="QR-Code und Kurzlink">📲 QR</button>
       <button class="icon-btn" data-a="beamer" data-c="${c}" title="Großansicht für den Beamer">🖥</button>
       <button class="icon-btn" data-a="kopieren" data-c="${c}" title="Kurzlink kopieren">🔗</button>
@@ -394,7 +397,18 @@ async function mdListeKlick(ev) {
   else if (a === 'kopieren') { const ok = await copyText(mdLink(e.code)); showToast(ok ? '🔗 Kurzlink kopiert' : '⚠ Kopieren nicht möglich', !ok); }
   else if (a === 'oeffnen') window.open(mdLink(e.code), '_blank', 'noopener');
   else if (a === 'bearbeiten') mdBearbeitenOeffnen(e);
+  else if (a === 'download') mdDownloadUmschalten(e);
   else if (a === 'loeschen') mdLoeschen(e);
+}
+
+/** v152: „Herunterladen erlaubt“ an/aus – wirkt sofort auf der Seite der Kinder (Knopf „⬇ Herunterladen“) */
+async function mdDownloadUmschalten(e) {
+  const neu = !e.download;
+  const r = await mdPost('/medien/admin/aendern', { code: e.code, download: neu });
+  if (!r.ok) { showToast('⚠ ' + (/download/.test(r.error || '') ? r.error : r.error + ' – ist der neue Worker (medien.js) schon eingefügt?'), true); return; }
+  e.download = neu;
+  showToast(neu ? `⬇ „${e.titel}“: Herunterladen erlaubt` : `🚫 „${e.titel}“: Herunterladen nicht mehr erlaubt`);
+  mdListeZeichnen();
 }
 
 async function mdListeSchalter(ev) {
@@ -513,6 +527,7 @@ function mdBearbeitenOeffnen(e) {
       <div class="form-group full"><label>Arbeitsauftrag</label><textarea id="mdb-auftrag" maxlength="2000">${w('auftrag')}</textarea></div>
       <div class="form-group"><label>Fach</label><select id="mdb-fach">${mdFachOptionen(e ? e.fach : (MD.fach && MD.fach !== '__ohne' ? MD.fach : ''))}</select></div>
       <div class="form-group"><label>Ordner</label><input type="text" id="mdb-ordner" maxlength="60" list="md-ordner-liste" value="${w('ordner')}"></div>
+      ${e && e.art === 'datei' ? `<div class="form-group full"><label style="display:flex;gap:.5rem;align-items:center;cursor:pointer"><input type="checkbox" id="mdb-download" style="width:auto"${e.download ? ' checked' : ''}> ⬇ Herunterladen erlauben</label></div>` : ''}
     </div>
     ${video ? `<div class="modal-section md-vtt-box" style="margin-top:1rem">
         <div class="modal-label">🔤 Untertitel-Spur (.vtt oder .srt)</div>
@@ -591,7 +606,10 @@ async function mdBearbeitenSpeichern() {
   const e = code === '__neu' ? null : mdFinde(code);
   let r;
   if (!e) r = await mdPost('/medien/admin/sammlung', { ...felder, inhalt: MD.samInhalt });
-  else r = await mdPost('/medien/admin/aendern', { code, ...felder, ...(e.art === 'sammlung' ? { inhalt: MD.samInhalt } : {}) });
+  else {
+    const dl = document.getElementById('mdb-download');
+    r = await mdPost('/medien/admin/aendern', { code, ...felder, ...(e.art === 'sammlung' ? { inhalt: MD.samInhalt } : {}), ...(dl ? { download: dl.checked } : {}) });
+  }
   knopf.disabled = false;
   if (!r.ok) { showToast('⚠ ' + r.error, true); return; }
   mdModalZu();

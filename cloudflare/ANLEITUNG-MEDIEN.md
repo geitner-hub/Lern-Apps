@@ -65,6 +65,7 @@ dafür ist nichts einzustellen.
 | **Hochladen** | Dateien in die Fläche ziehen oder antippen (mehrere auf einmal möglich), Fach und Ordner wählen, optional Untertitel, Infotext, Arbeitsauftrag. Große Videos werden in Teilen hochgeladen – die Seite dabei offen lassen. |
 | **Direkt oder mit Seite** | Ohne Texte öffnet der Link **direkt die Datei**. Mit Untertitel/Info/Auftrag (oder Untertitel-Spur) sehen die Kinder eine schlichte Seite: Titel, Medium, Info-Kasten, Arbeitsauftrag. |
 | **Sammlungen** | 📚 Neue Sammlung: mehrere Dateien unter **einem** QR-Code (z. B. Stationen), Reihenfolge mit ↑↓. Ausgeschaltete Dateien fehlen in der Sammlung automatisch. |
+| **Herunterladen** | Haken „⬇ Herunterladen erlauben“ beim Hochladen, später ⬇ in der Zeile oder ✏️. Dann zeigt der Link immer eine Seite mit grünem Knopf **„⬇ Herunterladen“** (iPad: „Laden“ → App „Dateien“). Ohne Erlaubnis lässt sich die Datei nur ansehen. Wirkt sofort. Braucht den neuen `medien.js` (v152) im Worker – die Datenbank bekommt die neue Spalte beim ersten Aufruf von selbst. |
 | **Ein/Aus** | Schalter je Zeile. Aus = Link zeigt „Gerade nicht freigegeben“, gedruckte QR-Codes bleiben gültig und gehen beim Einschalten wieder. Wirkt sofort. |
 | **QR-Code** | 📲 QR: PNG nur mit Code oder mit Titel und Kurzlink (fürs Arbeitsblatt), Link kopieren, 🖥 Beamer-Großansicht (Vollbild, Esc schließt). |
 | **Kurzlink** | Zum Abtippen, falls die Kamera streikt, z. B. `lern-apps-config.bennigeitner.workers.dev/m/k7x2m`. |
