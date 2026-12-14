@@ -15,12 +15,14 @@
 //    /m/<code>              → zählt den Aufruf; Datei ohne Texte → direkt zur Datei,
 //                             sonst schlichte Seite mit Text + Medium (Sammlung: alle Teile)
 //    /m/<code>/<dateiname>  → die Datei selbst (mit Range für Videos auf dem iPad)
+//    /m/<code>/<dateiname>?download=1 → dieselbe Datei als Download – nur wenn „Herunterladen erlaubt“ (download = 1, v152);
+//                             dann zeigt /m/<code> immer die Seite mit Knopf „⬇ Herunterladen“ (auch ohne Texte)
 //    /m/<code>/_u/untertitel.vtt → Untertitel-Spur eines Videos
 //    Ausgeschaltet oder gelöscht → neutrale Hinweisseite.
 //
 //  Admin (Header Authorization: Bearer <Anmelde-Schlüssel>):
 //    POST /medien/admin/liste              {}                          → { eintraege, belegt, grenze, basis }
-//    POST /medien/admin/neu                { titel, untertitel?, info?, auftrag?, fach?, ordner?, dateiname, groesse }
+//    POST /medien/admin/neu                { titel, untertitel?, info?, auftrag?, fach?, ordner?, download?, dateiname, groesse }
 //                                          → { code, mehrteilig, teilGroesse }
 //    PUT  /medien/admin/datei?code=…       Body = Datei (bis MEDIEN_TEIL)
 //    PUT  /medien/admin/teil?code=…&nr=N   Body = Teil N (große Dateien)          → { teil:{ partNumber, etag } }
@@ -28,7 +30,7 @@
 //    POST /medien/admin/abbrechen          { code }                    (nur unfertige Uploads)
 //    PUT  /medien/admin/untertitel?code=…  Body = .vtt oder .srt (nur Videos)
 //    POST /medien/admin/untertitel-loeschen { code }
-//    POST /medien/admin/aendern            { code, titel?, untertitel?, info?, auftrag?, fach?, ordner?, aktiv?, inhalt? }
+//    POST /medien/admin/aendern            { code, titel?, untertitel?, info?, auftrag?, fach?, ordner?, aktiv?, download?, inhalt? }
 //    POST /medien/admin/sammlung           { titel, …, inhalt:[codes] }  → { code }
 //    POST /medien/admin/loeschen           { code }                    (Datei samt Untertitel; aus Sammlungen entfernt)
 //    POST /medien/admin/ordner-umbenennen  { fach, alt, neu }
@@ -81,6 +83,8 @@ async function medienSchema(db) {
       erstellt INTEGER NOT NULL, geaendert INTEGER NOT NULL)`),
     db.prepare('CREATE INDEX IF NOT EXISTS medien_ordner ON medien(fach, ordner)'),
   ]);
+  // v152: „Herunterladen erlaubt“ – Spalte in bestehenden Tabellen nachrüsten (gibt es sie schon, schlägt ALTER fehl → egal)
+  try { await db.prepare('ALTER TABLE medien ADD COLUMN download INTEGER NOT NULL DEFAULT 0').run(); } catch (x) { /* schon da */ }
   medienSchemaOk = true;
 }
 
@@ -103,7 +107,7 @@ export async function handleMedienOeffentlich(request, env, url) {
     if (request.method === 'GET') {
       await db.prepare('UPDATE medien SET aufrufe = aufrufe + 1 WHERE code = ?').bind(code).run();
     }
-    if (e.art === 'datei' && !medienHatText(e) && !e.vtt) {
+    if (e.art === 'datei' && !medienHatText(e) && !e.vtt && !e.download) {
       return new Response(null, { status: 302, headers: {
         'Location': `/m/${code}/${encodeURIComponent(e.dateiname)}`, 'Cache-Control': 'no-store' } });
     }
@@ -118,8 +122,9 @@ export async function handleMedienOeffentlich(request, env, url) {
       dateiname: 'untertitel.vtt', anzeigen: true, etag: `"${code}-u${e.geaendert}"` });
   }
   const t = MEDIEN_TYPEN[medienEndung(e.dateiname)] || ['application/octet-stream', 0];
+  const laden = !!e.download && url.searchParams.get('download') === '1';      // v152: nur mit Erlaubnis als Download
   return medienDateiSenden(request, env, { schluessel: e.schluessel, typ: e.typ, groesse: e.groesse,
-    dateiname: e.dateiname, anzeigen: !!t[1], etag: `"${code}"` });
+    dateiname: e.dateiname, anzeigen: !!t[1] && !laden, etag: laden ? `"${code}-d"` : `"${code}"` });
 }
 
 /** Datei aus R2 ausliefern – mit Range (Safari spielt Videos nur so ab) */
@@ -201,14 +206,16 @@ function medienMedium(e) {
   const src = `/m/${e.code}/${encodeURIComponent(e.dateiname)}`;
   const typ = String(e.typ || '');
   const name = medienEsc(e.dateiname);
-  if (typ.startsWith('image/')) return `<a class="bild" href="${src}"><img src="${src}" alt="${medienEsc(e.titel)}"></a>`;
+  // v152: Herunterladen erlaubt → zusätzlich ein Knopf, der die Datei als Download schickt (iPad: „Laden“ → App „Dateien“)
+  const laden = e.download ? `<a class="knopf laden" href="${src}?download=1" download="${name}">⬇ Herunterladen</a>` : '';
+  if (typ.startsWith('image/')) return `<a class="bild" href="${src}"><img src="${src}" alt="${medienEsc(e.titel)}"></a>${laden}`;
   if (typ.startsWith('video/')) {
     const spur = e.vtt ? `<track kind="subtitles" srclang="de" label="Untertitel" src="/m/${e.code}/_u/untertitel.vtt" default>` : '';
-    return `<video controls playsinline preload="metadata" src="${src}">${spur}</video>`;
+    return `<video controls playsinline preload="metadata" src="${src}">${spur}</video>${laden}`;
   }
-  if (typ.startsWith('audio/')) return `<audio controls preload="metadata" src="${src}"></audio>`;
+  if (typ.startsWith('audio/')) return `<audio controls preload="metadata" src="${src}"></audio>${laden}`;
   const icon = typ === 'application/pdf' ? '📄' : '📎';
-  return `<a class="knopf" href="${src}">${icon} ${name} öffnen</a>`;
+  return `<a class="knopf" href="${src}">${icon} ${name} öffnen</a> ${laden}`;
 }
 
 function medienSeite(titel, inhalt, status = 200) {
@@ -225,6 +232,7 @@ function medienSeite(titel, inhalt, status = 200) {
     .box.info{background:var(--info)}.box.auftrag{background:var(--auftrag)}
     .marke{font-weight:700;font-size:.85rem;text-transform:uppercase;letter-spacing:.04em;margin-bottom:.25rem;color:var(--leise)}
     .knopf{display:inline-block;background:var(--knopf);color:#fff;text-decoration:none;font-weight:700;padding:14px 20px;border-radius:12px;margin:.6rem 0 1rem;word-break:break-word}
+    .knopf.laden{background:#15803d}
     .teil{background:var(--karte);border:1px solid var(--rand);border-radius:16px;padding:16px;margin:1.2rem 0}
     .leer{color:var(--leise)}`;
   return new Response(`<!DOCTYPE html><html lang="de"><head><meta charset="utf-8">
@@ -286,13 +294,13 @@ export async function handleMedienAdmin(request, env, cors, url, deps) {
 // ── Liste & Speicher ───────────────────────────────────
 async function medienListeHolen({ db, cors, url }) {
   const r = await db.prepare(`SELECT code, art, titel, untertitel, info, auftrag, fach, ordner, dateiname, typ, groesse,
-      vtt IS NOT NULL AS hat_vtt, vtt_groesse, inhalt, aktiv, aufrufe, status, erstellt, geaendert
+      vtt IS NOT NULL AS hat_vtt, vtt_groesse, inhalt, aktiv, download, aufrufe, status, erstellt, geaendert
     FROM medien ORDER BY fach, ordner, titel COLLATE NOCASE`).all();
   const eintraege = (r.results || []).map(z => ({
     code: z.code, art: z.art, titel: z.titel, untertitel: z.untertitel, info: z.info, auftrag: z.auftrag,
     fach: z.fach, ordner: z.ordner, dateiname: z.dateiname, typ: z.typ, groesse: z.groesse,
     untertitelDatei: !!z.hat_vtt, inhalt: z.art === 'sammlung' ? medienListe(z.inhalt) : undefined,
-    aktiv: !!z.aktiv, aufrufe: z.aufrufe, fertig: z.status === 'fertig', erstellt: z.erstellt, geaendert: z.geaendert,
+    aktiv: !!z.aktiv, download: !!z.download, aufrufe: z.aufrufe, fertig: z.status === 'fertig', erstellt: z.erstellt, geaendert: z.geaendert,
     belegt: z.groesse + z.vtt_groesse,
   }));
   return medienJson({ ok: true, eintraege, belegt: await medienBelegt(db), grenze: MEDIEN_GRENZE,
@@ -327,10 +335,11 @@ async function medienNeu({ env, db, cors, body }) {
     upload = mp.uploadId;
   }
   const jetzt = Date.now();
+  if (body.download !== undefined && typeof body.download !== 'boolean') return medienJson({ error: 'download ungültig' }, 400, cors);
   await db.prepare(`INSERT INTO medien (code, art, titel, untertitel, info, auftrag, fach, ordner, dateiname, typ, groesse,
-      schluessel, status, upload, erstellt, geaendert) VALUES (?, 'datei', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'hochladen', ?, ?, ?)`)
+      schluessel, status, upload, erstellt, geaendert, download) VALUES (?, 'datei', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'hochladen', ?, ?, ?, ?)`)
     .bind(code, felder.titel || dateiname.replace(/\.[^.]+$/, ''), felder.untertitel, felder.info, felder.auftrag,
-      felder.fach, felder.ordner, dateiname, typ[0], groesse, schluessel, upload, jetzt, jetzt).run();
+      felder.fach, felder.ordner, dateiname, typ[0], groesse, schluessel, upload, jetzt, jetzt, body.download ? 1 : 0).run();
   return medienJson({ ok: true, code, mehrteilig: !!upload, teilGroesse: MEDIEN_TEIL }, 200, cors);
 }
 
@@ -452,6 +461,11 @@ async function medienAendern({ db, cors, body }) {
   if (body.aktiv !== undefined) {
     if (typeof body.aktiv !== 'boolean') return medienJson({ error: 'aktiv ungültig' }, 400, cors);
     satz.push('aktiv = ?'); werte.push(body.aktiv ? 1 : 0);
+  }
+  if (body.download !== undefined) {                                   // v152: Herunterladen erlaubt (nur Dateien)
+    if (typeof body.download !== 'boolean') return medienJson({ error: 'download ungültig' }, 400, cors);
+    if (e.art !== 'datei') return medienJson({ error: 'Herunterladen gibt es nur für Dateien' }, 400, cors);
+    satz.push('download = ?'); werte.push(body.download ? 1 : 0);
   }
   if (body.inhalt !== undefined) {
     if (e.art !== 'sammlung') return medienJson({ error: 'Nur Sammlungen haben einen Inhalt' }, 400, cors);
