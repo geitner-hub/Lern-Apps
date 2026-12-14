@@ -820,20 +820,5 @@
       "text": "Jingle bells",
       "bis": "2026-12-06"
     }
-  ],
-  "fokus": [
-    {
-      "id": "fk-mxn3jt6j",
-      "fuer": "k6",
-      "apps": [
-        "apps/englisch/vokabeltrainer.html?klasse=5",
-        "apps/englisch/vokabeltrainer.html?klasse=6",
-        "apps/typen/uebung.html?inhalt=en.5.simple-present",
-        "apps/typen/uebung.html?inhalt=en.5.simple-past",
-        "apps/typen/uebung.html?inhalt=en.5.to-be",
-        "apps/englisch/knowing-english.html"
-      ],
-      "bis": 1797247512379
-    }
   ]
 }
