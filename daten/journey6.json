@@ -3317,6 +3317,16 @@
        "baustein": "ue-u4-theme1-b"
       },
       {
+       "id": "u4-a-theme1-hoeren",
+       "art": "app",
+       "thema": "en.6.listening.u4-pocket-money",
+       "ziel": {
+        "runden": 1,
+        "prozent": 70
+       },
+       "text": "🎧 Listening „Pocket money“: Hör zu, so oft du willst – auch langsamer – und löse die Aufgaben."
+      },
+      {
        "id": "u4-a-theme1-buch6",
        "art": "uebung",
        "buch": {
@@ -3399,6 +3409,16 @@
        "niveau": [
         3
        ]
+      },
+      {
+       "id": "u4-a-theme2-hoeren",
+       "art": "app",
+       "thema": "en.6.listening.u4-saturday",
+       "ziel": {
+        "runden": 1,
+        "prozent": 70
+       },
+       "text": "🎧 Listening „Plans for Saturday“: Hör zu, so oft du willst – auch langsamer – und löse die Aufgaben."
       },
       {
        "id": "u4-a-theme2-partner",
@@ -3492,6 +3512,16 @@
         2,
         3
        ]
+      },
+      {
+       "id": "u4-a-story-hoeren",
+       "art": "app",
+       "thema": "en.6.listening.u4-charity-shop",
+       "ziel": {
+        "runden": 1,
+        "prozent": 70
+       },
+       "text": "🎧 Listening „At the charity shop“: Hör zu, so oft du willst – auch langsamer – und löse die Aufgaben."
       },
       {
        "id": "u4-a-story-vok",
@@ -3590,6 +3620,16 @@
        "id": "u4-a-comparison-ue2",
        "art": "uebung",
        "baustein": "ue-u4-comp-b"
+      },
+      {
+       "id": "u4-a-comparison-hoeren",
+       "art": "app",
+       "thema": "en.6.listening.u4-day-out",
+       "ziel": {
+        "runden": 1,
+        "prozent": 70
+       },
+       "text": "🎧 Listening „A day out“: Hör zu, so oft du willst – auch langsamer – und löse die Aufgaben."
       },
       {
        "id": "u4-a-comparison-buch5",

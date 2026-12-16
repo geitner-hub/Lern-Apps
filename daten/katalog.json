@@ -1606,7 +1606,11 @@
         { "id": "en.6.listening.u3-canteen", "titel": "Listening: Lunch time (Unit 3)" },
         { "id": "en.6.listening.u3-doctor", "titel": "Listening: At the doctor's (Unit 3)" },
         { "id": "en.6.listening.u3-park", "titel": "Listening: What are you doing? (Unit 3)" },
-        { "id": "en.6.listening.u3-picnic", "titel": "Listening: Shopping for a picnic (Unit 3)" }
+        { "id": "en.6.listening.u3-picnic", "titel": "Listening: Shopping for a picnic (Unit 3)" },
+        { "id": "en.6.listening.u4-pocket-money", "titel": "Listening: Pocket money (Unit 4)" },
+        { "id": "en.6.listening.u4-saturday", "titel": "Listening: Plans for Saturday (Unit 4)" },
+        { "id": "en.6.listening.u4-charity-shop", "titel": "Listening: At the charity shop (Unit 4)" },
+        { "id": "en.6.listening.u4-day-out", "titel": "Listening: A day out (Unit 4)" }
        ]
       },
       {

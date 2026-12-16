@@ -642,6 +642,674 @@
         68.28
       ],
       "dauer": 70
+    },
+    {
+      "id": "en.6.listening.u4-pocket-money",
+      "unit": "u4",
+      "titel": "Pocket money",
+      "situation": "Hannah schreibt für die Schülerzeitung. Sie fragt Oliver und Grace nach ihrem Taschengeld.",
+      "audio": "audio/en6-u4-pocket-money.mp3",
+      "rollen": {
+        "Ansage": "cori",
+        "Hannah": "p240",
+        "Oliver": "p279",
+        "Grace": "p283"
+      },
+      "skript": [
+        [
+          "Ansage",
+          "Listening one. Pocket money. Hannah is from the school magazine. She is talking to Oliver and Grace."
+        ],
+        [
+          "Hannah",
+          "Hi, I'm Hannah from the school magazine. We're doing a survey about pocket money. Can I ask you some questions?"
+        ],
+        [
+          "Oliver",
+          "Sure."
+        ],
+        [
+          "Hannah",
+          "How much pocket money do you get, Oliver?"
+        ],
+        [
+          "Oliver",
+          "I get ten pounds a week. But I have to do chores for it."
+        ],
+        [
+          "Hannah",
+          "What chores do you do?"
+        ],
+        [
+          "Oliver",
+          "I fill and empty the dishwasher every day. And I cut the grass once a week in summer."
+        ],
+        [
+          "Hannah",
+          "And what about you, Grace?"
+        ],
+        [
+          "Grace",
+          "I don't get any pocket money. My parents say I'm too young. They're so mean!"
+        ],
+        [
+          "Oliver",
+          "Poor you!"
+        ],
+        [
+          "Grace",
+          "But I do a paper round on Saturday mornings. I get fifteen pounds for that."
+        ],
+        [
+          "Oliver",
+          "Fifteen pounds? Lucky you! That's more than my pocket money."
+        ],
+        [
+          "Hannah",
+          "What do you buy with your money?"
+        ],
+        [
+          "Grace",
+          "Magazines and sweets. And I'm saving for a new phone."
+        ],
+        [
+          "Oliver",
+          "I buy games. My sister is older than me, and she gets twenty pounds a week."
+        ],
+        [
+          "Hannah",
+          "Twenty pounds! Does she have to do chores too?"
+        ],
+        [
+          "Oliver",
+          "Yes. She hoovers the house and tidies the kitchen twice a week."
+        ],
+        [
+          "Hannah",
+          "Thank you both!"
+        ]
+      ],
+      "aufgaben": [
+        {
+          "art": "rf",
+          "satz": "Oliver gets ten pounds a week.",
+          "richtig": true
+        },
+        {
+          "art": "rf",
+          "satz": "Oliver cuts the grass twice a week.",
+          "richtig": false,
+          "erklaerung": "Er mäht den Rasen once a week (einmal pro Woche) im Sommer."
+        },
+        {
+          "art": "rf",
+          "satz": "Grace gets pocket money from her parents.",
+          "richtig": false,
+          "erklaerung": "Sie bekommt kein Taschengeld – ihre Eltern sagen, sie ist zu jung."
+        },
+        {
+          "art": "rf",
+          "satz": "Grace does a paper round on Saturday mornings.",
+          "richtig": true
+        },
+        {
+          "art": "mc",
+          "frage": "How much does Grace get for her paper round?",
+          "optionen": [
+            "£5",
+            "£15",
+            "£50"
+          ],
+          "richtig": 1
+        },
+        {
+          "art": "mc",
+          "frage": "What is Grace saving for?",
+          "optionen": [
+            "a new phone",
+            "a magazine",
+            "a new game"
+          ],
+          "richtig": 0
+        },
+        {
+          "art": "mc",
+          "frage": "How much pocket money does Oliver's sister get?",
+          "optionen": [
+            "£10",
+            "£15",
+            "£20"
+          ],
+          "richtig": 2
+        },
+        {
+          "art": "luecke",
+          "satz": "Grace: “My parents are so ___!”",
+          "loesung": [
+            "mean"
+          ]
+        },
+        {
+          "art": "luecke",
+          "satz": "Oliver: “I fill and ___ the dishwasher every day.”",
+          "loesung": [
+            "empty"
+          ]
+        }
+      ],
+      "zeiten": [
+        0.5,
+        8.82,
+        16.29,
+        17.72,
+        20.93,
+        24.3,
+        26.24,
+        30.97,
+        33.31,
+        38.74,
+        40.2,
+        45.27,
+        49.47,
+        51.77,
+        56.11,
+        60.52,
+        64.37,
+        68.52
+      ],
+      "dauer": 70
+    },
+    {
+      "id": "en.6.listening.u4-saturday",
+      "unit": "u4",
+      "titel": "Plans for Saturday",
+      "situation": "Ruby ruft Daniel an. Sie hat einen Plan für Samstag.",
+      "audio": "audio/en6-u4-saturday.mp3",
+      "rollen": {
+        "Ansage": "cori",
+        "Ruby": "p276",
+        "Daniel": "p374"
+      },
+      "skript": [
+        [
+          "Ansage",
+          "Listening two. Plans for Saturday. Ruby rings her friend Daniel."
+        ],
+        [
+          "Daniel",
+          "Hello?"
+        ],
+        [
+          "Ruby",
+          "Hi Daniel, it's Ruby. Are you busy on Saturday?"
+        ],
+        [
+          "Daniel",
+          "Let's see. In the morning I'm going to help my dad in the garden. Why?"
+        ],
+        [
+          "Ruby",
+          "We're going to go ice skating in the afternoon. Do you want to come?"
+        ],
+        [
+          "Daniel",
+          "Ice skating? I'm not very good at it. And isn't it expensive?"
+        ],
+        [
+          "Ruby",
+          "No, it's cheaper than that. It's only five pounds for children on Saturdays."
+        ],
+        [
+          "Daniel",
+          "Okay, that's cheap. What time are you going to go?"
+        ],
+        [
+          "Ruby",
+          "At half past two. We're going to meet at the bus stop next to the library at two o'clock."
+        ],
+        [
+          "Daniel",
+          "Great. And after that?"
+        ],
+        [
+          "Ruby",
+          "After that we're going to have pizza at my house. My mum's going to make it."
+        ],
+        [
+          "Daniel",
+          "Yum! But wait, I haven't got any gloves."
+        ],
+        [
+          "Ruby",
+          "You can have my brother's gloves. He's got enough gloves for everybody."
+        ],
+        [
+          "Daniel",
+          "Perfect. Can my cousin Leo come too? He's staying with us all weekend."
+        ],
+        [
+          "Ruby",
+          "Of course! The more, the better."
+        ],
+        [
+          "Daniel",
+          "Thanks, Ruby. See you on Saturday!"
+        ]
+      ],
+      "aufgaben": [
+        {
+          "art": "rf",
+          "satz": "Daniel is going to help his dad in the morning.",
+          "richtig": true
+        },
+        {
+          "art": "rf",
+          "satz": "Daniel is very good at ice skating.",
+          "richtig": false,
+          "erklaerung": "Er sagt: I'm not very good at it."
+        },
+        {
+          "art": "rf",
+          "satz": "Ice skating is five pounds for children on Saturdays.",
+          "richtig": true
+        },
+        {
+          "art": "rf",
+          "satz": "They are going to meet at half past two.",
+          "richtig": false,
+          "erklaerung": "Sie treffen sich um two o'clock – um halb drei geht es zum Eislaufen."
+        },
+        {
+          "art": "mc",
+          "frage": "Where are they going to meet?",
+          "optionen": [
+            "at the ice rink",
+            "at the bus stop next to the library",
+            "at Ruby's house"
+          ],
+          "richtig": 1
+        },
+        {
+          "art": "mc",
+          "frage": "What are they going to eat after ice skating?",
+          "optionen": [
+            "pizza",
+            "pasties",
+            "ice cream"
+          ],
+          "richtig": 0
+        },
+        {
+          "art": "mc",
+          "frage": "Who is Leo?",
+          "optionen": [
+            "Ruby's brother",
+            "Daniel's cousin",
+            "Daniel's dad"
+          ],
+          "richtig": 1
+        },
+        {
+          "art": "luecke",
+          "satz": "Ruby: “We're going to ___ ice skating in the afternoon.”",
+          "loesung": [
+            "go"
+          ]
+        },
+        {
+          "art": "luecke",
+          "satz": "Ruby: “He's got ___ gloves for everybody.”",
+          "loesung": [
+            "enough"
+          ]
+        }
+      ],
+      "zeiten": [
+        0.5,
+        6.62,
+        8.15,
+        12.64,
+        18.72,
+        23.36,
+        29.08,
+        34.55,
+        39.2,
+        45.2,
+        48.35,
+        53.38,
+        57.42,
+        62.54,
+        68.65,
+        72.03
+      ],
+      "dauer": 76
+    },
+    {
+      "id": "en.6.listening.u4-charity-shop",
+      "unit": "u4",
+      "titel": "At the charity shop",
+      "situation": "Amira und Josh treffen sich zufällig in einem Charity Shop in der Stadt.",
+      "audio": "audio/en6-u4-charity-shop.mp3",
+      "rollen": {
+        "Ansage": "cori",
+        "Amira": "p257",
+        "Josh": "p302",
+        "Assistant": "p245"
+      },
+      "skript": [
+        [
+          "Ansage",
+          "Listening three. At the charity shop. Amira and Josh meet at a charity shop in town."
+        ],
+        [
+          "Josh",
+          "Hi Amira! What are you doing here?"
+        ],
+        [
+          "Amira",
+          "Hi Josh! I'm looking for a present for my mum. It's her birthday on Sunday."
+        ],
+        [
+          "Josh",
+          "Cool. I'm looking for a new game. But new games are so expensive."
+        ],
+        [
+          "Amira",
+          "That's why I like this shop. Everything is cheap here. And the money goes to charity."
+        ],
+        [
+          "Josh",
+          "Look at those CDs! They're from the nineties."
+        ],
+        [
+          "Amira",
+          "My mum loves music from the nineties! How much are they?"
+        ],
+        [
+          "Assistant",
+          "The CDs are one pound each."
+        ],
+        [
+          "Amira",
+          "Great, I'm going to take two. Oh, and look at this dress. It looks really comfortable."
+        ],
+        [
+          "Josh",
+          "Is it for your mum too?"
+        ],
+        [
+          "Amira",
+          "No, it's for me! Hmm, it's twelve pounds. That's too much. I've only got five pounds."
+        ],
+        [
+          "Josh",
+          "Poor you! Hey, this old game is only three pounds. Nobody wants it, but it's great!"
+        ],
+        [
+          "Assistant",
+          "So that's two pounds for the CDs, and three pounds for the game."
+        ],
+        [
+          "Amira",
+          "Here you are. Thank you!"
+        ],
+        [
+          "Josh",
+          "Amira, I'm going to help in this shop next Saturday. Everybody can help. Do you want to come too?"
+        ],
+        [
+          "Amira",
+          "Good idea! It's a deal!"
+        ]
+      ],
+      "aufgaben": [
+        {
+          "art": "rf",
+          "satz": "Amira is looking for a present for her dad.",
+          "richtig": false,
+          "erklaerung": "Der Geburtstag ist von ihrer Mutter (her mum)."
+        },
+        {
+          "art": "rf",
+          "satz": "The CDs are from the nineties.",
+          "richtig": true
+        },
+        {
+          "art": "rf",
+          "satz": "Amira buys the dress.",
+          "richtig": false,
+          "erklaerung": "Das Kleid kostet 12 Pfund – sie hat nur 5 Pfund."
+        },
+        {
+          "art": "rf",
+          "satz": "Josh is going to help in the shop next Saturday.",
+          "richtig": true
+        },
+        {
+          "art": "mc",
+          "frage": "How much is one CD?",
+          "optionen": [
+            "50p",
+            "£1",
+            "£2"
+          ],
+          "richtig": 1
+        },
+        {
+          "art": "mc",
+          "frage": "How much is the dress?",
+          "optionen": [
+            "£5",
+            "£12",
+            "£20"
+          ],
+          "richtig": 1
+        },
+        {
+          "art": "mc",
+          "frage": "What does Josh buy?",
+          "optionen": [
+            "an old game",
+            "two CDs",
+            "a dress"
+          ],
+          "richtig": 0
+        },
+        {
+          "art": "luecke",
+          "satz": "Amira: “It looks really ___.”",
+          "loesung": [
+            "comfortable"
+          ]
+        },
+        {
+          "art": "luecke",
+          "satz": "Josh: “___ wants it, but it's great!”",
+          "loesung": [
+            "nobody"
+          ]
+        }
+      ],
+      "zeiten": [
+        0.5,
+        7.86,
+        10.8,
+        15.87,
+        20.77,
+        25.94,
+        29.5,
+        33.29,
+        36.39,
+        41.4,
+        43.44,
+        49.91,
+        55.34,
+        60.2,
+        63.06,
+        68.93
+      ],
+      "dauer": 72
+    },
+    {
+      "id": "en.6.listening.u4-day-out",
+      "unit": "u4",
+      "titel": "A day out",
+      "situation": "Es sind Ferien. Freya und ihr Bruder Noah wollen mit ihrer Mutter einen Ausflug machen. Sie vergleichen drei Ideen.",
+      "audio": "audio/en6-u4-day-out.mp3",
+      "rollen": {
+        "Ansage": "cori",
+        "Mum": "p288",
+        "Freya": "p268",
+        "Noah": "p241"
+      },
+      "skript": [
+        [
+          "Ansage",
+          "Listening four. A day out. It's the holidays. Freya and her brother Noah want a day out with their mum."
+        ],
+        [
+          "Mum",
+          "Okay, you two. Where do you want to go tomorrow?"
+        ],
+        [
+          "Freya",
+          "What about the circus? It's only ten miles from here."
+        ],
+        [
+          "Noah",
+          "The circus? No, the theatre is better. There's a funny play for kids."
+        ],
+        [
+          "Mum",
+          "Hmm. How much is the theatre?"
+        ],
+        [
+          "Noah",
+          "Eight pounds for children and fifteen pounds for adults."
+        ],
+        [
+          "Freya",
+          "The circus is cheaper. It's only six pounds for children and twelve pounds for adults."
+        ],
+        [
+          "Mum",
+          "And what about the water park?"
+        ],
+        [
+          "Noah",
+          "The water park is the most expensive. It's twenty pounds for adults! And it's thirty miles from here."
+        ],
+        [
+          "Freya",
+          "But the water park is the best! It's the greatest day out in the world!"
+        ],
+        [
+          "Noah",
+          "No way. Last year it was the worst day of my life. It rained all day and it was really cold."
+        ],
+        [
+          "Mum",
+          "Okay, okay. Let's see. The water park is too expensive. The circus is cheaper than the theatre."
+        ],
+        [
+          "Noah",
+          "But the theatre is more interesting!"
+        ],
+        [
+          "Mum",
+          "Then let's go to the circus tomorrow and to the theatre next week."
+        ],
+        [
+          "Freya",
+          "Great! You're the best mum in the world!"
+        ]
+      ],
+      "aufgaben": [
+        {
+          "art": "rf",
+          "satz": "The circus is ten miles from their house.",
+          "richtig": true
+        },
+        {
+          "art": "rf",
+          "satz": "Noah wants to go to the circus.",
+          "richtig": false,
+          "erklaerung": "Noah will ins Theater (the theatre)."
+        },
+        {
+          "art": "rf",
+          "satz": "Last year the water park was the best day for Noah.",
+          "richtig": false,
+          "erklaerung": "Es war the worst day – es hat den ganzen Tag geregnet."
+        },
+        {
+          "art": "rf",
+          "satz": "They are going to the circus tomorrow.",
+          "richtig": true
+        },
+        {
+          "art": "mc",
+          "frage": "How much do adults pay at the theatre?",
+          "optionen": [
+            "£8",
+            "£12",
+            "£15"
+          ],
+          "richtig": 2
+        },
+        {
+          "art": "mc",
+          "frage": "Which is the most expensive?",
+          "optionen": [
+            "the circus",
+            "the theatre",
+            "the water park"
+          ],
+          "richtig": 2
+        },
+        {
+          "art": "mc",
+          "frage": "When are they going to the theatre?",
+          "optionen": [
+            "tomorrow",
+            "next week",
+            "next year"
+          ],
+          "richtig": 1
+        },
+        {
+          "art": "luecke",
+          "satz": "Noah: “The water park is the most ___.”",
+          "loesung": [
+            "expensive"
+          ]
+        },
+        {
+          "art": "luecke",
+          "satz": "Mum: “The circus is ___ than the theatre.”",
+          "loesung": [
+            "cheaper"
+          ]
+        }
+      ],
+      "zeiten": [
+        0.5,
+        8.89,
+        12.48,
+        17.11,
+        22.64,
+        25.65,
+        28.91,
+        35.11,
+        37.62,
+        44.35,
+        49.7,
+        55.97,
+        63.74,
+        66.05,
+        70.05
+      ],
+      "dauer": 73
     }
   ]
 }
