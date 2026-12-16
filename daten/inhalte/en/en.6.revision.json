@@ -128,6 +128,114 @@
    ]
   },
   {
+   "id": "en.6.revision.u4-postkarte",
+   "titel": "Postkarte vom Wochenende",
+   "kurz": "Unit 4: Wörter und Grammatik",
+   "typ": "lueckentext",
+   "runde": 10,
+   "anweisung": "Fülle die Lücke in der Postkarte.",
+   "aufgaben": [
+    {
+     "text": "Hi Mia! I get my ___ every Saturday – five pounds! (Taschengeld)",
+     "antwort": [
+      "pocket money"
+     ],
+     "tipp": "pocket money = Taschengeld"
+    },
+    {
+     "text": "But first I have to do my ___. (Hausarbeiten)",
+     "antwort": [
+      "chores"
+     ],
+     "tipp": "do chores = Hausarbeiten erledigen"
+    },
+    {
+     "text": "I ___ the living room and empty the dishwasher. (staubsaugen)",
+     "antwort": [
+      "hoover"
+     ],
+     "tipp": "(to) hoover = staubsaugen"
+    },
+    {
+     "text": "My brother ___ to tidy his room on Fridays. (muss)",
+     "antwort": [
+      "has to"
+     ],
+     "tipp": "he/she/it → has to"
+    },
+    {
+     "text": "My parents aren't ___ – they're really nice. (geizig)",
+     "antwort": [
+      "mean"
+     ],
+     "tipp": "mean = geizig, gemein"
+    },
+    {
+     "text": "On Saturday we're ___ to go ice skating. (going to-Futur)",
+     "antwort": [
+      "going"
+     ],
+     "tipp": "be going to + Verb = Plan"
+    },
+    {
+     "text": "We meet ___ ten o'clock. (um)",
+     "antwort": [
+      "at"
+     ],
+     "tipp": "Uhrzeit → at"
+    },
+    {
+     "text": "And ___ Sunday we're going to the circus! (am)",
+     "antwort": [
+      "on"
+     ],
+     "tipp": "Wochentag → on"
+    },
+    {
+     "text": "The circus is ___ than the cinema. (teurer)",
+     "antwort": [
+      "more expensive"
+     ],
+     "tipp": "lange Adjektive: more + Adjektiv + than"
+    },
+    {
+     "text": "But the tickets are ___ than last year. (billiger)",
+     "antwort": [
+      "cheaper"
+     ],
+     "tipp": "kurze Adjektive: -er + than"
+    },
+    {
+     "text": "Last week I ___ old CDs at a charity shop. (buy)",
+     "antwort": [
+      "bought"
+     ],
+     "tipp": "simple past: buy → bought"
+    },
+    {
+     "text": "It was the ___ day of the week! (best)",
+     "antwort": [
+      "best"
+     ],
+     "tipp": "good → better → best"
+    },
+    {
+     "text": "I'm interested ___ cartoons and comedy. (an)",
+     "antwort": [
+      "in"
+     ],
+     "tipp": "be interested in"
+    },
+    {
+     "text": "Do you want to come next time? It's a ___! (Abgemacht)",
+     "antwort": [
+      "deal"
+     ],
+     "tipp": "It's a deal! = Abgemacht!"
+    }
+   ]
+  },
+  {
    "id": "en.6.revision.u4",
    "titel": "Revision 2 (Unit 3 + 4)",
    "kurz": "Finale Unit 4",
@@ -143,7 +251,8 @@
     "en.6.have-to.formen",
     "en.6.zeitangaben.formen",
     "en.6.simple-past-story.erzaehlen",
-    "en.6.revision.u3"
+    "en.6.revision.u3",
+    "en.6.revision.u4-postkarte"
    ]
   },
   {
