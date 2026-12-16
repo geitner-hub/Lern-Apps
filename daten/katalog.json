@@ -1604,6 +1604,7 @@
        "einsatz": "Finale der Units 3–5 im English Journey Year 6; auch als Wiederholung vor der Schulaufgabe",
        "stufen": [
         { "id": "en.6.revision.u3", "titel": "Postkarte vom Sportplatz" },
+        { "id": "en.6.revision.u4-postkarte", "titel": "Postkarte vom Wochenende (Unit 4)" },
         { "id": "en.6.revision.u4", "titel": "Revision 2 (Unit 3 + 4)" },
         { "id": "en.6.revision.u5", "titel": "Postkarte aus Dartmoor" }
        ]
