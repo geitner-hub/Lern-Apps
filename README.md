@@ -1144,6 +1144,8 @@ in einen Ordner legen, dann `python3 werkzeuge/hoeren-vertonen.py <Ordner> [date
 vertonen (die `zeiten` gehören zur MP3). Nur Stimmen mit freier Lizenz, Nachweis im Feld `nachweis`. Für Kinderrollen VCTK-Sprecher
 mit hoher Stimmlage wählen (Jungen z. B. p247, p273, p286). Unit 3: vier Texte (Kantine, Arzt, Park, Picknick), je ein Schritt
 `u3-a-<Abschnitt>-hoeren` in Theme 1, Theme 2, present progressive und much/many.
+Unit 4 (v155): Taschengeld-Umfrage, Pläne für Samstag, Charity Shop, Ausflug vergleichen – Schritte in Theme 1, Theme 2, Story und
+Focus on language „Days out 4 teens“ (Steigerung).
 
 ## Vokabel-Engine (Infrastruktur Etappe 5)
 
