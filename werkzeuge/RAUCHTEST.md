@@ -59,6 +59,7 @@ Live am iPad über das Symbol auf dem Home-Bildschirm, Test in Safari.
 | 53 | Nach dem Worker-Update: Admin → Motivation → 💝 Geschenke → „Alle“, 1 Truhe, Nachricht, anlegen, Veröffentlichen | auf einem Kinder-iPad beim nächsten Öffnen Popup mit Nachricht und Konfetti; Truhe im Pass; nach Neuladen kein zweites Popup |
 | 54 | Geschenk „Teil“ (z. B. Eichhörnchen) an eine Karte, dann „Gleich anziehen“ | nur dieses iPad bekommt es; Begleiter ist angezogen; Zurückziehen in der Liste nimmt es nicht wieder weg |
 | 55 | Nach dem Worker-Update (medien.js): Medien → Dateien → PDF mit Haken „⬇ Herunterladen erlauben“ hochladen, Link auf dem iPad öffnen | Seite mit „⬇ Herunterladen“; Antippen → „Laden“ → Datei liegt in der App „Dateien“; ⬇ in der Zeile aus → Knopf verschwindet |
+| 56 | English Journey → Unit 3 → Theme 1 → 🎧 Listening „Lunch time“ auf dem iPad | Ton läuft (auch mit Stummschalter aus prüfen), 0,7× langsamer ohne Mickymaus-Stimme, nach dem Prüfen Mitlesen mit markiertem Satz, Schritt ab 70 % abgehakt |
 | 48 | DaZ-Weg: Kapitel 1 ganz schaffen (Story, Level 1 Wörter + Sätze, Level 2) | 🎁 am Knoten hüpft, in der Karte „Einsammeln“ → Truhe im Pass auf der Startseite |
 
 **Nur in der Testumgebung zusätzlich:** Oben steht „🧪 TEST · vXX“. Im Admin eine Kleinigkeit ändern und

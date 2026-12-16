@@ -1592,6 +1592,24 @@
        ]
       },
       {
+       "id": "en.6.listening",
+       "titel": "Listening (Highlight 6)",
+       "klasse": 6,
+       "quelle": {
+        "app": "apps/englisch/listening.html"
+       },
+       "ergebnis": ["listening.html"],
+       "lehrplan": "E6 Hörverstehen: Alltagsdialoge zu den Themen einer Unit verstehen (true/false, Multiple Choice, Lücken)",
+       "dauer": 10,
+       "einsatz": "Im English Journey als App-Schritt im passenden Abschnitt; beliebig oft hören, Tempo wählbar, Mitlesen nach dem Prüfen",
+       "stufen": [
+        { "id": "en.6.listening.u3-canteen", "titel": "Listening: Lunch time (Unit 3)" },
+        { "id": "en.6.listening.u3-doctor", "titel": "Listening: At the doctor's (Unit 3)" },
+        { "id": "en.6.listening.u3-park", "titel": "Listening: What are you doing? (Unit 3)" },
+        { "id": "en.6.listening.u3-picnic", "titel": "Listening: Shopping for a picnic (Unit 3)" }
+       ]
+      },
+      {
        "id": "en.6.revision",
        "titel": "Finale Unit 3–5 (English Journey)",
        "klasse": 6,
