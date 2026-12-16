@@ -97,6 +97,7 @@ OHNE_NAVBAR = {
 # Lern-Apps, die bewusst nicht auf der Startseite stehen (kein Hinweis „steht nicht in config.json“) – mit Grund
 NUR_UEBER_LINK = {
     'apps/englisch/journey-anwenden.html',          # Anwenden-Stationen: nur über den English Journey (Direktstart ?stufe=)
+    'apps/englisch/listening.html',                 # Listenings: über den English Journey (?stufe=); ohne stufe Übersicht – Startseite über den Admin
 }
 
 # Lern-Apps in config.json ohne Thema im Inhalts-Katalog (keine Lerninhalte für die Kinder) – mit Grund.

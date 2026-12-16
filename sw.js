@@ -25,7 +25,7 @@
 //  und teilen sich den Offline-Speicher. Deshalb hat jede Umgebung ihr
 //  eigenes Präfix und räumt nur ihre eigenen Speicher auf.
 // ═══════════════════════════════════════════════════════
-const VERSION = 'v153';  // v153: Unit 4 – Postkarte vom Wochenende im Finale
+const VERSION = 'v154';  // v154: Listenings Unit 3 (apps/englisch/listening.html, echte Audiodateien)
 const PRAEFIX = /\/[^/]*-test\/$/i.test(new URL(self.registration.scope).pathname) ? 'lwtest-v' : 'lernwelt-v';
 const CACHE   = PRAEFIX + VERSION.replace(/^v/, '');        // z. B. 'lernwelt-v24' (Format wie bisher)
 const ALT     = CACHE + '-alt';                             // Dateien der Vorversion, noch nicht aufgefrischt
@@ -91,7 +91,7 @@ const NACHLADEN = ['fonts/nunito-latin-ext-wght-normal.woff2', 'spiele/runner.ht
                    'gemeinsam/lernweg-zurueck.js',  // Knopf „Zurück zum Weg“ (English Journey)
                    'apps/typen/weg.html', 'gemeinsam/weg-kern.js', 'daten/wege/liste.json', 'daten/wege/test.json', 'daten/wege/bausteine-test.json', 'daten/wege/daz.json', 'daten/wege/bausteine-daz.json', 'apps/daz/daz-geschichten.html', 'daten/daz/geschichten.json', 'apps/daz/daz-helfer.html', 'daten/daz/helfer.json', 'gemeinsam/geschenke.js', 'daten/inhalte/daz/daz.6.grundlagen.json',  // Lernweg-Engine in 2D (Tempo Etappe 2): neuen Weg hier ergänzen
                    'gemeinsam/typen/check.js', 'daten/inhalte/en/en.6.probe-check.json', 'apps/typen/kann-liste.html', 'gemeinsam/kann-liste.js',
-                   'apps/englisch/generalprobe.html', 'daten/proben/en.6.generalprobe.json',  // Generalprobe (v132)  // Check vor der Probe und Kann-Liste (Tempo Etappe 5)
+                   'apps/englisch/generalprobe.html', 'daten/proben/en.6.generalprobe.json', 'apps/englisch/listening.html', 'daten/hoeren/en6.json',  // Generalprobe (v132)  // Check vor der Probe und Kann-Liste (Tempo Etappe 5)
                    'fonts/atkinson-hyperlegible-latin-400-normal.woff2', 'fonts/atkinson-hyperlegible-latin-700-normal.woff2',  // Leseschrift der Lesehilfe (Etappe 8)
                    'gemeinsam/wochenziel.js', 'apps/typen/urkunde.html',  // Wochenziel (Startseite) und Urkunde (Tempo Etappe 7)
                    'gemeinsam/einschaetzung.js', 'daten/features.json',  // Selbsteinschätzung (Tempo Etappe 4; lädt nur mit Feature-Schalter)

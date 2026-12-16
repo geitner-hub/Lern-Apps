@@ -157,6 +157,9 @@ und gelbe Hinweise. Manuelle Checkliste nach Uploads: `werkzeuge/RAUCHTEST.md`.
   (`LernGeschenke`, Popup, je Pass einmal über `gs|<id>`). Pass-Änderungen aus Modulen über `LernPass.aendern(fn)`. README → Lernwelt-Pass.
 - **Dorf-Aufträge und Apps** (v150): Runde ↔ App über `LernDorf.passtApp` (ohne `stufe`/`mit`/`fehler`/`vorschau`); Übersichtsseiten setzen
   `sessionStorage['lernwelt-dorf-ueber']` (Knowing English, English Journey). README → Mein Dorf.
+- **Listenings** (v154): `apps/englisch/listening.html?stufe=en.6.listening.<ID>` + `daten/hoeren/en6.json` (Skript, Aufgaben rf/mc/luecke,
+  `zeiten`), MP3s in `daten/hoeren/audio/`, vertont offline mit `werkzeuge/hoeren-vertonen.py` (Piper, Stimmen cori/vctk mit freier Lizenz).
+  Beliebig oft hören, Tempo wählbar; im Journey als App-Schritt `uN-a-<Abschnitt>-hoeren`. README → Listenings.
 - **Live-Abfrage** (Unterrichtsmodus → 📊, Kinder-Seite `apps/typen/live.html?raum=CODE`, keine App in config.json, ohne Navbar):
   Worker-Teil `cloudflare/live.js` (Räume, Antworten, Quizze, Rückblicke in `SYNC_DB`; Räume nach dem Beenden gelöscht),
   Fragetypen `gemeinsam/live-fragen.js` (`LernLive`), Beamer `gemeinsam/admin/live.js`, Quiz-Editor Inhalte → Live-Quizze.

@@ -2312,6 +2312,16 @@
        ]
       },
       {
+       "id": "u3-a-theme1-hoeren",
+       "art": "app",
+       "thema": "en.6.listening.u3-canteen",
+       "ziel": {
+        "runden": 1,
+        "prozent": 70
+       },
+       "text": "🎧 Listening „Lunch time“: Hör zu, so oft du willst – auch langsamer – und löse die Aufgaben."
+      },
+      {
        "id": "u3-a-theme1-vok",
        "art": "vokabeln",
        "text": "Schreibe diese Wörter mit der deutschen Bedeutung in dein Vokabelheft (Buch hinten, Vocabulary Unit 3): pasty, meat, yum!, yogurt, carrot, healthy, junk food, unhealthy, uninteresting, unpopular, unreal, unsure, uncool, unfriendly, unhappy."
@@ -2401,6 +2411,16 @@
        "niveau": [
         3
        ]
+      },
+      {
+       "id": "u3-a-theme2-hoeren",
+       "art": "app",
+       "thema": "en.6.listening.u3-doctor",
+       "ziel": {
+        "runden": 1,
+        "prozent": 70
+       },
+       "text": "🎧 Listening „At the doctor's“: Hör zu, so oft du willst – auch langsamer – und löse die Aufgaben."
       },
       {
        "id": "u3-a-theme2-partner",
@@ -2601,6 +2621,16 @@
        ]
       },
       {
+       "id": "u3-a-present-progressive-hoeren",
+       "art": "app",
+       "thema": "en.6.listening.u3-park",
+       "ziel": {
+        "runden": 1,
+        "prozent": 70
+       },
+       "text": "🎧 Listening „What are you doing?“: Hör zu, so oft du willst – auch langsamer – und löse die Aufgaben."
+      },
+      {
        "id": "u3-a-present-progressive-buch6",
        "art": "uebung",
        "buch": {
@@ -2672,6 +2702,16 @@
         2,
         3
        ]
+      },
+      {
+       "id": "u3-a-much-many-hoeren",
+       "art": "app",
+       "thema": "en.6.listening.u3-picnic",
+       "ziel": {
+        "runden": 1,
+        "prozent": 70
+       },
+       "text": "🎧 Listening „Shopping for a picnic“: Hör zu, so oft du willst – auch langsamer – und löse die Aufgaben."
       },
       {
        "id": "u3-a-much-many-buch3",

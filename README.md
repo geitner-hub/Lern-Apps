@@ -1127,6 +1127,24 @@ Station offen ist; golden, sobald sie gemeistert ist; offen nach dem Einsammeln.
 („🎁 Truhe einsammeln“) – gibt einmal je Station eine Geschenk-Truhe im Pass (`LernJourney.truhen`, `LernPass.geschenkTruhe('jt-<Station>')`).
 Wer Stationen schon gemeistert hat, kann die Truhen nachträglich einsammeln.
 
+## Listenings mit echten Audiodateien (v154)
+
+**App** – `apps/englisch/listening.html?stufe=en.6.listening.<ID>` (ohne `stufe`: Übersicht aller Hörtexte). Inhalte in
+`daten/hoeren/en6.json`: je Text `id` (= Katalog-Stufe unter `en.6.listening`), `unit`, `titel`, `situation` (deutsch), `audio`,
+`rollen` (Rolle → Stimme), `skript` ([Rolle, Satz]), `aufgaben` (`rf` true/false, `mc` mit `optionen` + `richtig` als Index,
+`luecke` mit `___` im Satz und `loesung`-Liste; optional `erklaerung`) sowie `zeiten`/`dauer` (vom Werkzeug geschrieben).
+Übungs-Station: beliebig oft hören, Tempo 1× · 0,85× · 0,7× (Tonhöhe bleibt), 5 s zurück, Spulen; Mitlesen erst nach dem Prüfen,
+dann markiert der Text den laufenden Satz und 🔁 spielt einen einzelnen Satz. Ergebnis über `saveResult({ thema })` →
+Journey-Schritt `art: app, thema: <ID>` ist ab 70 % erledigt. Audio wird per `fetch` → Blob geladen (Safari spielt Audio aus dem
+Service-Worker-Speicher sonst nicht zuverlässig); MP3s stehen nicht in `NACHLADEN`, sie kommen beim ersten Öffnen und bleiben im Speicher.
+
+**Vertonen** – offline mit Piper TTS, keine Online-Dienste, keine Daten der Kinder: `pip install piper-tts`, Stimmen
+`en_GB-cori-high` (gemeinfrei, Ansage) und `en_GB-vctk-medium` (CC BY 4.0, Rollen „p225“ …) von huggingface.co/rhasspy/piper-voices
+in einen Ordner legen, dann `python3 werkzeuge/hoeren-vertonen.py <Ordner> [daten/hoeren/en6.json] [ID …]`. Nach jeder Textänderung neu
+vertonen (die `zeiten` gehören zur MP3). Nur Stimmen mit freier Lizenz, Nachweis im Feld `nachweis`. Für Kinderrollen VCTK-Sprecher
+mit hoher Stimmlage wählen (Jungen z. B. p247, p273, p286). Unit 3: vier Texte (Kantine, Arzt, Park, Picknick), je ein Schritt
+`u3-a-<Abschnitt>-hoeren` in Theme 1, Theme 2, present progressive und much/many.
+
 ## Vokabel-Engine (Infrastruktur Etappe 5)
 
 - **apps/englisch/vokabeltrainer.html** – ein Trainer für alle Wortlisten, alle Modi wie bisher

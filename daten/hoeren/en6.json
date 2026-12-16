@@ -1,0 +1,647 @@
+{
+  "version": 1,
+  "hinweis": "Listenings Klasse 6 (Highlight 6). Texte selbst geschrieben. Audio mit werkzeuge/hoeren-vertonen.py aus 'skript' erzeugt (Piper, offline) – nach Textänderungen neu vertonen. IDs nie umbenennen (Lernstand).",
+  "nachweis": "Stimmen: Piper TTS. Sprecher-Ansage „cori“ (gemeinfrei, Aufnahmen von LibriVox); Rollen aus dem VCTK-Korpus (CSTR, University of Edinburgh, CC BY 4.0).",
+  "texte": [
+    {
+      "id": "en.6.listening.u3-canteen",
+      "unit": "u3",
+      "titel": "Lunch time",
+      "situation": "Lily und Sam holen sich in der Schulkantine ihr Mittagessen.",
+      "audio": "audio/en6-u3-canteen.mp3",
+      "rollen": {
+        "Ansage": "cori",
+        "Lily": "p229",
+        "Sam": "p247",
+        "Cook": "p267"
+      },
+      "skript": [
+        [
+          "Ansage",
+          "Listening one. Lunch time. Lily and Sam are in the school canteen."
+        ],
+        [
+          "Cook",
+          "Hello, you two! What would you like today? We've got a pasty with meat, or vegetable soup."
+        ],
+        [
+          "Sam",
+          "A pasty, please! Yum!"
+        ],
+        [
+          "Lily",
+          "Hmm, I'm not sure. Pasties are a bit unhealthy. I'd like the soup, please."
+        ],
+        [
+          "Cook",
+          "Good choice. And for dessert? There's chocolate cake or yogurt with fruit."
+        ],
+        [
+          "Sam",
+          "Chocolate cake, of course!"
+        ],
+        [
+          "Lily",
+          "Sam! That's junk food. You always eat junk food."
+        ],
+        [
+          "Sam",
+          "That's not true. I eat carrots every day. Well, sometimes."
+        ],
+        [
+          "Lily",
+          "I'd like a yogurt, please. And can I have a carrot salad too?"
+        ],
+        [
+          "Cook",
+          "Of course. That's very healthy."
+        ],
+        [
+          "Sam",
+          "Lily, you're so healthy, it's uncool!"
+        ],
+        [
+          "Lily",
+          "And you're unfriendly! Healthy food is good for you. I want to be fit for the football match on Saturday."
+        ],
+        [
+          "Sam",
+          "Okay, okay. Can I have an apple too, please?"
+        ],
+        [
+          "Cook",
+          "Here you are. That's one pound twenty."
+        ]
+      ],
+      "aufgaben": [
+        {
+          "art": "rf",
+          "satz": "Sam would like a pasty.",
+          "richtig": true
+        },
+        {
+          "art": "rf",
+          "satz": "Lily would like a pasty too.",
+          "richtig": false,
+          "erklaerung": "Lily nimmt die Suppe (soup)."
+        },
+        {
+          "art": "rf",
+          "satz": "For dessert, Sam has chocolate cake.",
+          "richtig": true
+        },
+        {
+          "art": "rf",
+          "satz": "Lily has a football match on Sunday.",
+          "richtig": false,
+          "erklaerung": "Das Spiel ist am Saturday."
+        },
+        {
+          "art": "mc",
+          "frage": "What does Lily have for lunch?",
+          "optionen": [
+            "soup, yogurt and a carrot salad",
+            "a pasty and chocolate cake",
+            "soup and chocolate cake"
+          ],
+          "richtig": 0
+        },
+        {
+          "art": "mc",
+          "frage": "What does Sam get at the end?",
+          "optionen": [
+            "a carrot",
+            "an apple",
+            "a yogurt"
+          ],
+          "richtig": 1
+        },
+        {
+          "art": "mc",
+          "frage": "How much does Sam's apple cost?",
+          "optionen": [
+            "£1.20",
+            "£2.20",
+            "£1.02"
+          ],
+          "richtig": 0
+        },
+        {
+          "art": "luecke",
+          "satz": "Lily: “Pasties are a bit ___.”",
+          "loesung": [
+            "unhealthy"
+          ]
+        },
+        {
+          "art": "luecke",
+          "satz": "Sam: “Lily, you're so healthy, it's ___!”",
+          "loesung": [
+            "uncool"
+          ]
+        }
+      ],
+      "zeiten": [
+        0.5,
+        6.71,
+        12.69,
+        15.96,
+        21.23,
+        26.46,
+        29.09,
+        33.59,
+        39.29,
+        43.71,
+        46.9,
+        49.83,
+        55.87,
+        60.11
+      ],
+      "dauer": 64
+    },
+    {
+      "id": "en.6.listening.u3-doctor",
+      "unit": "u3",
+      "titel": "At the doctor's",
+      "situation": "Ben geht es nicht gut. Er ist mit seiner Mutter beim Arzt.",
+      "audio": "audio/en6-u3-doctor.mp3",
+      "rollen": {
+        "Ansage": "cori",
+        "Doctor": "p232",
+        "Ben": "p286",
+        "Mum": "p262"
+      },
+      "skript": [
+        [
+          "Ansage",
+          "Listening two. At the doctor's. Ben isn't feeling well. He is at the doctor's with his mum."
+        ],
+        [
+          "Doctor",
+          "Hello, Ben. What's wrong?"
+        ],
+        [
+          "Ben",
+          "I don't feel well. I have a headache and a sore throat."
+        ],
+        [
+          "Doctor",
+          "I see. Do you have a temperature?"
+        ],
+        [
+          "Mum",
+          "Yes, he does. Thirty-eight point five this morning."
+        ],
+        [
+          "Doctor",
+          "Hmm. Let's find out. Open your mouth, please. Yes, your throat is very red. You're ill, Ben. You should stay in bed for three days."
+        ],
+        [
+          "Ben",
+          "Three days? But I have a judo competition on Friday!"
+        ],
+        [
+          "Doctor",
+          "Sorry, Ben. You shouldn't do sport this week. You should drink lots of water and hot tea with honey."
+        ],
+        [
+          "Ben",
+          "Can I play computer games?"
+        ],
+        [
+          "Doctor",
+          "Maybe for one hour. But you should sleep a lot. And you shouldn't go to school until Monday."
+        ],
+        [
+          "Mum",
+          "So he isn't skiving?"
+        ],
+        [
+          "Doctor",
+          "No, no. He really is ill."
+        ],
+        [
+          "Ben",
+          "See, Mum? I told you!"
+        ]
+      ],
+      "aufgaben": [
+        {
+          "art": "rf",
+          "satz": "Ben has a headache.",
+          "richtig": true
+        },
+        {
+          "art": "rf",
+          "satz": "Ben's temperature was 37.5 this morning.",
+          "richtig": false,
+          "erklaerung": "Es waren 38,5 Grad (thirty-eight point five)."
+        },
+        {
+          "art": "rf",
+          "satz": "Ben has a judo competition on Friday.",
+          "richtig": true
+        },
+        {
+          "art": "rf",
+          "satz": "Ben should go to school tomorrow.",
+          "richtig": false,
+          "erklaerung": "Er soll erst am Monday wieder in die Schule."
+        },
+        {
+          "art": "mc",
+          "frage": "How long should Ben stay in bed?",
+          "optionen": [
+            "one day",
+            "three days",
+            "a week"
+          ],
+          "richtig": 1
+        },
+        {
+          "art": "mc",
+          "frage": "What should Ben drink?",
+          "optionen": [
+            "lemonade and juice",
+            "lots of water and hot tea with honey",
+            "only milk"
+          ],
+          "richtig": 1
+        },
+        {
+          "art": "mc",
+          "frage": "How long can Ben play computer games?",
+          "optionen": [
+            "not at all",
+            "for one hour",
+            "all day"
+          ],
+          "richtig": 1
+        },
+        {
+          "art": "luecke",
+          "satz": "Doctor: “You ___ do sport this week.”",
+          "loesung": [
+            "shouldn't",
+            "should not",
+            "shouldnt"
+          ]
+        },
+        {
+          "art": "luecke",
+          "satz": "Doctor: “Do you have a ___?”",
+          "loesung": [
+            "temperature"
+          ]
+        }
+      ],
+      "zeiten": [
+        0.5,
+        7.96,
+        10.65,
+        14.74,
+        17.3,
+        21.73,
+        30.93,
+        35.19,
+        40.83,
+        43.2,
+        48.8,
+        51.0,
+        53.93
+      ],
+      "dauer": 57
+    },
+    {
+      "id": "en.6.listening.u3-park",
+      "unit": "u3",
+      "titel": "What are you doing?",
+      "situation": "Emma ist im Park. Ihr Freund Tom ruft sie an.",
+      "audio": "audio/en6-u3-park.mp3",
+      "rollen": {
+        "Ansage": "cori",
+        "Emma": "p244",
+        "Tom": "p273"
+      },
+      "skript": [
+        [
+          "Ansage",
+          "Listening three. What are you doing? Emma is at the park. Her friend Tom rings her."
+        ],
+        [
+          "Emma",
+          "Hello?"
+        ],
+        [
+          "Tom",
+          "Hi Emma, it's Tom. What are you doing?"
+        ],
+        [
+          "Emma",
+          "I'm sitting on a bench in the park. I'm eating an ice cream."
+        ],
+        [
+          "Tom",
+          "Lucky you! I'm doing my homework. Boring! Is anybody else there?"
+        ],
+        [
+          "Emma",
+          "Yes, lots of people. Jack and his brother are playing cricket. And Sophie is street surfing."
+        ],
+        [
+          "Tom",
+          "Street surfing? Is she good?"
+        ],
+        [
+          "Emma",
+          "Not really. Oh no, she's falling! It's okay, she's getting up. She's laughing."
+        ],
+        [
+          "Tom",
+          "Ha ha. What's Mr Brown doing? He's always in the park with his dog."
+        ],
+        [
+          "Emma",
+          "He's running with his dog next to the lake. And a group is doing aerobics in front of the café. The music is really loud!"
+        ],
+        [
+          "Tom",
+          "I can hear it! Wait, I'm coming. I can finish my homework later."
+        ],
+        [
+          "Emma",
+          "Great! I'm waiting for you in front of the café. Bring your skateboard!"
+        ]
+      ],
+      "aufgaben": [
+        {
+          "art": "rf",
+          "satz": "Emma is eating an ice cream.",
+          "richtig": true
+        },
+        {
+          "art": "rf",
+          "satz": "Tom is playing computer games.",
+          "richtig": false,
+          "erklaerung": "Tom macht seine Hausaufgaben (doing my homework)."
+        },
+        {
+          "art": "rf",
+          "satz": "Sophie is very good at street surfing.",
+          "richtig": false,
+          "erklaerung": "Not really – sie fällt hin."
+        },
+        {
+          "art": "rf",
+          "satz": "Mr Brown is running with his dog.",
+          "richtig": true
+        },
+        {
+          "art": "mc",
+          "frage": "Who is playing cricket?",
+          "optionen": [
+            "Tom and Emma",
+            "Jack and his brother",
+            "Mr Brown"
+          ],
+          "richtig": 1
+        },
+        {
+          "art": "mc",
+          "frage": "What is the group in front of the café doing?",
+          "optionen": [
+            "aerobics",
+            "judo",
+            "gymnastics"
+          ],
+          "richtig": 0
+        },
+        {
+          "art": "mc",
+          "frage": "Where is Emma waiting for Tom?",
+          "optionen": [
+            "next to the lake",
+            "on the bench",
+            "in front of the café"
+          ],
+          "richtig": 2
+        },
+        {
+          "art": "luecke",
+          "satz": "Emma: “I'm ___ on a bench in the park.”",
+          "loesung": [
+            "sitting"
+          ]
+        },
+        {
+          "art": "luecke",
+          "satz": "Emma: “It's okay, she's ___ up.”",
+          "loesung": [
+            "getting"
+          ]
+        }
+      ],
+      "zeiten": [
+        0.5,
+        7.48,
+        8.99,
+        12.0,
+        16.08,
+        21.45,
+        27.33,
+        30.04,
+        36.37,
+        41.4,
+        48.4,
+        53.4
+      ],
+      "dauer": 58
+    },
+    {
+      "id": "en.6.listening.u3-picnic",
+      "unit": "u3",
+      "titel": "Shopping for a picnic",
+      "situation": "Mia und ihr Vater kaufen im Supermarkt für ein Picknick ein. Sie haben eine Einkaufsliste.",
+      "audio": "audio/en6-u3-picnic.mp3",
+      "rollen": {
+        "Ansage": "cori",
+        "Mia": "p231",
+        "Dad": "p259",
+        "Cashier": "p256"
+      },
+      "skript": [
+        [
+          "Ansage",
+          "Listening four. Shopping for a picnic. Mia and her dad are at the supermarket. They have a shopping list."
+        ],
+        [
+          "Dad",
+          "Okay, Mia. What's on the shopping list?"
+        ],
+        [
+          "Mia",
+          "Rolls, butter, cheese, apples and juice."
+        ],
+        [
+          "Dad",
+          "How many rolls do we need?"
+        ],
+        [
+          "Mia",
+          "Sixteen. There are eight people at the picnic, so two rolls for everyone."
+        ],
+        [
+          "Dad",
+          "And how much butter?"
+        ],
+        [
+          "Mia",
+          "Not much. One packet is enough."
+        ],
+        [
+          "Dad",
+          "How many apples?"
+        ],
+        [
+          "Mia",
+          "Ten. And lots of carrots for Grandma. She loves carrots."
+        ],
+        [
+          "Dad",
+          "What about juice? How much juice is there at home?"
+        ],
+        [
+          "Mia",
+          "Not much. Let's take three bottles."
+        ],
+        [
+          "Dad",
+          "And some lemonade?"
+        ],
+        [
+          "Mia",
+          "No, Dad. Lemonade is very sugary. Water is better for our health."
+        ],
+        [
+          "Dad",
+          "You're right. Oh, look! Chocolate biscuits!"
+        ],
+        [
+          "Mia",
+          "Dad! How many biscuits did you eat yesterday?"
+        ],
+        [
+          "Dad",
+          "Not many. Only six."
+        ],
+        [
+          "Mia",
+          "Six? That's a lot!"
+        ],
+        [
+          "Dad",
+          "Okay, okay. No biscuits."
+        ],
+        [
+          "Cashier",
+          "That's twelve pounds forty, please."
+        ],
+        [
+          "Dad",
+          "Here you are."
+        ]
+      ],
+      "aufgaben": [
+        {
+          "art": "rf",
+          "satz": "There are eight people at the picnic.",
+          "richtig": true
+        },
+        {
+          "art": "rf",
+          "satz": "They need twenty rolls.",
+          "richtig": false,
+          "erklaerung": "Sie brauchen sixteen (16) Brötchen."
+        },
+        {
+          "art": "rf",
+          "satz": "One packet of butter is enough.",
+          "richtig": true
+        },
+        {
+          "art": "rf",
+          "satz": "Mia wants lemonade for the picnic.",
+          "richtig": false,
+          "erklaerung": "Lemonade is very sugary – Mia will Wasser."
+        },
+        {
+          "art": "mc",
+          "frage": "Who loves carrots?",
+          "optionen": [
+            "Mia",
+            "Dad",
+            "Grandma"
+          ],
+          "richtig": 2
+        },
+        {
+          "art": "mc",
+          "frage": "How many bottles of juice do they take?",
+          "optionen": [
+            "two",
+            "three",
+            "six"
+          ],
+          "richtig": 1
+        },
+        {
+          "art": "mc",
+          "frage": "How much do they pay?",
+          "optionen": [
+            "£12.40",
+            "£20.40",
+            "£12.14"
+          ],
+          "richtig": 0
+        },
+        {
+          "art": "luecke",
+          "satz": "Dad: “How ___ apples?”",
+          "loesung": [
+            "many"
+          ]
+        },
+        {
+          "art": "luecke",
+          "satz": "Mia: “Not ___. One packet is enough.”",
+          "loesung": [
+            "much"
+          ]
+        }
+      ],
+      "zeiten": [
+        0.5,
+        8.56,
+        12.31,
+        14.9,
+        17.24,
+        21.73,
+        23.8,
+        26.99,
+        29.1,
+        33.86,
+        37.83,
+        40.9,
+        43.01,
+        47.84,
+        52.36,
+        55.74,
+        58.79,
+        61.41,
+        65.13,
+        68.28
+      ],
+      "dauer": 70
+    }
+  ]
+}

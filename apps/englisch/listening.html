@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8"/>
+  <script src="../../gemeinsam/umgebung.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"/>
+  <title>Listening – Lernwelt</title>
+  <!--
+  ═══════════════════════════════════════════════
+   LERNWELT – Listening  (v154)
+   apps/englisch/listening.html?stufe=en.6.listening.u3-canteen   (ohne stufe: Übersicht aller Hörtexte)
+
+   Hörverstehen mit echten Audiodateien (keine Sprachausgabe des iPads): daten/hoeren/en6.json – je Text Situation (deutsch),
+   Skript, Aufgaben (rf = true/false, mc = Multiple Choice, luecke = Lücke tippen) und „zeiten“ (Start jedes Satzes, vom
+   Vertonungs-Werkzeug werkzeuge/hoeren-vertonen.py). Audio: daten/hoeren/audio/*.mp3, erzeugt offline mit Piper (siehe „nachweis“).
+   Übungs-Station: beliebig oft hören, Tempo 1× · 0,85× · 0,7× (Tonhöhe bleibt), 5 s zurück, Spulen. Mitlesen erst nach dem Prüfen –
+   dann markiert der Text den Satz, der gerade läuft, und jeder Satz lässt sich einzeln noch einmal abspielen.
+   Audio wird per fetch → Blob geladen (Safari spielt Audio aus dem Service-Worker-Speicher sonst nicht zuverlässig ab).
+   Ergebnis: LernApps.saveResult({ thema: Stufen-ID }) → XP, Lernstand, Journey-Schritt (art app, thema = Stufen-ID) ab 70 %.
+   Kein eigener Speicher.
+  ═══════════════════════════════════════════════
+  -->
+  <link rel="stylesheet" href="../../gemeinsam/fonts.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    [hidden] { display: none !important; }
+    :root { --bg:#0f0e1a; --surface:#1b1929; --surface2:#252238; --border:rgba(255,255,255,.12); --accent:#e6a817; --indigo:#818cf8; --text:#f1f0fb; --text2:rgba(241,240,251,.72); --ok:#4ade80; --no:#f87171; }
+    body { font-family: 'Nunito', system-ui, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; padding: 4.2rem 1rem calc(3rem + env(safe-area-inset-bottom)); line-height: 1.45; }
+    main { max-width: 760px; margin: 0 auto; }
+    h1 { font: 400 1.9rem 'Fredoka One', 'Nunito', sans-serif; color: var(--accent); text-align: center; }
+    .sub { color: var(--text2); font-weight: 800; text-align: center; margin: .2rem 0 1rem; }
+    .karte { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 1.1rem 1.2rem; margin-bottom: 1rem; }
+    .karte h2 { font: 400 1.25rem 'Fredoka One', 'Nunito', sans-serif; color: var(--indigo); margin-bottom: .5rem; }
+    .situation { font-weight: 800; font-size: 1.05rem; }
+    .klein { color: var(--text2); font-weight: 700; font-size: .92rem; }
+    /* Player */
+    .player { display: grid; gap: .7rem; margin-top: .8rem; }
+    .tasten { display: flex; gap: .6rem; align-items: center; flex-wrap: wrap; }
+    .play { width: 76px; height: 76px; border-radius: 50%; border: 0; background: var(--accent); color: #1b1300; font-size: 2rem; cursor: pointer; display: grid; place-items: center; flex: none; }
+    .play:disabled { opacity: .5; }
+    .kn { background: var(--surface2); border: 1px solid var(--border); color: var(--text); border-radius: 999px; padding: .55rem 1rem; font: 800 1rem 'Nunito', sans-serif; min-height: 48px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: .3rem; }
+    .kn.gold { background: var(--accent); color: #1b1300; border-color: transparent; }
+    .kn[aria-pressed="true"] { background: var(--indigo); border-color: var(--indigo); color: #0f0e1a; }
+    .kn:disabled { opacity: .45; cursor: default; }
+    .tempo { display: inline-flex; gap: .35rem; margin-left: auto; align-items: center; }
+    .tempo .kn { padding: .45rem .75rem; min-width: 56px; }
+    .zeit { font-weight: 900; color: var(--text2); font-variant-numeric: tabular-nums; min-width: 6.5rem; text-align: right; }
+    .leiste { display: flex; align-items: center; gap: .7rem; }
+    input[type=range] { flex: 1; accent-color: var(--accent); height: 32px; }
+    .gehoert { font-weight: 800; color: var(--text2); font-size: .9rem; }
+    /* Aufgaben */
+    .auf { padding: .75rem 0; border-top: 1px solid var(--border); }
+    .auf:first-of-type { border-top: 0; }
+    .auf .fr { font-weight: 800; font-size: 1.07rem; display: flex; gap: .5rem; }
+    .auf .nr { color: var(--text2); font-weight: 900; min-width: 1.6rem; }
+    .wahl { display: flex; gap: .45rem; flex-wrap: wrap; margin: .45rem 0 0 2.1rem; }
+    .wahl button { font: 800 1rem 'Nunito', sans-serif; min-height: 46px; padding: .35rem 1rem; border-radius: 14px; background: #12111f; color: var(--text); border: 2px solid var(--border); cursor: pointer; text-align: left; }
+    .wahl button[aria-pressed="true"] { background: var(--indigo); border-color: var(--indigo); color: #0f0e1a; }
+    .wahl button.richtig { border-color: var(--ok); box-shadow: 0 0 0 2px var(--ok) inset; }
+    .wahl button.falsch { background: rgba(248,113,113,.25); border-color: var(--no); color: var(--text); }
+    input.ein { font: 800 1.05rem 'Nunito', sans-serif; background: #12111f; color: var(--text); border: 2px solid var(--border); border-radius: 10px; padding: .4rem .6rem; min-height: 46px; width: 13rem; max-width: 100%; margin: .45rem 0 0 2.1rem; }
+    input.ein:focus { outline: none; border-color: var(--accent); }
+    input.ein.richtig { border-color: var(--ok); } input.ein.falsch { border-color: var(--no); }
+    .rueck { margin: .4rem 0 0 2.1rem; font-weight: 800; }
+    .rueck.ok { color: var(--ok); } .rueck.no { color: var(--no); }
+    .rueck small { display: block; color: var(--text2); font-weight: 700; }
+    .punkte { font: 400 2.6rem 'Fredoka One', 'Nunito', sans-serif; color: var(--accent); text-align: center; }
+    .zeile { display: flex; gap: .6rem; flex-wrap: wrap; justify-content: center; margin-top: .9rem; }
+    /* Mitlesen */
+    .skript { list-style: none; display: grid; gap: .3rem; }
+    .skript li { display: flex; gap: .6rem; align-items: baseline; padding: .4rem .6rem; border-radius: 12px; cursor: pointer; }
+    .skript li b { color: var(--indigo); min-width: 4.6rem; flex: none; }
+    .skript li.an { background: rgba(230,168,23,.18); }
+    .skript li .nochmal { margin-left: auto; flex: none; background: none; border: 0; font-size: 1.1rem; cursor: pointer; color: var(--text2); min-width: 40px; min-height: 40px; }
+    /* Übersicht */
+    .liste { display: grid; gap: .6rem; }
+    .liste a { display: flex; gap: .8rem; align-items: center; background: var(--surface2); border: 1px solid var(--border); border-radius: 16px; padding: .8rem 1rem; color: var(--text); text-decoration: none; font-weight: 800; }
+    .liste a .ico { font-size: 1.6rem; }
+    .liste a .rechts { margin-left: auto; color: var(--text2); font-size: .9rem; white-space: nowrap; }
+    .fehler { text-align: center; color: var(--no); font-weight: 800; padding: 2rem 0; }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+  </style>
+</head>
+<body>
+<main id="haupt"><p class="sub">Lädt …</p></main>
+
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const Q = new URLSearchParams(location.search);
+const STUFE = /^[a-z0-9.-]+$/.test(Q.get('stufe') || '') ? Q.get('stufe') : '';
+const TEMPI = [[1, '1×'], [0.85, '0,85×'], [0.7, '0,7×']];
+const A = { D: null, T: null, audio: null, url: null, antw: {}, geprueft: false, gehoert: 0, mischung: {} };
+
+const zeitText = s => { s = Math.max(0, Math.floor(s || 0)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+const norm = s => String(s || '').toLowerCase().replace(/[’‘`´]/g, "'").replace(/\s+/g, ' ').replace(/[.!?,;:"“”]+$/g, '').trim();
+const mische = n => { const a = [...Array(n).keys()]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+function bestes(id) {
+  const L = (window.LernPass && LernPass.lernstand) || {}, e = L[id];
+  return e && Array.isArray(e.p) && e.p.length ? Math.max(...e.p) : null;
+}
+
+// ── Übersicht (ohne ?stufe) ──
+function zeigeListe() {
+  const units = [...new Set(A.D.texte.map(t => t.unit))];
+  $('haupt').innerHTML = `<h1>🎧 Listening</h1><p class="sub">Hör zu, so oft du willst – auch langsamer.</p>`
+    + units.map(u => `<section class="karte"><h2>Unit ${esc(u.replace(/^u/, ''))}</h2><div class="liste">`
+      + A.D.texte.filter(t => t.unit === u).map(t => { const b = bestes(t.id);
+        return `<a href="?stufe=${encodeURIComponent(t.id)}"><span class="ico">🎧</span><span>${esc(t.titel)}<br><span class="klein">${esc(t.situation)}</span></span>`
+          + `<span class="rechts">${b == null ? zeitText(t.dauer) + ' min' : (b >= 70 ? '⭐ ' : '') + b + ' %'}</span></a>`; }).join('')
+      + `</div></section>`).join('');
+}
+
+// ── Ein Hörtext ──
+function zeigeText() {
+  const T = A.T;
+  T.aufgaben.forEach((a, i) => { if (a.art === 'mc') A.mischung[i] = mische(a.optionen.length); });
+  $('haupt').innerHTML = `<h1>🎧 ${esc(T.titel)}</h1><p class="sub">Listening · Unit ${esc(T.unit.replace(/^u/, ''))}</p>
+    <section class="karte"><p class="situation">${esc(T.situation)}</p>
+      <p class="klein">Lies zuerst die Aufgaben. Du kannst so oft hören, wie du willst – auch langsamer.</p>
+      <div class="player">
+        <div class="tasten">
+          <button type="button" class="play" id="play" aria-label="Abspielen" disabled>▶</button>
+          <button type="button" class="kn" id="zurueck" aria-label="5 Sekunden zurück">⏪ 5 s</button>
+          <button type="button" class="kn" id="anfang" aria-label="Von vorn">⏮ Von vorn</button>
+          <span class="tempo" role="group" aria-label="Tempo">${TEMPI.map(([v, n], i) => `<button type="button" class="kn" data-tempo="${v}" aria-pressed="${i === 0}">${n}</button>`).join('')}</span>
+        </div>
+        <div class="leiste"><input type="range" id="pos" min="0" max="${T.dauer || 60}" step="0.1" value="0" aria-label="Position"><span class="zeit" id="zeit">0:00 / ${zeitText(T.dauer)}</span></div>
+        <p class="gehoert" id="gehoert">Lädt den Hörtext …</p>
+      </div>
+    </section>
+    <section class="karte" id="aufgaben"><h2>Aufgaben</h2>${aufgabenHTML()}
+      <div class="zeile"><button type="button" class="kn gold" id="pruefen">✔ Prüfen</button></div></section>
+    <section class="karte" id="ergebnis" hidden></section>
+    <section class="karte" id="mitlesen" hidden><h2>📜 Mitlesen</h2><p class="klein">Tippe auf einen Satz, um ab dort zu hören. 🔁 spielt nur diesen Satz.</p>
+      <ol class="skript">${T.skript.map(([w, s], i) => `<li data-satz="${i}"><b>${esc(w === 'Ansage' ? '🎙️' : w)}</b><span>${esc(s)}</span>${T.zeiten ? `<button type="button" class="nochmal" data-nur="${i}" aria-label="Nur diesen Satz">🔁</button>` : ''}</li>`).join('')}</ol></section>
+    <div class="zeile"><a class="kn" href="?">🎧 Alle Listenings</a></div>`;
+  ladeAudio();
+}
+
+function aufgabenHTML() {
+  const T = A.T;
+  return T.aufgaben.map((a, i) => {
+    const nr = `<span class="nr">${i + 1}</span>`;
+    if (a.art === 'rf') return `<div class="auf" data-i="${i}"><p class="fr">${nr}<span>${esc(a.satz)}</span></p>
+      <div class="wahl">${[['true', '✓ true'], ['false', '✗ false']].map(([v, n]) => `<button type="button" data-w="${v}" aria-pressed="false">${n}</button>`).join('')}</div><div class="rueck"></div></div>`;
+    if (a.art === 'mc') return `<div class="auf" data-i="${i}"><p class="fr">${nr}<span>${esc(a.frage)}</span></p>
+      <div class="wahl">${A.mischung[i].map((k, j) => `<button type="button" data-w="${k}" aria-pressed="false">${'abc'[j] || j + 1}) ${esc(a.optionen[k])}</button>`).join('')}</div><div class="rueck"></div></div>`;
+    return `<div class="auf" data-i="${i}"><p class="fr">${nr}<span>${esc(a.satz).replace('___', '<b>_____</b>')}</span></p>
+      <input class="ein" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Lücke ${i + 1}"><div class="rueck"></div></div>`;
+  }).join('');
+}
+
+// ── Audio ──
+async function ladeAudio() {
+  const T = A.T, el = new Audio();
+  el.preload = 'auto'; el.preservesPitch = true; el.webkitPreservesPitch = true; el.mozPreservesPitch = true;
+  A.audio = el;
+  try {
+    const r = await fetch(LW.ROOT + 'daten/hoeren/' + T.audio);
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    A.url = URL.createObjectURL(await r.blob());
+    el.src = A.url;
+  } catch (e) {
+    $('gehoert').textContent = '⚠️ Der Hörtext lädt gerade nicht. Prüfe das Internet und lade die Seite neu.';
+    console.warn('[Listening] Audio', e); return;
+  }
+  $('play').disabled = false;
+  $('gehoert').textContent = 'Tippe auf ▶.';
+  el.addEventListener('loadedmetadata', () => { if (isFinite(el.duration)) { $('pos').max = el.duration; zeigeZeit(); } });
+  el.addEventListener('timeupdate', () => { zeigeZeit(); if (A.ende != null && el.currentTime >= A.ende) { el.pause(); A.ende = null; } markiere(); });
+  el.addEventListener('play', () => { if (!A.gehoert) $('gehoert').textContent = '🎧 Hör gut zu …'; $('play').textContent = '⏸'; $('play').setAttribute('aria-label', 'Pause'); });
+  el.addEventListener('pause', () => { $('play').textContent = '▶'; $('play').setAttribute('aria-label', 'Abspielen'); });
+  el.addEventListener('ended', () => { A.gehoert++; A.ende = null; $('gehoert').textContent = `Gehört: ${A.gehoert}×`; });
+}
+function zeigeZeit() {
+  const el = A.audio, d = isFinite(el.duration) ? el.duration : A.T.dauer;
+  if (!A.ziehen) $('pos').value = el.currentTime;
+  $('zeit').textContent = zeitText(el.currentTime) + ' / ' + zeitText(d);
+}
+function spiele(ab, bis) {
+  const el = A.audio; if (!el || !el.src) return;
+  if (ab != null) el.currentTime = ab;
+  A.ende = bis != null ? bis : null;
+  const p = el.play(); if (p && p.catch) p.catch(() => {});
+}
+function satzIndex(t) { const z = A.T.zeiten || []; let k = -1; z.forEach((s, i) => { if (t + 0.05 >= s) k = i; }); return k; }
+function markiere() {
+  if ($('mitlesen').hidden || !A.T.zeiten) return;
+  const k = A.audio.paused ? -1 : satzIndex(A.audio.currentTime);
+  document.querySelectorAll('.skript li').forEach((li, i) => li.classList.toggle('an', i === k));
+}
+
+// ── Prüfen ──
+function antwortDa(i) { const a = A.T.aufgaben[i], w = A.antw[i]; return a.art === 'luecke' ? !!norm(w) : w != null; }
+function pruefe() {
+  const T = A.T, offen = T.aufgaben.filter((a, i) => !antwortDa(i)).length;
+  if (offen && !A.nachfrage) { A.nachfrage = true; $('pruefen').textContent = `✔ Trotzdem prüfen (${offen} offen)`; return; }
+  A.geprueft = true; let p = 0;
+  T.aufgaben.forEach((a, i) => {
+    const box = document.querySelector(`.auf[data-i="${i}"]`), rueck = box.querySelector('.rueck'), w = A.antw[i];
+    let ok, loesung;
+    if (a.art === 'rf') { ok = w === String(a.richtig); loesung = a.richtig ? 'true' : 'false'; }
+    else if (a.art === 'mc') { ok = w === String(a.richtig); loesung = a.optionen[a.richtig]; }
+    else { ok = (a.loesung || []).some(l => norm(l) === norm(w)); loesung = a.loesung[0]; }
+    if (ok) p++;
+    box.querySelectorAll('.wahl button').forEach(b => { b.disabled = true;
+      if (b.dataset.w === String(a.richtig)) b.classList.add('richtig');
+      else if (b.getAttribute('aria-pressed') === 'true') b.classList.add('falsch'); });
+    const ein = box.querySelector('input'); if (ein) { ein.disabled = true; ein.classList.add(ok ? 'richtig' : 'falsch'); }
+    rueck.className = 'rueck ' + (ok ? 'ok' : 'no');
+    rueck.innerHTML = ok ? '✓ Richtig' : `✗ Richtig ist: ${esc(loesung)}${a.erklaerung ? `<small>${esc(a.erklaerung)}</small>` : ''}`;
+  });
+  const max = T.aufgaben.length, pct = Math.round(p / max * 100);
+  $('pruefen').hidden = true;
+  $('ergebnis').hidden = false;
+  $('ergebnis').innerHTML = `<p class="punkte">${p} / ${max}</p><p class="sub">${pct >= 90 ? '🌟 Super zugehört!' : pct >= 70 ? '👍 Gut gemacht!' : '💪 Hör noch einmal genau hin – lies dabei mit.'}</p>
+    <p class="klein" style="text-align:center">Jetzt kannst du unten mitlesen und einzelne Sätze noch einmal hören.</p>
+    <div class="zeile"><button type="button" class="kn gold" id="nochmal">🔁 Nochmal</button><a class="kn" href="?">🎧 Alle Listenings</a></div>`;
+  $('mitlesen').hidden = false;
+  LW.beschaeftigt(false);
+  try { if (window.LernApps) LernApps.saveResult({ score: p, max, label: `${p} / ${max} · ${T.titel}`, thema: T.id }); } catch (e) {}
+  $('ergebnis').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+}
+
+// ── Ereignisse ──
+document.addEventListener('click', ev => {
+  const b = ev.target.closest('button'); if (!b || b.disabled) return;
+  if (b.id === 'play') { const el = A.audio; if (el.paused) spiele(el.ended ? 0 : null); else el.pause(); return; }
+  if (b.id === 'zurueck') { A.audio.currentTime = Math.max(0, A.audio.currentTime - 5); return; }
+  if (b.id === 'anfang') { spiele(0); return; }
+  if (b.dataset.tempo) { A.audio.playbackRate = +b.dataset.tempo; document.querySelectorAll('[data-tempo]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); return; }
+  if (b.id === 'pruefen') { pruefe(); return; }
+  if (b.id === 'nochmal') { A.audio.pause(); A.antw = {}; A.geprueft = false; A.nachfrage = false; zeigeText(); window.scrollTo(0, 0); return; }
+  if (b.dataset.nur != null) { const i = +b.dataset.nur, z = A.T.zeiten; spiele(z[i], i + 1 < z.length ? z[i + 1] - 0.2 : null); return; }
+  const auf = b.closest('.auf');
+  if (auf && b.dataset.w != null && !A.geprueft) {
+    A.antw[+auf.dataset.i] = b.dataset.w; LW.beschaeftigt(true);
+    auf.querySelectorAll('.wahl button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  }
+});
+document.addEventListener('click', ev => {   // Mitlesen: Satz antippen → ab dort hören
+  const li = ev.target.closest('.skript li'); if (!li || ev.target.closest('button') || !A.T.zeiten) return;
+  spiele(A.T.zeiten[+li.dataset.satz]);
+});
+document.addEventListener('input', ev => {
+  if (ev.target.id === 'pos') { A.ziehen = true; A.audio.currentTime = +ev.target.value; zeigeZeit(); return; }
+  const auf = ev.target.closest('.auf'); if (auf && !A.geprueft) { A.antw[+auf.dataset.i] = ev.target.value; LW.beschaeftigt(true); }
+});
+document.addEventListener('change', ev => { if (ev.target.id === 'pos') A.ziehen = false; });
+window.addEventListener('pagehide', () => { if (A.audio) A.audio.pause(); });
+
+(async function start() {
+  try {
+    A.D = await fetch(LW.ROOT + 'daten/hoeren/en6.json', { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
+  } catch (e) { $('haupt').innerHTML = '<p class="fehler">⚠️ Die Listenings laden gerade nicht. Prüfe das Internet und lade die Seite neu.</p>'; return; }
+  A.T = STUFE ? A.D.texte.find(t => t.id === STUFE) : null;
+  if (A.T) { document.title = A.T.titel + ' – Listening – Lernwelt'; zeigeText(); }
+  else zeigeListe();
+})();
+</script>
+<script src="../../gemeinsam/navbar.js"></script>
+</body>
+</html>
